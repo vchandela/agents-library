@@ -144,7 +144,7 @@ When the user says "tell every thread", edit the one file `references/adherence.
 
 ## New sessions
 
-A session in ListAgents that is not in the registry and that you did not launch: ask the user what it is. Never contact it first.
+A session you did not launch, such as finance or a second brain, is the user's own: do not report, contact, pause or count it. The program is the pairs you launched; add a missing one to the registry.
 
 ## Done when
 
