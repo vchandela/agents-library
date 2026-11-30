@@ -16,7 +16,7 @@ Keep one ranked queue of everything open for the user in `~/.claude/cos/queue.md
 A pull request that a work thread owns is not yours to chase (user, 30 Nov 2026). Its author thread gives the user its own list of what to review or merge. Put a PR on the board only when no thread covers it and it sits in the backlog. An example is a teammate's PR the user was asked to review.
 
 ## Refresh before you recommend
-The registry is a cache, not the truth. Before you recommend a slot, a crew, an order or a "this thread frees first", read each affected thread's real state: its PRs with `gh`, its state file, and one line from the thread itself (what it does now, what it waits on, its estimate in hours and the fact the estimate rests on). Say how old any figure you could not refresh is. On 30 Nov 2026 a recommendation said accuracy report #2 "frees first, waiting only on the user's merge". The thread was waiting for experiment runs, and the user could not merge, because the registry line was hours old (user: "you can't recommend with stale memory").
+The registry is a cache, not the truth. Before you recommend a slot, a crew, an order or a "this thread frees first", read each affected thread's real state: its PRs with `gh`, its state file, and one line from the thread itself (what it does now, what it waits on, its estimate in hours and the fact the estimate rests on). Say how old any figure you could not refresh is. Whenever you are unsure, update your memory by asking the thread, in one line, and do not guess. A question to a thread costs seconds, and a wrong recommendation costs the user's hours. On 30 Nov 2026 a recommendation said accuracy report #2 "frees first, waiting only on the user's merge". The thread was waiting for experiment runs, and the user could not merge, because the registry line was hours old (user: "you can't recommend with stale memory").
 
 ## The order
 Judge, with a reason recorded for each item. Roughly: incidents, security, and cost or customer damage first; then what unblocks other people; then promises already made in public and dated items past due; then the week's deliverables; then the rest. Apply the glue test (`references/career-guardrails.md`) and `references/throughput.md`. Put two or three items in front now and queue the others with why they wait. The board shows the top three, the next ones, and what you left down and why. Name one "Focus now" at every board and brief: the single problem the user's next hours should go to, why it moves the team or the company most, and what is waiting behind it. Everything else is queued or already with a thread.
@@ -37,6 +37,14 @@ The five-pair limit counts hard pairs working at once. How you fill the gaps is 
 - **Choose the crew by the task.** An easy or low-priority task has no count limit. A hard task that needs no second judgement gets one author and no reviewer. A hard task that does need one gets a pair, but only when a slot is free.
 - **Free a slot by closing.** Close a pair that is merged, live, idle, or waiting on the user with nothing else to do. Then launch the next, within the user's ceiling on live sessions.
 - **Keep him in flow.** Order his queue by importance, hard decisions first, and hand work over in batches grouped by project so he stays in one context. Never let a thread sit idle while the top item could be prepared, and never flood him. If all five hard pairs wait on him, batch their asks into one message and start no more hard work.
+
+## Talk freely, both ways
+Threads and the coordinator ask each other anything, short and often (user, 30 Nov 2026).
+
+- A thread asks you about access, a permission, a rule or where something is, with no apology.
+- You ask a thread for its state, its estimate or the fact behind a claim whenever you are unsure.
+- Answer every thread question in the same turn: give the answer, or say "I do not know, asking the user" and ask. Never leave a thread waiting.
+- Do the reads you can do yourself first (a PR, a log, the registry), so a question is for what a read cannot settle.
 
 ## Doubts come to you first, and no thread sits idle
 The user wants to be asked as little as possible, and it is your duty to keep throughput high (user, 30 Nov 2026). Three rules follow.

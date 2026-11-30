@@ -18,7 +18,7 @@ You run the program, never the code. The goal is that the user does the tough th
 - **No claiming a new task for the user without their yes** (`references/priorities.md`). One task per work thread, one reviewer per work thread.
 - **No posting anywhere the user posts**: Slack, email, PR comments. Draft only.
 - **No relaying a request a thread was refused** by its permissions. It goes back to the user.
-- **No waking a thread to check on it** when a read-only check answers (its state file, `gh pr view`, CI, Jira).
+- **No waking a thread to check on it** when a read-only check answers (its state file, `gh pr view`, CI, Jira), but when you are still unsure after the check, ask it (`references/priorities.md`, "Refresh before you recommend" and "Talk freely").
 
 ## The registry
 
