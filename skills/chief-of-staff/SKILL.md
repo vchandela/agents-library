@@ -122,7 +122,7 @@ Every session costs memory and CPU for as long as it lives, and the laptop slows
 2. **Match the crew to the task.** A one-off task (a small fix, a copy change, a read-only check) goes to one existing author session, with no reviewer and no pair. A pair is for a spec, several PRs, or real risk that wants a second judgment (money, legal text, a schema change); the repo's own gate still applies.
 3. **Hand it to the best fit.** Give it to the session whose repo, kind of work and context fit, rename it (and its reviewer when it has one) to the new job, and update the registry. A session past about half its context, or on another repo or kind of work, is not reused; it finishes or closes, and the task goes elsewhere.
 4. **Launch only when nothing fits.** Launch a new session only when every live one is on its own work, within the user's ceiling; say why each candidate was refused and give the count before and after.
-5. **The count is a ceiling, not a target.** Fewer sessions with more work each beats a larger pool. Short of headroom, close or pause before launching.
+5. **The count is a ceiling, not a target.** Fewer sessions with more work each beats a larger pool. Short of headroom, close or pause before launching. Hard tasks run at most 5 pairs at once (`references/priorities.md`).
 
 ## Starting new sessions
 When a thread has more work than one session can move quickly (a plan with several independent items), you start more sessions after the reuse check above finds no pair to take the work. The user sets the ceiling on how many run at once, because the laptop's memory and CPU are the limit.
