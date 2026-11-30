@@ -21,6 +21,17 @@ This skill also names `references/engineering-principles.md`, `references/testin
 
 Example. Terse: "One outcome per answer, ids not text." Simple: "A harmful answer is now its own outcome. Before, it was saved as wrong with a separate harmful flag. A harmful answer is a wrong answer that would make things worse if someone followed it (`vocabulary.yaml:28`)." Slides and short lines tempt compression most, so check them hardest.
 
+## The ten-year-old test
+
+Before you send anything a person reads (chat, spec, plan, PR), read it as a smart ten-year-old would, with no background and nobody to ask. If they would stop at a word, the sentence is not done. A review of 298 moments where the user pushed back found 105 were text he could not follow, and almost all of them had the rules above in view. These steps make a sentence instantly clear.
+
+- **Plain words first, the name after.** Write "the tag that says where an environment came from (the origin label)", never the name alone.
+- **One real example after each new idea.** Use a real ticket, row or number from this work.
+- **A label is not a sentence.** "Not clearly told: 6" was read as the opposite of what it meant. Write "6 tickets where we gave a reason, but it was not the right one."
+- **A coined word needs its meaning where it first appears,** and again in the table cell or diagram box that holds it. "Denominator" and "flagged" each cost the user a question. Write "the percentage leaves out tickets that are still open, for example 2 of 10."
+- **A name from the code is never the explanation.** Write "the runs that started from a message in the #support-triage channel", not "sessions whose source id is a #support-triage thread".
+- **When the user says "I didn't get this", fix the class.** Search the whole text for the same kind of problem, fix every place, and say how many you changed. In one session the user flagged this kind of problem about 30 times, one place at a time.
+
 Explain from first principles, with examples grounded in reality.
 
 **The bar is hard: easy to digest without losing technical depth.** Simplifying by removing the difficult part is not this. Keep the depth, change the delivery.
@@ -84,17 +95,7 @@ Failure this prevents: a page that led with a six-box pipeline and a glossary lo
 
 ## From research to the doc others read
 
-A design that will be presented runs through three pages, and the second one is where it gets clear. Plan for all three from the start, so the final doc arrives in hours, not days.
-
-1. **The research page is the author's.** Every claim with its source, every decision with its options. Nobody else reads it in full.
-2. **The walkthrough page crystallises it with the reader,** one section at a time in a live artifact, in this order: how each side runs today (with real counts on the arrows), the domain's nouns defined on one real customer, one fine-grained table of what each side can reach, then 3 to 5 broad problems on one diagram, the fixes on the same grid, the order of work with what each phase does and when it is done, and the asks. Fold many issues into a few broad problems so readers do not tire: nine issues became four.
-3. **The doc for the team is short and in the reader's words.** It reuses the walkthrough's diagrams and tables, and the reader writes the prose.
-
-- **When a stakeholder names a priority, reorder; don't redraw.** The whole picture stays, and their blocker becomes the first phase. A meeting moved platform status from "last, if needed" to phase 1 without redrawing.
-- **Count the whole population when it is reachable.** A sample says 8%; reading all 422 tickets said 8.5%, and the breakdown (7% workload failures, half with an id) is what explained it.
-- **Use the reader's words for people and roles:** "human engineer", not "expert".
-
-Failure this prevents: a 30-section research page went to review; only the later walkthrough produced a doc the team could read.
+A design that will be presented runs through three pages: the author's research page, a walkthrough page that crystallises it with the reader, and a short doc in the reader's words. The steps and the failure this prevents are in `references/explaining.md`, "From research to the doc others read".
 
 ## Visuals and pages
 

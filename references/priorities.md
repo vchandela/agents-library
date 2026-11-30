@@ -30,3 +30,22 @@ A new task is any ask or action item found in a source that is not in the queue 
 - Until the yes, the item stays out of the queue and goes to no thread.
 - Exception: a live incident (P0) starts at once with a one-line notice, and its ownership is confirmed afterwards.
 - Work the user hands you in chat is already confirmed.
+
+## Reuse before you launch
+Every session costs memory and CPU for as long as it lives, and the laptop slows once enough run (user, 29 November 2026). The pool stays as small as the work allows, and a new session is the last option. At every batch, count the live sessions and say what each is doing.
+
+1. **Read the load first.** List every live session's job: its own task, a wait on a gate or a person, or idle. An idle or waiting session is the first candidate for new work. One whose work is merged or live closes when nothing is queued for it.
+2. **Match the crew to the task.** A one-off task (a small fix, a copy change, a read-only check) goes to one existing author session, with no reviewer and no pair. A pair is for a spec, several PRs, or real risk that wants a second judgment (money, legal text, a schema change); the repo's own gate still applies.
+3. **Hand it to the best fit.** Give it to the session whose repo, kind of work and context fit, rename it (and its reviewer when it has one) to the new job, and update the registry. A session past about half its context, or on another repo or kind of work, is not reused; it finishes or closes, and the task goes elsewhere.
+4. **Launch only when nothing fits.** Launch a new session only when every live one is on its own work, within the user's ceiling; say why each candidate was refused and give the count before and after.
+5. **The count is a ceiling, not a target.** Fewer sessions with more work each beats a larger pool. Short of headroom, close or pause before launching. Hard tasks run at most 5 pairs at once (`references/priorities.md`).
+
+## Starting new sessions
+When a thread has more work than one session can move quickly (a plan with several independent items), you start more sessions after the reuse check above finds no pair to take the work. The user sets the ceiling on how many run at once, because the laptop's memory and CPU are the limit.
+
+1. **You look for the split; the thread draws it.** Do not wait for a thread or the user to ask. When a plan is approved, and at every check-in, ask each thread serving a deliverable for its remaining scope: the steps left, which depend on each other, and which could run in parallel without sharing files. With two or more independent chains, the thread draws the split, since it knows the dependencies and files. Ask for each new thread's name, what it owns, its repo and files, and a brief. Split by repo and files, so two threads never rebase over each other. Failure this prevents: the coordinator should have "talked to them, seen all the scope".
+2. **Wait until the work's plan is approved.** A split made while the plan still changes leaves threads on different versions.
+3. **Check the count against the ceiling.** Within it, launch and say one line (the new threads, the count after, one reviewer each); over it, ask the user for more headroom.
+4. **You launch them** (models: ship skill "Models"; you stay on Opus 5.5 medium; restart any thread between turns on Sonnet 5.5 high or Opus 5.5 medium as its task gets simpler or more ambitious) with `scripts/warp-claude "<name>" [directory]` (default `~/anyscale`). `--resume <session id>` moves an existing conversation into such a tab. Agree each name with the user first. How the launcher works is in `reachable-sessions.md`.
+5. **Choose the provider at launch.** A second launcher (another model provider) suits bulk, public-content threads, or a nearly spent main window; everything a session reads goes to its provider, so coordination, legal, payments, production and personal data stay on the main provider. A worker and its reviewer share a provider; never resume across providers. `scripts/warp-claude "<name>" <dir> --command <launcher>` (no Remote Control, so no phone link); record `"provider"` in the registry.
+6. **Wire them up**: find each new session in ListAgents, send each worker its brief and reviewer, each reviewer the ship reviewer opener, and add both to the registry. Every brief and opener names the glue test (`references/career-guardrails.md`).
