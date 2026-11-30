@@ -41,6 +41,7 @@ HOOKS = [
     ("PreToolUse", "Bash", "prod-query-guard.py", None),
     ("PreToolUse", "SendMessage", "review-request-check.py", 10),
     ("Stop", None, "review-request-check.py", 10),
+    ("Stop", None, "quiet-turn-log.py", 5),
     ("SessionStart", "compact", "session-rules.py", None),
 ]
 MEMORY_DIR = "~/.claude/memory"  # references/adherence.md:39: one memory folder for every session
