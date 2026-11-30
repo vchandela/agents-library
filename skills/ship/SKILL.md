@@ -52,7 +52,7 @@ The user set these on 11 Nov 2026 from cost per task (Artificial Analysis index,
 
 **`/ship <number> <text>`**. The user opens a fresh session for the reviewer, runs `/status` there and gives the number in its **Peer address** (`uds:/tmp/cc-socks/62540.sock` → `/ship 62540 ...`). It is that session's process ID, unique among running sessions. Send to `uds:/tmp/cc-socks/<number>.sock`. A full address or a name ListAgents shows in place of the number works too. Session IDs and the `/status` session name do not: SendMessage refuses them. `<text>` plus this conversation is the brief. When the project's docs disagree, the newest one wins: check each source's date.
 
-- Send the reviewer a first message: `[ship <topic>] you are the reviewer`, the state file path, and "load the ship skill and follow As the reviewer". It needs nothing typed by the user.
+- Send the reviewer a first message: `[ship <topic>] you are the reviewer`, the state file path, and "load the ship skill and follow As the reviewer, and launch `explain-simply` before you write anything a person reads, naming both skills in your first reply". It needs nothing typed by the user.
 - If the send fails or the address is this session's own, tell the user and stop.
 - **`/ship`** alone: list the flows in `~/.claude/flows/` and resume the one the user picks.
 - Pick the first stage from the brief: spec, unless the user says an approved spec or plan already exists.
