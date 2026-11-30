@@ -10,6 +10,8 @@ What stays with the user: every approval (a merge, a stage), anything posted whe
 ## The view
 Keep one ranked queue of everything open for the user in `~/.claude/cos/queue.md`: the item, its owner, the source link, its level, the thread that holds it, its status. Rebuild it at every batch and every brief from every source you can read: the registry, Jira (assigned to the user, by `acli`), Slack asks, mentions, DMs and the user's own promises, GitHub PRs waiting on the user or opened by them, and meeting action items. Name each source you could not read.
 
+A pull request that a work thread owns is not yours to chase (user, 30 Nov 2026). Its author thread gives the user its own list of what to review or merge. Put a PR on the board only when no thread covers it and it sits in the backlog, such as a teammate's PR the user was asked to review.
+
 ## The order
 Judge, with a reason recorded for each item. Roughly: incidents, security, and cost or customer damage first; then what unblocks other people; then promises already made in public and dated items past due; then the week's deliverables; then the rest. Apply the glue test (`references/career-guardrails.md`) and `references/throughput.md`. Put two or three items in front now and queue the others with why they wait. The board shows the top three, the next ones, and what you left down and why.
 
