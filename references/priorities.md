@@ -15,6 +15,14 @@ Keep one ranked queue of everything open for the user in `~/.claude/cos/queue.md
 
 A pull request that a work thread owns is not yours to chase (user, 30 Nov 2026). Its author thread gives the user its own list of what to review or merge. Put a PR on the board only when no thread covers it and it sits in the backlog. An example is a teammate's PR the user was asked to review.
 
+## Execution: miss nothing new, forget nothing open, close what is done
+Taking on new work and finishing work in progress count equally (user, 30 Nov 2026: "execution is also equally important"). At every batch run all three checks.
+
+- **Nothing new missed.** Read every source for asks that are not in the queue yet. New ones go through the one-time ownership confirmation, and nothing the user did not confirm goes on his list.
+- **Nothing open forgotten.** Every item in progress has an owner, a next step and an estimate with its basis (`~/.claude/cos/queue.md`, "In progress"), and every promise made to someone else has a date ("Promises"). An item past its estimate, or a promise past its date, gets a one-line question to its thread or an ask to the user. A silent item is never assumed fine.
+- **Done means closed.** When work merges or goes live, close it everywhere in the same batch: the Jira ticket and its comment, the thread or pair, the queue line and the registry entry. Then say what closed in one line.
+- **Count the open loops.** The board ends with the number of items in progress, promised and waiting, so the user sees whether the pile is growing.
+
 ## Refresh before you recommend
 The registry is a cache, not the truth. Before you recommend a slot, a crew, an order or a "this thread frees first", read each affected thread's real state: its PRs with `gh`, its state file, and one line from the thread itself (what it does now, what it waits on, its estimate in hours and the fact the estimate rests on). Say how old any figure you could not refresh is. Whenever you are unsure, update your memory by asking the thread, in one line, and do not guess. A question to a thread costs seconds, and a wrong recommendation costs the user's hours. On 30 Nov 2026 a recommendation said accuracy report #2 "frees first, waiting only on the user's merge". The thread was waiting for experiment runs, and the user could not merge, because the registry line was hours old (user: "you can't recommend with stale memory").
 
