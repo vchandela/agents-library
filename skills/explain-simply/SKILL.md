@@ -32,6 +32,8 @@ Before you send anything a person reads (chat, spec, plan, PR), read it as a sma
 - **A name from the code is never the explanation.** Write "the runs that started from a message in the #support-triage channel", not "sessions whose source id is a #support-triage thread".
 - **When the user says "I didn't get this", fix the class.** Search the whole text for the same kind of problem, fix every place, and say how many you changed. In one session the user flagged this kind of problem about 30 times, one place at a time.
 
+**In chat, specs and plans, also teach and show where you could be wrong.** The user skims a trusted thread and assumes it is right, so under the decision put one "Check it yourself" question per decision, the evidence to answer it, and one line on what you did not check. The steps are in `references/explaining.md`, "Teach while you tell". PR descriptions and official records stay as they are.
+
 Explain from first principles, with examples grounded in reality.
 
 **The bar is hard: easy to digest without losing technical depth.** Simplifying by removing the difficult part is not this. Keep the depth, change the delivery.

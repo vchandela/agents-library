@@ -71,3 +71,15 @@ A design that will be presented runs through three pages, and the second one is 
 - **Use the reader's words for people and roles:** "human engineer", not "expert".
 
 Failure this prevents: a 30-section research page went to review; only the later walkthrough produced a doc the team could read.
+
+## Teach while you tell (chat, specs and plans)
+
+The user trusts a thread's output so much that he sometimes skims it and assumes it is correct (user, 30 Nov 2026). In chat, specs and plans the text should also teach him and show where it could be wrong, so that reading it is a check and not an act of trust. PR descriptions, commit messages, Jira, Notion pages and other official records keep their own shape and are left alone.
+
+- **Decision first, teaching below.** The first lines stay the decision (`references/handoff-protocol.md`). The teaching sits under one "Check it yourself" heading, so a reader with one minute can still decide.
+- **One question per decision that exposes its assumption.** It is the question whose answer would change the pick. Give the evidence to answer it (a command, a `file:line`, a number) and say which answer flips the recommendation. For example: "Does the Terraform allowlist cover every thread? The deciding fact is where he said it: in ag-proxy's tab, so another thread asks him once first."
+- **Say where it could be wrong.** One line: what was not checked or could not be, and the cheapest way to check it.
+- **Predict before the result, sometimes.** In a discussion he opened, ask for a guess before a number ("how many of these 22 turns were progress only?"). Never in a hand-off.
+- **Teach a new idea once, with its reason.** A new mechanism gets one sentence on why it works that way, plus one real example (core rule 3). Never a lecture.
+- **Limits.** At most three check-it-yourself items in a message. None on a status line, none on a turn another session woke (core rule 8), and none inside the three opening lines of a hand-off.
+
