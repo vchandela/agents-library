@@ -26,12 +26,13 @@ Only the layers that apply. A layer whose trigger is absent is skipped, not forc
 | 0 | always | An instruction file shaped as a router, not an encyclopedia, with a test on its size and its pointers. An incident log. One always-true line, "bring an ambitious option next to the plain one and open the discussion", and a router row to a copy of `references/ambition.md`, so ambition is on by default. |
 | 1 | it is a git repo | Commit conventions. A version and changelog gate on push. |
 | 2 | a test runner exists | Red, green, then break it and watch it fail again. A coverage floor if wanted. |
+| 2b | a test runner exists | The CI baseline: a locked install, Ruff, a type checker and pytest, split by cost across pre-commit, pre-push and CI (`references/ci-baseline.md`). |
 | 3 | hooks are wanted | Lifecycle hooks through one dispatcher that every agent's hook config calls, and one switch to turn them off. A check reads the working tree, never the tool name. |
 | 4 | no test runner exists | Say so plainly, then substitute the closest real verification and map every rule to one. |
 | 5 | more than one agent works in the repo | One source for every rule, read the same way by every agent (section 3). |
 | 6 | the repo holds text a model runs (workflow or system prompts, skills, tool descriptions) | A router row that sends anyone changing those files to a copy of `references/agent-prompts.md`, and its checklist in the review rules. |
 | 7 | a reviewer reads the repo's PRs | A `REVIEW.md` brief, and `review-evals/incidents/` and `review-evals/clean/` with a template case. |
-This skill also names `references/engineering-principles.md`, `references/respect-human-attention.md`, `references/testing.md`, `references/verification.md`, `references/visuals.md`, `references/review-evals.md`, so every reference it needs is one level from this file.
+This skill also names `references/engineering-principles.md`, `references/respect-human-attention.md`, `references/testing.md`, `references/verification.md`, `references/visuals.md`, `references/review-evals.md`, `references/ci-baseline.md`, so every reference it needs is one level from this file.
 
 **Layer 7, in practice.** `REVIEW.md` at the root is the reviewer's brief: what failure looks like in this area, paths to skip, the evidence format, and pointers into the repo's own docs, never copies of them.
 
@@ -92,6 +93,7 @@ Every agent reads plain files with its own tools. That is the one mechanism they
 - **At least one check the agent cannot argue with.** Its own tests are circular. An outside checker (an accessibility scanner, a vulnerability database, a real browser) is not.
 - **Every exception has an owner and an expiry date.**
 - **Cost decides where a check runs:** seconds after each edit, a minute at task end, everything else in CI.
+- **CI is part of the agent loop.** A slow CI is a slow agent loop. Add the baseline in `references/ci-baseline.md`: a locked install, Ruff, a type checker and pytest; run the seconds-fast checks in pre-commit, the minute-fast ones in pre-push, and the full suite in the merge gate or CI. Never put the full suite in a hook.
 - **Hooks are fast, bounded and fail safe.** An optional hook that fails must not block the session starting. No network unless the hook needs it. With several agents, every agent's hook config (`.claude/settings.json`, `.codex/hooks.json`) calls the same script; Codex runs a repo hook only after the user trusts it.
 - **Optional: pressure-test the rules that keep breaking.** Give an agent a task where skipping the rule is tempting and check that it holds. Worth it for the few rules with an incident behind them, not for every line.
 - **Record a decision only when it is hard to reverse, surprising without context, and the result of a real trade-off.** All three, or skip it. One paragraph is enough.
@@ -103,4 +105,4 @@ For an existing repo, show the diff and wait. If the repo already has a conventi
 
 ## Done when
 
-Every proposed file is either new or explicitly agreed, each layer applied has its trigger present, and anything skipped was skipped out loud. With several agents, each one reaches every rule through the router, the size and pointer test passes, and the agent's own audit is clean.
+Every proposed file is either new or explicitly agreed, each layer applied has its trigger present, and anything skipped was skipped out loud. With several agents, each one reaches every rule through the router, the size and pointer test passes, and the agent's own audit is clean. The repo has a lint command, a typecheck command and a test command, each reachable from its router, with the pre-commit, pre-push and CI split recorded.
