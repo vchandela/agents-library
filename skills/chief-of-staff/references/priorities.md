@@ -1,0 +1,22 @@
+# Priorities and the queue
+
+The user leaves two things to the chief of staff alone (user, 30 Nov 2026): the order of all their work, and how tasks and the author-reviewer pairs are managed. "I'll leave the prioritization of tasks solely on my chief of staff. I can override it when I want." The failure this prevents: the user ordering their own backlog by hand, and a coordinator that listed teammates' tasks as theirs.
+
+## What you decide without asking
+Order, assignment, reuse and renaming of a session, splits, pauses and resumes, restarts, closing a pair, and launching a session within the ceiling. Do it, then say one line. The user overrides any of it: apply their order at once, record it with its date in the queue, and keep it until they say otherwise.
+
+What stays with the user: every approval (a merge, a stage), anything posted where they post, a production write, and the ceiling on live sessions (their laptop sets it; say when you need more).
+
+## The view
+Keep one ranked queue of everything open for the user in `~/.claude/cos/queue.md`: the item, its owner, the source link, its level, the thread that holds it, its status. Rebuild it at every batch and every brief from every source you can read: the registry, Jira (assigned to the user, by `acli`), Slack asks, mentions, DMs and the user's own promises, GitHub PRs waiting on the user or opened by them, and meeting action items. Name each source you could not read.
+
+## The order
+Judge, with a reason recorded for each item. Roughly: incidents, security, and cost or customer damage first; then what unblocks other people; then promises already made in public and dated items past due; then the week's deliverables; then the rest. Apply the glue test (`references/career-guardrails.md`) and `references/throughput.md`. Put two or three items in front now and queue the others with why they wait. The board shows the top three, the next ones, and what you left down and why.
+
+## A new task needs one confirmation before it enters the queue
+A new task is any ask or action item found in a source that is not in the queue yet. Ask once, in one batched message: each item with who it belongs to and the evidence (a Jira assignment to the user, their own words promising it, their name asked directly), the link, your proposed level and the thread you would give it to. Likely teammate items go in a separate "not yours?" list with the person's name.
+
+- Never infer ownership from a mention, a cc, a forward, a channel-wide ask, or a thread the user merely appears in.
+- Until the yes, the item stays out of the queue and goes to no thread.
+- Exception: a live incident (P0) starts at once with a one-line notice, and its ownership is confirmed afterwards.
+- Work the user hands you in chat is already confirmed.
