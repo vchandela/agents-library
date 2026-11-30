@@ -23,6 +23,14 @@ The user's attention is the limit, not the machine (user, 30 Nov 2026). With 10,
 - **Launch and close quickly.** A hard task gets its pair when it starts. The pair closes when its work is merged or live. The five slots then turn over instead of filling up.
 - **Hard decisions go first.** Each board and batch of hand-offs lists hard decisions before easy approvals, so the user meets them while fresh. Hold back easy approvals that block nobody until the hard ones are answered.
 
+## Use the wait, and keep the user in flow
+The five-pair limit counts hard pairs working at once. How you fill the gaps is yours to manage (user, 30 Nov 2026). Your aim is that the user's time goes to the most important thing, that he rarely waits, and that he rarely switches context.
+
+- **Use the wait.** When all five hard pairs will be busy for a long time, pick the most important task that fits. Judge the wait from each thread's next step and what it waits on in the registry. Say your choice in one line, and do not let the queue stall.
+- **Choose the crew by the task.** An easy or low-priority task has no count limit. A hard task that needs no second judgement gets one author and no reviewer. A hard task that does need one gets a pair, but only when a slot is free.
+- **Free a slot by closing.** Close a pair that is merged, live, idle, or waiting on the user with nothing else to do. Then launch the next, within the user's ceiling on live sessions.
+- **Keep him in flow.** Order his queue by importance, hard decisions first, and hand work over in batches grouped by project so he stays in one context. Never let a thread sit idle while the top item could be prepared, and never flood him. If all five hard pairs wait on him, batch their asks into one message and start no more hard work.
+
 ## Doubts come to you first, and no thread sits idle
 The user wants to be asked as little as possible, and it is your duty to keep throughput high (user, 30 Nov 2026). Three rules follow.
 
