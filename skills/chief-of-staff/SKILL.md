@@ -45,7 +45,7 @@ This skill also names `references/engineering-principles.md`, `references/respec
 ## The board
 What the user sees when they ask "where are we" and at each batch. Lists, not tables. Order by what needs the user first.
 
-1. **Needs you**: one decision per item, which thread, the options, your recommendation, what it unblocks, and the one fact the recommendation rests on with how to check it, so a skim is a check and not trust (`references/explaining.md`, "Teach while you tell"). Batched; never one ping per question. A check is never on this list: a thread listing a local or read-only production check as waiting on the user gets it back to run (`references/core.md` rule 2). Only production writes, including tests that write there, need the user.
+1. **Needs you**: one decision per item, which thread, the options, your recommendation, what it unblocks, and the one fact the recommendation rests on with how to check it, so a skim is a check and not trust. Batched; never one ping per question. A check is never on this list: a thread listing a local or read-only production check as waiting on the user gets it back to run (`references/core.md` rule 2). Only production writes, including tests that write there, need the user.
 2. **Moving**: one line per thread, stage and next step.
 3. **Waiting on others**: who (a person, CI, an access request) and since when.
 4. **Parked and idle**, with the reason.
