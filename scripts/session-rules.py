@@ -8,8 +8,10 @@ path is in the hook input, collects the skill name of each Skill tool call, and 
 line: "Re-launch these skills: ship, explain-simply." What a SessionStart hook prints is
 added to the session's context.
 
-It prints no rule text, so references/core.md stays the rules' only home. A session that
-launched no skill gets nothing. An unreadable transcript gets a generic reminder. The hook
+It always names the writing skill, explain-simply, even when the session never launched it,
+because it is the one voice for everything a person reads, and on 30 Nov 2026 eleven sessions
+launched it 12 times while writing 768 replies. It prints no rule text,
+so references/core.md stays the rules' only home. An unreadable transcript gets a generic reminder. The hook
 always exits 0, because SessionStart cannot refuse anything.
 """
 
@@ -17,6 +19,8 @@ from __future__ import annotations
 
 import json
 import sys
+
+WRITING_SKILL = "explain-simply"
 
 
 def skills_used(transcript_path: str) -> list[str]:
@@ -43,8 +47,9 @@ def main() -> int:
     except (OSError, TypeError, ValueError):
         print("Could not read the transcript; re-launch the skills you were using.")
         return 0
-    if names:
-        print(f"Re-launch these skills: {', '.join(names)}.")
+    if WRITING_SKILL not in names:
+        names.append(WRITING_SKILL)
+    print(f"Re-launch these skills: {', '.join(names)}.")
     return 0
 
 

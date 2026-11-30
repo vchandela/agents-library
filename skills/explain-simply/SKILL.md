@@ -21,6 +21,16 @@ This skill also names `references/engineering-principles.md`, `references/testin
 
 Example. Terse: "One outcome per answer, ids not text." Simple: "A harmful answer is now its own outcome. Before, it was saved as wrong with a separate harmful flag. A harmful answer is a wrong answer that would make things worse if someone followed it (`vocabulary.yaml:28`)." Slides and short lines tempt compression most, so check them hardest.
 
+## Pick the form first
+
+Before you write, ask what the message has to do for the reader, then use the smallest form that does it:
+
+- **He must decide or act:** the decision in three lines, then "Check it yourself" (`references/handoff-protocol.md`).
+- **He must understand a mechanism:** one picture built on one real example, with two sentences under it at most (core rule 11).
+- **He must compare options:** the options side by side, a verdict on each, and your pick.
+- **He only needs to know it happened:** one short line (core rule 8).
+- **He asked "explain":** plain words first, one step per message, and let him say "next".
+
 ## The ten-year-old test
 
 Before you send anything a person reads (chat, spec, plan, PR), read it as a smart ten-year-old would, with no background and nobody to ask. If they would stop at a word, the sentence is not done. A review of 298 moments where the user pushed back found 105 were text he could not follow, and almost all of them had the rules above in view. These steps make a sentence instantly clear.
@@ -128,18 +138,7 @@ Every page follows one shape, so a reader finds things in the same place each ti
 
 ## Rationalisations to refuse
 
-| The excuse | What to do |
-|---|---|
-| "They said it was too verbose, so I cut it" | Explain it more simply. Too verbose means simplify, never drop. |
-| "The diagram speaks for itself" | Annotate every arrow and box. It does not. |
-| "These numbers read fine as a sentence" | Three or more numbers that compare or make a whole are a chart. Render two or three forms and keep the clearest. |
-| "One overview picture covers it faster than steps" | For a reader new to it, walk it step by step. Boxes joined by arrows are a recap, not the explanation. |
-| "A summary at the top helps them orient" | Only if every word in it is already defined. Otherwise it goes at the end. |
-| "The docs say so" | Check the code. Cite what you checked. |
-| "An example would make it longer" | The example is the explanation. Cut prose instead. |
-| "The reader knows this term" | Check the prerequisites list. If it isn't there, ground it on the page. |
-| "Prose describes the change well enough" | Show the change as a diff of the shape the reader already knows. |
-| "The HTML parses, so it is fine" | That is not a preview. Render it, screenshot every section, look, fix. Never publish unpreviewed. |
+Ten excuses that each cost a real page, with what to do instead, are in `references/explaining.md`, "Rationalisations to refuse". The ones that recur: "they said it was too verbose, so I cut it" (explain it more simply, never drop it), "the diagram speaks for itself" (annotate every arrow and box), "an example would make it longer" (the example is the explanation).
 
 ## Done when
 

@@ -83,3 +83,18 @@ The user trusts a thread's output so much that he sometimes skims it and assumes
 - **Teach a new idea once, with its reason.** A new mechanism gets one sentence on why it works that way, plus one real example (core rule 3). Never a lecture.
 - **Limits.** At most three check-it-yourself items in a message. None on a status line, none on a turn another session woke (core rule 8), and none inside the three opening lines of a hand-off.
 
+## Rationalisations to refuse
+
+| The excuse | What to do |
+|---|---|
+| "They said it was too verbose, so I cut it" | Explain it more simply. Too verbose means simplify, never drop. |
+| "The diagram speaks for itself" | Annotate every arrow and box. It does not. |
+| "These numbers read fine as a sentence" | Three or more numbers that compare or make a whole are a chart. Render two or three forms and keep the clearest. |
+| "One overview picture covers it faster than steps" | For a reader new to it, walk it step by step. Boxes joined by arrows are a recap, not the explanation. |
+| "A summary at the top helps them orient" | Only if every word in it is already defined. Otherwise it goes at the end. |
+| "The docs say so" | Check the code. Cite what you checked. |
+| "An example would make it longer" | The example is the explanation. Cut prose instead. |
+| "The reader knows this term" | Check the prerequisites list. If it isn't there, ground it on the page. |
+| "Prose describes the change well enough" | Show the change as a diff of the shape the reader already knows. |
+| "The HTML parses, so it is fine" | That is not a preview. Render it, screenshot every section, look, fix. Never publish unpreviewed. |
+
