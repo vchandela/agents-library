@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- "Check it yourself" where the user decides, not only in chat: the chief-of-staff board and daily brief ("Needs you" items carry the one fact the recommendation rests on and how to check it), the `write-spec` interview (each question carries the fact that would change the answer), and the `ship` stage approval (the hand-off carries a check-it-yourself question). PR descriptions and official records are unchanged.
 - `explain-simply`: a "Pick the form first" block (decision, mechanism, comparison, a happened-line, an explain request) so an agent chooses the smallest form that does the job before it writes; the post-compaction hook now always names `explain-simply`, because 11 sessions launched it 12 times on 30 Nov 2026 while writing 768 replies; the long excuses table moves to `references/explaining.md`.
 - `scripts/quiet-turn-log.py` (Stop hook, log only): counts the turns another session woke that end in more than 40 words with nothing for the user to decide, in `~/.claude/logs/quiet-turns.jsonl`. On 30 Nov 2026, 5 of 22 such turns in the five work threads broke core rule 8, and the coordinator now counts them at each brief. `setup` installs it.
 - `chief-of-staff` status line: the default layout now shows the signed-in organisation after the model (`[Sonnet 5.5 · high] · org Anyscale`), read from the login file's organisation name only, so two accounts are told apart at a glance. `setup-machine` installs it into every machine's `~/.claude/statusline-command.sh`, and the status line applies to every session.
