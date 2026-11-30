@@ -1,7 +1,7 @@
 #!/bin/bash
 # Two-line Claude Code status line.
 #
-#   ➜  myrepo git:(main) ✗ [Opus 5.5 · medium]
+#   ➜  myrepo git:(main) ✗ [Opus 5.5 · medium] · org Acme
 #   ctx 5% · $0.46 · 1m34s · +0/-0 · 5h 8% resets 19:10 IST · 7d 2% resets Fri 21:50 IST (both in IST)
 #
 # Line 1 approximates Oh My Zsh's "robbyrussell" theme, plus the model and its effort level.
@@ -35,6 +35,10 @@ echo "$input" | jq -c 'select(.rate_limits != null) | {at: (now | floor), rate_l
 # usage.json is still written above, because analyze-agent-transcripts paces on it.
 [ -z "$cwd" ] && cwd="$PWD"
 
+# The organisation of the signed-in account, so two accounts are told apart at a glance.
+# It comes from the login file; no key or token is read, and an API-key login has none.
+org=$(jq -r '.oauthAccount.organizationName // empty' "$HOME/.claude.json" 2>/dev/null)
+
 BOLD_GREEN=$'\033[1;32m'; BOLD_CYAN=$'\033[1;36m'
 BLUE=$'\033[0;34m';      RED=$'\033[0;31m'
 YELLOW=$'\033[1;33m';    GREEN=$'\033[0;32m'
@@ -66,6 +70,9 @@ if [ -n "$model" ]; then
   model_segment=" ${MAGENTA}[${model}]${RESET}"
 fi
 
+org_segment=""
+[ -n "$org" ] && org_segment=" ${DIM}· org${RESET} ${GREEN}${org}${RESET}"
+
 secs=$(( dur_ms / 1000 ))
 if [ "$secs" -ge 3600 ]; then dur=$(printf '%dh%dm' $((secs/3600)) $((secs%3600/60)))
 elif [ "$secs" -ge 60 ]; then dur=$(printf '%dm%ds' $((secs/60)) $((secs%60)))
@@ -96,6 +103,6 @@ for p in "${parts[@]}"; do
   metrics="${metrics}${p}"
 done
 
-printf '%s➜%s  %s%s%s%s%s\n%s\n' \
-  "$BOLD_GREEN" "$RESET" "$BOLD_CYAN" "$(basename "$cwd")" "$RESET" "$git_segment" "$model_segment" \
+printf '%s➜%s  %s%s%s%s%s%s\n%s\n' \
+  "$BOLD_GREEN" "$RESET" "$BOLD_CYAN" "$(basename "$cwd")" "$RESET" "$git_segment" "$model_segment" "$org_segment" \
   "$metrics"
