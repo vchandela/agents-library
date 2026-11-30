@@ -51,7 +51,7 @@ This skill also names `references/engineering-principles.md`, `references/respec
 
 Ask before overwriting an existing `REVIEW.md`: show the diff and keep the repo's own wording where it does the job. Create `review-evals/incidents/` and `review-evals/clean/`, each with a `TEMPLATE/` case (`case.md` and `patch.diff`), so the first real incident has a slot; the case format is `references/review-evals.md`, "The set". An incident fills the incident set, and a known-good change fills the clean set only when the repo opts in.
 
-The references this skill names rely on these, so read them in full too: `references/judgement.md` (what to add beyond the request, and when to stop), `references/core.md` (the core actions).
+The references this skill names rely on these, so read them in full too: `references/judgement.md` (what to add beyond the request, and when to stop), `references/core.md` (the core actions), `references/engineering-principles.md` (how to design, build and review a change), `references/respect-human-attention.md` (what a reader's time is worth), `references/testing.md` (how to test, and what counts as evidence), `references/verification.md` (the six rules for generated answers), `references/visuals.md` (charts, diagrams and the visuals checklist).
 
 ## 3. One source, read the same way by every agent
 
