@@ -49,7 +49,7 @@ def main() -> int:
         return 0
     if WRITING_SKILL not in names:
         names.append(WRITING_SKILL)
-    print(f"Re-launch these skills: {', '.join(names)}.")
+    print(f"Re-launch these skills: {', '.join(names)}. Where a memory file and this summary differ, trust the memory file.")
     return 0
 
 

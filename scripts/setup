@@ -43,6 +43,7 @@ HOOKS = [
     ("Stop", None, "review-request-check.py", 10),
     ("Stop", None, "quiet-turn-log.py", 5),
     ("SessionStart", "compact", "session-rules.py", None),
+    ("UserPromptSubmit", None, "rules-changed.py", 5),
 ]
 MEMORY_DIR = "~/.claude/memory"  # references/adherence.md:39: one memory folder for every session
 CLAUDE = Path(os.path.expanduser("~")) / ".claude"

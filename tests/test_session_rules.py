@@ -30,14 +30,14 @@ class SkillsToRelaunch(unittest.TestCase):
     def test_a_transcript_with_skill_calls_prints_each_skill_once_in_first_use_order(self):
         code, out = run_hook(TRANSCRIPT)
         self.assertEqual(code, 0)
-        self.assertEqual(out.strip(), "Re-launch these skills: ship, explain-simply.")
+        self.assertEqual(out.strip(), "Re-launch these skills: ship, explain-simply. Where a memory file and this summary differ, trust the memory file.")
         self.assertNotIn("decoy", out)
 
     def test_a_transcript_with_no_skill_calls_still_names_the_writing_skill(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "t.jsonl"
             path.write_text(json.dumps({"type": "user", "message": {"role": "user", "content": "hello"}}) + "\n")
-            self.assertEqual(run_hook(path), (0, "Re-launch these skills: explain-simply.\n"))
+            self.assertEqual(run_hook(path), (0, "Re-launch these skills: explain-simply. Where a memory file and this summary differ, trust the memory file.\n"))
 
     def test_a_missing_transcript_prints_the_generic_reminder_and_still_exits_zero(self):
         for path in (Path("/nonexistent/t.jsonl"), None):
