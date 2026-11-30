@@ -55,7 +55,7 @@ The state file records each artifact's link and source path, so the author, the 
 
 ## The message to the user leads with the decision
 
-When work reaches the user, the reply in their tab opens with what they must do and what it unblocks. It takes three lines or fewer: the link, the one decision or action (merge, approve, answer question N, run this command), and what waits behind it. Everything else sits below one "Detail" line, and the user can skip it: what was checked, the review rounds, the CI runs. A turn with nothing to decide is one short line (`references/core.md`, rule 8), never a report.
+When work reaches the user, the reply in their tab opens with what they must do and what it unblocks. It takes three lines or fewer: the link, the one decision or action (merge, approve, answer question N, run this command), and what waits behind it. Everything else sits below one "Detail" line, and the user can skip it: what was checked, the review rounds, the CI runs. A turn with nothing to decide is one short line (`references/core.md`, rule 8), never a report. When the change swaps one process for another, the plain meaning of the new thing and one real example, today next to later, come before the detail.
 
 Why: on 30 Nov 2026, 15 messages in five work threads carried a decision or a hand-off, with a median of 205 words and a longest of 452. Also, 5 of 22 turns woken by another session were progress reports with nothing to decide (user: "make sure I only read what truly needs me"). `scripts/quiet-turn-log.py` counts the second kind.
 

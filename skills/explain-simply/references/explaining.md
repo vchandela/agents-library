@@ -2,6 +2,18 @@
 
 How to make a reader understand something new: a system, a concept, a decision. `writing-voice.md` covers the words; this file covers the order and the evidence.
 
+## Contents
+
+- Build from the ground up
+- Show, do not characterise
+- Answer questions where they arise
+- Words
+- Devices that landed
+- From research to the doc others read
+- Teach while you tell (chat, specs and plans)
+- Rationalisations to refuse
+- Explain a swapped process with today and later
+
 ## Build from the ground up
 
 Each idea rests on the one before it.
@@ -97,4 +109,11 @@ The user trusts a thread's output so much that he sometimes skims it and assumes
 | "The reader knows this term" | Check the prerequisites list. If it isn't there, ground it on the page. |
 | "Prose describes the change well enough" | Show the change as a diff of the shape the reader already knows. |
 | "The HTML parses, so it is fine" | That is not a preview. Render it, screenshot every section, look, fix. Never publish unpreviewed. |
+
+## Explain a swapped process with today and later
+When a change replaces one process with another, explain it in this order (user, 30 Nov 2026: "I liked the last one").
+- **The new thing in one plain sentence first.** Say what it is before any setting name ("a merge queue is a waiting line for pull requests").
+- **One real example, today next to later.** Walk two real open items through both processes as numbered steps, so the reader sees what changes.
+- **One table of what stays the same and what turns off.** Then what this change touches, then the open questions as plain sentences.
+A hand-off that opened with the decision and then used words the reader had not met read worse than one that explained the thing first.
 

@@ -28,6 +28,7 @@ Before you write, ask what the message has to do for the reader, then use the sm
 - **He must decide or act:** the decision in three lines, then "Check it yourself" (`references/handoff-protocol.md`).
 - **He must understand a mechanism:** one picture built on one real example, with two sentences under it at most (core rule 11).
 - **He must compare options:** the options side by side, a verdict on each, and your pick.
+- **A change swaps one process for another:** the new thing in one plain sentence, then one real example today next to later, then one table of what stays (`references/explaining.md`).
 - **He only needs to know it happened:** one short line (core rule 8).
 - **He asked "explain":** plain words first, one step per message, and let him say "next".
 
