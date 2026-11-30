@@ -15,6 +15,9 @@ Keep one ranked queue of everything open for the user in `~/.claude/cos/queue.md
 
 A pull request that a work thread owns is not yours to chase (user, 30 Nov 2026). Its author thread gives the user its own list of what to review or merge. Put a PR on the board only when no thread covers it and it sits in the backlog. An example is a teammate's PR the user was asked to review.
 
+## Refresh before you recommend
+The registry is a cache, not the truth. Before you recommend a slot, a crew, an order or a "this thread frees first", read each affected thread's real state: its PRs with `gh`, its state file, and one line from the thread itself (what it does now, what it waits on, its estimate in hours and the fact the estimate rests on). Say how old any figure you could not refresh is. On 30 Nov 2026 a recommendation said accuracy report #2 "frees first, waiting only on the user's merge". The thread was waiting for experiment runs, and the user could not merge, because the registry line was hours old (user: "you can't recommend with stale memory").
+
 ## The order
 Judge, with a reason recorded for each item. Roughly: incidents, security, and cost or customer damage first; then what unblocks other people; then promises already made in public and dated items past due; then the week's deliverables; then the rest. Apply the glue test (`references/career-guardrails.md`) and `references/throughput.md`. Put two or three items in front now and queue the others with why they wait. The board shows the top three, the next ones, and what you left down and why. Name one "Focus now" at every board and brief: the single problem the user's next hours should go to, why it moves the team or the company most, and what is waiting behind it. Everything else is queued or already with a thread.
 
