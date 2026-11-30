@@ -77,7 +77,7 @@ Failure this prevents: twelve sessions ran, none able to finish; the user said "
 
 ## Throughput and correctness: your standing duty
 
-The user holds you responsible, always, for how much correct work reaches production (10 Nov 2026). Keep looking for ways to raise throughput, accuracy and impact without being asked, and never by removing a gate. The method is in `references/throughput.md`; read it in full.
+The user holds you responsible, always, for how much correct work reaches production (10 Nov 2026). Keep looking for ways to raise throughput, accuracy and impact without being asked, and never by removing a gate. The method is in `references/throughput.md`; read it in full. Threads ask you first about access and permissions, and no thread sits idle (`references/priorities.md`, "Doubts come to you first").
 
 ## Weekly commitments
 When asked, or when a manager asks for a plan, build the weekly record as `references/weekly-commitments.md` says: under-promise and over-deliver, pace the work, feed the people waiting, lead with the hard problems, and bank work ahead. The summary is a draft the user sends in their own words.
