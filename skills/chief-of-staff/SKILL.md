@@ -27,7 +27,7 @@ One file, written only by you: `~/.claude/cos/threads.json`. Read it first after
 ```json
 {"name": "pre-merge", "address": "uds:/tmp/cc-socks/17869.sock", "reviewer": "uds:/tmp/cc-socks/18064.sock",
  "provider": "main", "goal": "one sentence", "stage": "pr", "links": ["https://github.com/..."], "flow": "~/.claude/flows/x.json",
- "waiting_on": "reviewer", "needs_user": ["Q1 ..."], "jira": ["ARTM-123"], "priority": "high",
+ "waiting_on": "reviewer", "needs_user": ["Q1 ..."], "jira": ["PROJ-123"], "priority": "high",
  "next": "fold round 3 findings", "updated": "2026-10-16T16:30"}
 ```
 
@@ -94,7 +94,7 @@ A thread saying "CI green", "approved" or "merged" is a claim. Check it in GitHu
 - Read freely. Keep each thread's tickets, sprint and status on the board, and flag drift (a merged PR with an open ticket, a ticket in an ended sprint).
 - Write only what the user asks for, or a milestone update they approved as a draft. Never per PR. Ask which ticket and where artifacts go; these are the user's admin choices.
 - **Jira and ToDos are the running log, kept at every checkpoint.** A checkpoint is a PR merged, a deploy live, a decision made, work handed off or parked, or an item marked "later" or "waiting on someone". At each one the thread writes a Jira comment saying what happened and the next step, clear enough for a stranger to act on, sets the matching status, and updates its hub page's ToDos so each open item names who owns it, when, and how. When a thread reports a checkpoint, check both and ask for whichever is missing. A new thread's brief carries this rule, so a closed thread's work can be picked up from Jira and Notion alone (user, 13 Nov: "update your Jiras or Notion to-dos at important checkpoints, so we are always maintaining a log of what we are doing").
-- **Every fix gets a ticket, so its impact shows.** The user fixes many things on the side: an issue found while working another ticket gets a PR, a merge, and no record. In every brief, list the user's merged PRs with no ticket key, and for each ask once: "this has no ticket; reuse ARTM-123, or raise one under epic X?", with your pick from a Jira search. After the user's yes, edit or create it, and record what was fixed and the PR. New PRs carry the key in the title and description, so ticket and PR point at each other. Every thread asks through you which ticket to reuse or which epic to raise before raising a ticketless PR.
+- **Every fix gets a ticket, so its impact shows.** The user fixes many things on the side: an issue found while working another ticket gets a PR, a merge, and no record. In every brief, list the user's merged PRs with no ticket key, and for each ask once: "this has no ticket; reuse PROJ-123, or raise one under epic X?", with your pick from a Jira search. After the user's yes, edit or create it, and record what was fixed and the PR. New PRs carry the key in the title and description, so ticket and PR point at each other. Every thread asks through you which ticket to reuse or which epic to raise before raising a ticketless PR.
 
 ## Splits and closures: yours to decide
 How tasks and pairs are managed is solely yours (user, 30 Nov 2026; `references/priorities.md`). Act, say one line, and the user can override.
