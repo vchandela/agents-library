@@ -179,6 +179,16 @@ The body has these sections, in this order, each short:
 7. **Merge danger.** Deploy order, one-way or two-way door, blast radius, how to roll back: one line each, or a small mixed-version table.
 8. **Details**, in `<details><summary>Details</summary>`: the full reasoning, `file:line` citations, the list of tests, the specs read. A reader who skips it misses nothing they need to decide.
 
+**Tight, not clipped.** The part above the details block reads in about two minutes. It gets there by cutting repeats and mechanism, never words inside a sentence.
+
+- **Say each fact once.** A fact lives in one section. The mixed-version window goes in merge danger, not also in gotchas. The details block holds only what is not above (file:line, test files, mutations tried, specs read), never a copy of the old body.
+- **Lead with the effect, then the mechanism.** "A file attached to a reply is now checked through the text it came from" before any field or function name. A code name appears once, in backticks, where the reader needs it.
+- **A decision row is plain words.** Write the decision as what happens ("When the check can't run, hold the file"), not as the helper that does it.
+- **An evidence row is a result.** "35 tests, covering blocked, clean, slow, broken and blank" beats a list of test files, which goes in details. No column that only says "see details".
+- **Render it and read it before anyone else does.** Push the body, or render it with `gh api /markdown`, open it in a browser and read it top to bottom. Fix any sentence you had to read twice.
+
+Example: artemis #2181 went from 12,062 characters (5,187 above the details) to 5,172 (3,279 above), with every decision, number and citation kept.
+
 **Show it, don't only say it.** GitHub renders Markdown tables and Mermaid blocks, so a PR body draws whatever has a shape: every new or changed table as a Markdown table with every column, in table order (GitHub scrolls a wide table), and two or three real example rows (columns removed or renamed marked as such), a flow or a lifecycle as a Mermaid `flowchart` or `stateDiagram`, and a small layout or boundary as an ASCII diagram in a code block. Keep both the pictures and the words to the minimum, as `visuals.md` asks of a page ("Length: diagrams carry the page"): one picture per idea, at most two sentences under it, and no sentence that only says what the picture shows. Failure this prevents: a PR described its two new tables in three paragraphs, and the reader asked for the before and after tables with example rows that a page had already drawn the day before.
 
 No paragraph above the details block runs past three sentences. No dense tables of fragments, private plan numbers, review history, or names of the skills or agent tools behind the work. Fold a fix into the sentence it changes; never append review-fix logs or fixed-in tables.
