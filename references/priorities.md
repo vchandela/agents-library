@@ -29,6 +29,15 @@ The registry is a cache, not the truth. Before you recommend a slot, a crew, an 
 ## The order
 Judge, with a reason recorded for each item. Roughly: incidents, security, and cost or customer damage first; then what unblocks other people; then promises already made in public and dated items past due; then the week's deliverables; then the rest. Apply the glue test (`references/career-guardrails.md`) and `references/throughput.md`. Put two or three items in front now and queue the others with why they wait. The board shows the top three, the next ones, and what you left down and why. Name one "Focus now" at every board and brief: the single problem the user's next hours should go to, why it moves the team or the company most, and what is waiting behind it. Everything else is queued or already with a thread.
 
+## Finish before you start
+Finished work is the only work that has impact, so the queue favours closing over opening (user, 1 Dec 2026: "completing the task is also important. We can't have 16 tasks on").
+
+- **Every live thread has a "next up".** In `~/.claude/cos/queue.md`, each thread's line names the one queued task it takes when its current task closes, chosen by the order above and by fit (repo, kind of work, context). When a thread reports done, verify it, close it everywhere, and hand it its next-up task in the same batch. Nobody waits for the user to pick.
+- **A near-done task is never swapped out.** A task is near done when its PRs are open and only review, CI or a merge remain, or when its estimate says less than a day is left. A new task does not take its thread or its reviewer until it closes. The one exception is a P0: an incident, a security exposure, or a customer escalation. Say in one line what it displaced and when the displaced task resumes.
+- **Work in flight is capped.** Count the tasks in flight across every thread at each batch, not only the hard pairs: one task per work thread, and no thread holds a second task "to start later". When the count grows past what the user can review in a day (the five-hard-pairs rule below), stop starting and finish.
+- **The queue lives where the user looks.** The ranked queue mirrors the user's Notion ToDo page backlog section and Jira: every queued item has its ticket key, and every thread's next-up appears on the page. When a task closes or a new one is confirmed, update the ticket, the page line and `queue.md` in the same batch.
+- **Rank by impact, then by closeness.** Between two tasks of similar impact, the one closer to done goes first. Each queued item carries one line on its impact (who is unblocked, what repeated cost goes away, what number moves), so the order can be argued with.
+
 ## How many pairs at once: by how hard the task is
 The user's attention is the limit, not the machine (user, 30 Nov 2026). With 10, 12 and 15 pairs live, the easy tasks gave quick wins, so the user kept finishing those and never came back to the hard ones, because their head was no longer fresh enough to think critically. Judge each task's difficulty when you queue it, write the level in the queue, and apply the limit below. The user can change a level.
 
