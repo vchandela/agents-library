@@ -42,7 +42,7 @@ Real examples to copy the shape from: his reply to Harshil on the web step (#art
 
 ## PR descriptions
 
-- Follow the eight sections in `references/engineering-principles.md`, "Pull requests": what it does, why, key decisions as a `Decision | Why | Trade-off` table, gotchas, still open, an evidence table, merge danger, and a collapsed details block.
+- Follow the eight sections in `references/engineering-principles.md`, "Pull requests": what it does, why, key decisions as a `Decision | Why | Verdict` table with ✅ or ❓ per row, gotchas and still open with the same verdicts, then evidence, merge danger and details, each collapsed.
 - Pictures over paragraphs. No paragraph above the details block runs past three sentences.
 - Full sentences with normal capitals. This is an official record, so no Slack casualness.
 
