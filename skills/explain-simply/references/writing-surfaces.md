@@ -14,7 +14,7 @@ The user reads this in a terminal, in between other work.
 - The decision or the answer comes first. Then what changed, then the ask.
 - Short paragraphs with a blank line between them. Bullets or numbers for anything that is a list.
 - A picture (a table, an ASCII flow) when something has a shape (`references/visuals.md`).
-- One "Waiting on you" list at the end, each item with your pick (`references/core.md` rule 4). One "Check it yourself" line under a decision (`references/explaining.md`).
+- One "Waiting on you" list at the end, each item with your pick (`references/core.md` rule 4). Never a "Check it yourself" or "What I did not check" section: run the checks first (`references/explaining.md`).
 - Ticket keys are fine in chat, beside plain words for what the ticket does.
 
 ## Slack drafts the user will send

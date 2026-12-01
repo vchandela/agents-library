@@ -25,7 +25,7 @@ Example. Terse: "One outcome per answer, ids not text." Simple: "A harmful answe
 
 Before you write, ask what the message has to do for the reader, then use the smallest form that does it:
 
-- **He must decide or act:** the decision in three lines, then "Check it yourself" (`references/handoff-protocol.md`).
+- **He must decide or act:** the decision in three lines, with the evidence you already checked (`references/handoff-protocol.md`).
 - **He must understand a mechanism:** one picture built on one real example, with two sentences under it at most (core rule 11).
 - **He must compare options:** the options side by side, a verdict on each, and your pick.
 - **A change swaps one process for another:** the new thing in one plain sentence, then one real example today next to later, then one table of what stays (`references/explaining.md`).
@@ -43,7 +43,7 @@ Before you send anything a person reads (chat, spec, plan, PR), read it as a sma
 - **A name from the code is never the explanation.** Write "the runs that started from a message in the #support-triage channel", not "sessions whose source id is a #support-triage thread".
 - **When the user says "I didn't get this", fix the class.** Search the whole text for the same kind of problem, fix every place, and say how many you changed. In one session the user flagged this kind of problem about 30 times, one place at a time.
 
-**In chat, specs and plans, also teach and show where you could be wrong.** The user skims a trusted thread and assumes it is right, so under the decision put one "Check it yourself" question per decision, the evidence to answer it, and one line on what you did not check. The steps are in `references/explaining.md`, "Teach while you tell". PR descriptions and official records stay as they are.
+**Check it yourself, never hand the check over.** Run every check before you write, and never add a "Check it yourself" or "What I did not check" section. Only what needs a permission or access the user holds goes to them, in "Waiting on you" (`references/explaining.md`).
 
 Explain from first principles, with examples grounded in reality.
 

@@ -10,7 +10,7 @@ How to make a reader understand something new: a system, a concept, a decision. 
 - Words
 - Devices that landed
 - From research to the doc others read
-- Teach while you tell (chat, specs and plans)
+- Check it yourself, never hand the check over
 - Rationalisations to refuse
 - Explain a swapped process with today and later
 
@@ -84,16 +84,13 @@ A design that will be presented runs through three pages, and the second one is 
 
 Failure this prevents: a 30-section research page went to review; only the later walkthrough produced a doc the team could read.
 
-## Teach while you tell (chat, specs and plans)
+## Check it yourself, never hand the check over
 
-The user trusts a thread's output so much that he sometimes skims it and assumes it is correct (user, 30 Nov 2026). In chat, specs and plans the text should also teach him and show where it could be wrong, so that reading it is a check and not an act of trust. PR descriptions, commit messages, Jira, Notion pages and other official records keep their own shape and are left alone.
+Run every check the reader would want, in the same turn, before you write (user, 1 Dec 2026: "anything you folks think needs to be checked, check yourself. only come to me with things that you don't have permission"). Read-only checks on live systems count: the code, `gh`, the logs, Grafana, the AWS read profile.
 
-- **Decision first, teaching below.** The first lines stay the decision (`references/handoff-protocol.md`). The teaching sits under one "Check it yourself" heading, so a reader with one minute can still decide.
-- **One question per decision that exposes its assumption.** It is the question whose answer would change the pick. Give the evidence to answer it (a command, a `file:line`, a number) and say which answer flips the recommendation. For example: "Does the Terraform allowlist cover every thread? The deciding fact is where he said it: in ag-proxy's tab, so another thread asks him once first."
-- **Say where it could be wrong.** One line: what was not checked or could not be, and the cheapest way to check it.
-- **Predict before the result, sometimes.** In a discussion he opened, ask for a guess before a number ("how many of these 22 turns were progress only?"). Never in a hand-off.
-- **Teach a new idea once, with its reason.** A new mechanism gets one sentence on why it works that way, plus one real example (core rule 3). Never a lecture.
-- **Limits.** At most three check-it-yourself items in a message. None on a status line, none on a turn another session woke (core rule 8), and none inside the three opening lines of a hand-off.
+- **No "Check it yourself" and no "What I did not check" in any reply.** Those sections hand the user work a thread can do.
+- **State what you checked as part of the claim**, with its source in the same sentence ("CI is green on 4f2c1a9 (gh pr checks 1381)"), as `references/core.md` rule 2 says.
+- **What you truly cannot check** needs a permission or an access only the user holds. It goes in the one "Waiting on you" list, with what it unblocks and your pick (core rule 4). Never as a caveat line.
 
 ## Rationalisations to refuse
 
