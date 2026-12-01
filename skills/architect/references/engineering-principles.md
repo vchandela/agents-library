@@ -172,7 +172,7 @@ The body has these sections, in this order, each short:
 
 1. **What this does.** Two or three sentences, then one picture of the change: a before and after on one real example, a Mermaid flow or an ASCII diagram.
 2. **Why.** The problem on one real example, in a few sentences or a small before and after block.
-3. **Key decisions.** One table, one row per decision: `Decision | Why | Trade-off`. The trade-off cell says what it costs or which option lost and why. Each cell is one short sentence. A decision that needs more gets a picture under the table, never a paragraph.
+3. **Key decisions.** One table, one row per decision: `Decision | Why | Trade-off`. The trade-off cell says what it costs or which option lost and why; a cell that names no cost or rejected option is wrong, so find the cost or move the row to the details block. Each cell is one short sentence, and a name from the code gets its plain words in the same cell. A decision that needs more gets a picture under the table, never a paragraph.
 4. **Gotchas.** Bullets, one sentence each: behaviour a reviewer or an on-call person would not guess, such as a retry that posts twice or a mixed-version window.
 5. **Still open.** Bullets, one sentence each: what this PR leaves for later, and what can only be proven after merge, each with who checks it and when (`references/core.md` rule 2 still holds: check everything you can before merge).
 6. **Evidence.** A table, at most five rows: `Check | Result | Link`. Test counts, mutation checks, the full-suite run, a live check.
