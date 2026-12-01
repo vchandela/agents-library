@@ -25,7 +25,7 @@ Apply `references/judgement.md`: the checks below are a floor. Report what an ex
 
 **1. Design.** Does this solve the right problem? Are the abstractions well chosen? Is there a simpler shape with less surface area?
 
-Read the spec or issue the change came from. Report three things on their own, quoting the spec line for each: what it asked for that is missing or partial, what the diff does that nobody asked for, and what looks done but behaves wrong. Keep these apart from code quality findings: a change can follow every convention and still build the wrong thing.
+Read the spec or issue the change came from. A ❓ verdict or a "Pragmatic" one without the user's recorded yes in the PR description is a finding: the author settles those with the user before the PRs go up (`references/handoff-protocol.md`, "Gates"). Report three things on their own, quoting the spec line for each: what it asked for that is missing or partial, what the diff does that nobody asked for, and what looks done but behaves wrong. Keep these apart from code quality findings: a change can follow every convention and still build the wrong thing.
 
 **2. Consistency.** Does it match the patterns and naming already in the codebase? Flag deviations only when they mean something. Name a code smell as a possibility ("possible feature envy"), never as a violation. A convention the repo documents overrides it.
 

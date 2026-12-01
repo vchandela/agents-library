@@ -78,7 +78,7 @@ Implementation rarely ends at the first push. Rounds of review feedback follow, 
 - **Reply on GitHub only when the fix is clear and done in full.** Anything partial, deferred, rejected or a judgement call goes to the user first, as options with your pick, and the reply is posted only after they decide. The user tends to resolve a comment once it has a reply, so a reply posted without asking settles the question for them. Failure this prevents: a bot flagged a lookup that read every row on each poll, the author replied "left it, it's cheap", and the user would have asked for an index.
 - **Never cut verification to save time.** Run the tests, the per-PR checks and a real-database run where the fix depends on it, however long it takes. Example: a savepoint fix that passed on SQLite was only proven by reproducing the bug on a throwaway Postgres container.
 - **Stacks: apply `references/stacked-prs.md`.** Never a plain `--force` and never amend a pushed commit. The lease is only for a stack rebuilt onto a moved main, and every merge passes `references/stack-merge-check.sh` first.
-- **A PR description** follows `references/engineering-principles.md`, "Pull requests". Write it with the `explain-simply` skill and keep only the final text.
+- **A PR description** follows `references/engineering-principles.md`, "Pull requests". Write it with the `explain-simply` skill and keep only the final text. Before the PRs go up, make every pragmatic decision long-term where you can and send the user one batched ask for what is left and every ❓ gotcha, so the hand-off carries only ✅ (`references/handoff-protocol.md`, "Gates").
 
 ## Done when
 
