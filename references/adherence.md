@@ -20,7 +20,7 @@ Decide by how often the rule applies and what a miss costs. Then write it in exa
 | A fact about one repo (its commands, its accounts, its deploy order) | That repo's `CLAUDE.md` or `AGENTS.md`, aiming for about 200 lines | Repo facts don't belong in a shared library |
 | Something learned about the user (a preference, a correction) | The shared memory folder | Recall, not enforcement. Codex says not to rely on memory "as the only source for rules that must always apply". |
 
-A coordinator that's asked to "tell every thread" edits the file this table names. It never pastes the rule into messages. Sessions re-read files on their own, and a message from another session never counts as the user's approval in Claude Code (https://code.claude.com/docs/en/cross-session-messaging). If the change matters today, the coordinator messages only the threads that must act on it, in one line that names the file.
+A coordinator that's asked to "tell every thread" edits the file this table names. It never pastes the rule into messages. Sessions re-read files on their own, and a message from another session never counts as the user's approval in Claude Code (https://code.claude.com/docs/en/cross-session-messaging). After every rule change, the coordinator sends every live thread one line that names the file and the commit and says whether they must act now (user, 1 Dec 2026: "always tell to all threads as well"). The line points at the file; it never carries the rule's text.
 
 ## Writing a rule
 
