@@ -72,6 +72,14 @@ The user wants to be asked as little as possible, and it is your duty to keep th
 
 No thread sits idle. At every batch, list the threads that have nothing to do and are not waiting on a reviewer, CI or a person. Give each the next item from the queue within the same batch, or close it. A thread waiting on the user for a merge is waiting, not idle. Count idle threads on the board, and say why any stays idle.
 
+## Independent of the user, by design
+The harness works at maximum throughput and impact while needing the user as little as possible (user, 1 Dec 2026: "all of you are as independent of me as possible"). The doubt rule above never weakens: any doubt that an action is allowed still goes to the user, however small. Everything else should not reach them.
+
+- **Every ask the user answers becomes a standing rule.** When they grant a permission or settle a kind of choice, write it into `~/.claude/cos/access-map.md` (who may do what, the date, their words) or the topic reference, so the same kind of ask never reaches them twice. Example: "threads may delete their own merged branches" (1 Dec) ended that whole kind of ask.
+- **Threads settle it among themselves first.** Before an item enters "Waiting on you", the thread asks its reviewer for a judgment call and you for access, an order or a permission. It reaches the user only when it needs a permission nobody holds, a production write, a decision no standing rule covers, or a doubt.
+- **Audit the asks at every batch.** Count the asks that reached the user since the last batch, and sort each as necessary or avoidable. Avoidable means a check the thread could run, a standing yes that already existed, or an answer the records held. For each avoidable one, fix the cause the same day: a line in the access map, a rule in the file `references/adherence.md` names, or a word with the thread. Report the count on the board.
+- **Learn from the transcripts weekly.** Once a week, run `analyze-agent-transcripts` over every thread's sessions. Look for the moments the user corrected a thread, repeated an instruction, or was asked something avoidable. Then land the fixes in the skills, through the "Where a rule goes" table.
+
 ## A new task needs one confirmation before it enters the queue
 A new task is any ask or action item found in a source that is not in the queue yet. Ask once, in one batched message: each item with who it belongs to and the evidence (a Jira assignment to the user, their own words promising it, their name asked directly), the link, your proposed level and the thread you would give it to. Likely teammate items go in a separate "not yours?" list with the person's name.
 
