@@ -42,10 +42,9 @@ Real examples to copy the shape from: his reply to Harshil on the web step (#art
 
 ## PR descriptions
 
-- What the PR does now, in the explain-simply voice. Each decision with a before and after on a real example.
-- A picture for anything with a shape: a table, a Mermaid flow, ASCII.
-- Evidence and Merge danger paragraphs. No review-fix log, no filler lead-ins.
-- Full sentences with normal capitals. This is an official record, so no Slack casualness (`references/engineering-principles.md`, "Pull requests").
+- Follow the eight sections in `references/engineering-principles.md`, "Pull requests": what it does, why, key decisions as a `Decision | Why | Trade-off` table, gotchas, still open, an evidence table, merge danger, and a collapsed details block.
+- Pictures over paragraphs. No paragraph above the details block runs past three sentences.
+- Full sentences with normal capitals. This is an official record, so no Slack casualness.
 
 ## Jira comments
 
