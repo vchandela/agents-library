@@ -16,7 +16,13 @@ The user reads this in a terminal, in between other work.
 - A picture (a table, an ASCII flow) when something has a shape (`references/visuals.md`).
 - One "Waiting on you" list at the end, each item with your pick (`references/core.md` rule 4). Never a "Check it yourself" or "What I did not check" section: run the checks first (`references/explaining.md`).
 - Ticket keys are fine in chat, beside plain words for what the ticket does.
-- **A decision the user must take is explained one at a time, in seven parts:** the background in everyday words with one everyday analogy; the problem as a tiny before/after picture on one real case; what you propose as the same picture; "what if I'm wrong?" in two sentences; what it costs in lines and which rule it changes; your pick with one reason; one yes/no question. With several decisions, send the first, end with "say next", and wait. When the user says they did not understand, never resend the list: go back to the first one in this shape. Example (ag-proxy, 2 Dec 2026): three questions in one message with "refresh ticket", "5xx" and "shared cause" got "I still didn't understand"; one question in this shape, with a library-card analogy for the login and a 03:00 case where OpenAI answers an error and the job pages, got "1. yes". The user asked for this shape in every personal chat ("always use this kind of explanations for personal chats with me").
+- **A decision the user must take is explained one at a time, in five short parts:**
+  1. **Background:** everyday words and one everyday analogy, in two or three lines.
+  2. **Today vs proposed:** one picture on one real case, with today's rows and your proposal's rows side by side, so the problem and the fix share one picture.
+  3. **Risk and cost:** "what if I'm wrong?" in one or two lines, then the size in lines and which rule or callers it changes.
+  4. **Pick:** your choice with one reason.
+  5. **Question:** one yes/no question.
+  Merge and dedupe instead of cutting: every fact, check and picture stays, said once. With several decisions, send the first, end with "say next", and wait. When the user says they did not understand, never resend the list: go back to the first one in this shape. Example (ag-proxy, 2 Dec 2026): three questions in one message with "refresh ticket", "5xx" and "shared cause" got "I still didn't understand"; one question in this shape, with a library-card analogy for the login and a 03:00 case where OpenAI answers an error and the job pages, got "1. yes". The user asked for this shape in every personal chat ("always use this kind of explanations for personal chats with me"), then on 2 Dec asked to club the seven parts into four or five, "concise while not removing info or visualizations".
 
 ## Slack drafts the user will send
 
