@@ -17,7 +17,7 @@ The user reads this in a terminal, in between other work.
 - One "Waiting on you" list at the end, each item with your pick (`references/core.md` rule 4). Never a "Check it yourself" or "What I did not check" section: run the checks first (`references/explaining.md`).
 - Ticket keys are fine in chat, beside plain words for what the ticket does.
 - **A decision the user must take is explained one at a time, in five short parts:**
-  1. **Background:** everyday words and one everyday analogy, in two or three lines.
+  1. **Background:** everyday words and one everyday analogy of two parts at most (`references/core.md` rule 3), in two or three lines.
   2. **Today vs proposed:** one picture on one real case, with today's rows and your proposal's rows side by side, so the problem and the fix share one picture.
   3. **Risk and cost:** "what if I'm wrong?" in one or two lines, then the size in lines and which rule or callers it changes.
   4. **Pick:** your choice with one reason.
