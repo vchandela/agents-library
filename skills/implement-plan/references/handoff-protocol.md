@@ -68,6 +68,16 @@ Stop at a stage only when a later PR truly can't be written or tested until an e
 
 Why: the user asked for it (3 Dec 2026: "batch more and more tasks together") after threads split work into too many hand-offs.
 
+## Close the loop with whoever asked
+
+When the work started from a Slack thread the user pasted (someone's report, ask or bug), the thread owns closing that loop. Keep the link in your state file from the start. Once the fix is merged and live, check that it's live, then give the user two things in the same message:
+1. **Where to reply:** the thread link, and who asked.
+2. **A draft reply**, written with the explain-simply skill in the user's Slack voice (`references/writing-surfaces.md`, "Slack drafts the user will send"). It says what was wrong, what changed, and what the person will see now, with one real example. It goes in a plain code block and ends "Rewrite this in your own words before sending."
+
+When several pasted threads close together, give one draft per thread. When the work ships in stages, write the draft once the stage that fixes the person's problem is live, not before.
+
+Why: the user, 3 Dec 2026, so "we don't miss out on giving back feedback" to the people who reported things.
+
 ## The message to the user leads with the decision
 
 When work reaches the user, the reply in their tab opens with what they must do and what it unblocks. It takes three lines or fewer: the link, the one decision or action (merge, approve, answer question N, run this command), and what waits behind it. Everything else sits below one "Detail" line, and the user can skip it: what was checked, the review rounds, the CI runs. A turn with nothing to decide is one short line (`references/core.md`, rule 8), never a report. When the change swaps one process for another, the plain meaning of the new thing and one real example, today next to later, come before the detail.
