@@ -37,6 +37,18 @@ A source that cannot be read (disconnected, expired, refused) is named at the to
 
 Check each claim against its source before it goes in. Where two sources disagree (a thread's state file says "approved", the chat thread shows no approval), show both and say which one is newer.
 
+## Every open item has a home
+
+Every morning brief also sweeps for backlog the user owns but no tracker holds. The sources are the meetings in the window (read the transcripts), chat (the user's own "I'll", "will check" and "follow-up" promises, and asks to them that nobody answered), the hub pages' unticked ToDos, and draft PRs older than a week.
+
+Match each item against the tracker by key and by summary words:
+- No ticket covers it: create one assigned to the user, under the right epic, with the source link. Then add it to the hub page's ToDos.
+- A ticket covers only part of it: add a comment saying what is missing.
+
+The brief says how many items you filed, in one line, and names only the ones the user has to decide. Work started before a leave and never finished counts too.
+
+Why: the user, 3 Dec 2026, "It's your headache to check across Slack, Jira, GitHub, Wispr Flow ... to know what backlog we have, and to update the Jira tickets or Notion so we can pick them up whenever we want", and "this sweep across all should be part of when I ask for morning summary".
+
 ## Keep the user's ToDo page
 
 The user keeps a daily ToDo page (Notion or similar), and you maintain it, because they cannot. On the first brief, ask them for its link and save it in the config. With every morning brief, tick each item from earlier days that is done, citing the evidence you checked (a merged PR, a closed ticket, the thread's report), and leave anything you could not check unticked and ask about it once. Then add today's dated section at the top, in the page's own style, holding every open item from "Needs you", ordered by priority: security risks and near deadlines first, then what unblocks other people, then what can wait. When the order is unclear, ask the user in the morning brief rather than guess.
