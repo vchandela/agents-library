@@ -53,6 +53,21 @@ After the artifact comes the caption, in this order: what the change does and wh
 
 The state file records each artifact's link and source path, so the author, the reviewer and the user open the same thing.
 
+## One hand-off for the whole plan, as a run sheet
+
+Bring the user every PR of a spec or plan in one hand-off, never one PR per merge cycle. Every PR in it is reviewer-approved and green.
+
+Close the hand-off with a run sheet, in order:
+- what to merge;
+- what to run between merges, such as an apply, a backfill or a dispatch;
+- what to merge after.
+
+Example: "merge #2242, #2243 and #2244; then say yes and I run the backfill; then merge #2245".
+
+Stop at a stage only when a later PR truly can't be written or tested until an earlier one is live, for example a schema it reads or a role it assumes. Even then, give the whole sheet up front and mark the stop. Batch tasks across the plan the same way: one round of review and one hand-off for as much as can ship together.
+
+Why: the user asked for it (3 Dec 2026: "batch more and more tasks together") after threads split work into too many hand-offs.
+
 ## The message to the user leads with the decision
 
 When work reaches the user, the reply in their tab opens with what they must do and what it unblocks. It takes three lines or fewer: the link, the one decision or action (merge, approve, answer question N, run this command), and what waits behind it. Everything else sits below one "Detail" line, and the user can skip it: what was checked, the review rounds, the CI runs. A turn with nothing to decide is one short line (`references/core.md`, rule 8), never a report. When the change swaps one process for another, the plain meaning of the new thing and one real example, today next to later, come before the detail.

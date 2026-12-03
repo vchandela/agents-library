@@ -112,7 +112,18 @@ Every session costs memory and CPU for as long as it lives, and the laptop slows
 1. **Read the load first.** List every live session's job: its own task, a wait on a gate or a person, or idle. An idle or waiting session is the first candidate for new work. One whose work is merged or live closes when nothing is queued for it.
 2. **Match the crew to the task.** A one-off task (a small fix, a copy change, a read-only check) goes to one existing author session, with no reviewer and no pair. A pair is for a spec, several PRs, or real risk that wants a second judgment (money, legal text, a schema change); the repo's own gate still applies.
 3. **Hand it to the best fit.** Give it to the session whose repo, kind of work and context fit, rename it (and its reviewer when it has one) to the new job, and update the registry. A session past about half its context, or on another repo or kind of work, is not reused; it finishes or closes, and the task goes elsewhere.
-4. **Launch only when nothing fits.** Launch a new session only when every live one is on its own work, within the user's ceiling; say why each candidate was refused and give the count before and after.
+4. **Launch only when nothing fits, and only when the laptop has room.** Launch a new session only when every live one is on its own work, within the user's ceiling. Say why each candidate was refused, and give the count before and after.
+   Before every launch, and at every batch, read the laptop's load yourself:
+   - `sysctl -n kern.memorystatus_vm_pressure_level`
+   - `sysctl -n vm.loadavg hw.ncpu`
+   - `ps -Ao pcpu,rss,comm -r | head -5`
+
+   Don't launch while memory pressure is above normal (1), or while the 5-minute load average is above the core count. Close or pause a finished or idle session first.
+   - The pressure levels are macOS's own: 1 normal, 2 warn, 4 critical. They are the values of dispatch's memory-pressure source.
+   - A load above the core count means work is queueing for a CPU.
+   - If the hot process is not a session, tell the user in one line, because it is theirs to restart. Example: `fseventsd` was at 113% CPU and 4 GB with pressure at 2 on 3 Dec 2026.
+
+   (user, 3 Dec 2026: "laptop load should be checked by you automatically as another decision point to launch threads")
 5. **The count is a ceiling, not a target.** Fewer sessions with more work each beats a larger pool. Short of headroom, close or pause before launching. Hard tasks run at most 5 pairs at once (`references/priorities.md`).
 
 ## Starting new sessions
