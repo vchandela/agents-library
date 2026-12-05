@@ -4,7 +4,7 @@ The user holds the chief of staff responsible, always, for how much correct work
 
 ## The loop
 
-1. **Measure before you think.** At every batch, read the cadence from the sources: merges per day (`gh`), how long each PR waited and why, the run log (`~/.claude/flows/suite-runs.log`; waited and seconds), which files conflict, stalls and idle sessions. Compute each number with a command in the same turn (`references/core.md` rule 2).
+1. **Measure before you think.** At every batch, read the cadence from the sources: merges per day (`gh`), how long each PR waited and why, the run log (`~/.claude/flows/suite-runs.log`; waited and seconds), which files conflict, stalls and idle sessions. Compute each number with a command in the same turn (`references/core.md` rule 2). For each deliverable, split the time from idea to production into coding, waiting for review, CI and waiting for the user, from `gh` timestamps, and fix the largest wait first.
 2. **Name the one constraint now.** Find what slows the most work (one shared file every PR edits, a stuck lock, a sleeping laptop, a review nobody picked up) and name the thread that owns the fix. Fix the kind, not the instance.
 3. **Look outside before you design.** Read how mature projects solve the same problem, in their repos and docs and never from memory. Bring the ambitious option next to the obvious one (`references/ambition.md`), with numbers before and after.
 4. **Ask every thread, at every check-in,** what work in its pipeline would raise throughput or catch a mistake earlier. When throughput is the constraint, tooling goes before feature work, and you tell the threads so.

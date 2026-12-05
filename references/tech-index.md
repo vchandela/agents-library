@@ -41,7 +41,7 @@ Always loaded (`~/.claude/rules/tech-index.md`), so every rule below is in view 
 - A lock, queue or serial step -> prefer optimistic work with a conflict check; a lock only when nothing else works, with its cost in time [engineering-principles: optimistic over pessimistic]
 - Anything a change creates (file, branch, row, session, cache entry) -> say who removes it and when, and what a half-done or doubled run leaves [engineering-principles: wrong paths and cleanup]
 - An error -> key (loses or corrupts something relied on): record a status where the data would be, log, alert through the repo's existing route; non-key: log with context [engineering-principles: errors never go silent]
-- A bug -> offer the long-term fix and the pragmatic one with trade-offs, never a patch; grep for every other instance and fix at the shared point [engineering-principles: bug fix]
+- A bug -> offer the long-term fix and the pragmatic one with trade-offs, never a patch; grep for every other instance and fix at the shared point; siblings ride along only when the same size and inside a deliverable, else one ticket [engineering-principles: bug fix]
 - Something feels slow -> measure a baseline first, change one thing, re-measure the same way; neutral is a revert [engineering-principles: performance]
 - An automatic action that could hurt availability, data or debugging -> report it and let a person decide [engineering-principles: no risky automation]
 - Validation at a trust boundary, data-loss handling, security checks, accessibility -> never cut for less code [engineering-principles: never cut]

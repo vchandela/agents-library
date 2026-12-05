@@ -93,6 +93,7 @@ Choose per change, name the choice in the plan step, and say why a kind is left 
 - **Change detectors.** `assert MAX_RETRIES == 5` fails when someone changes it on purpose and passes when retrying is broken. Test the behaviour: make every call fail, assert 5 attempts.
 - **Mock setup bigger than the test.** Use the real component instead.
 - **Grepping source text instead of running it.** The exception is code CI cannot run at all; say so in the test.
+- **A run where zero tests ran, counted as green.** A wrong path, filter or skip rule runs nothing and passes. Treat a collected count of zero as a failure.
 - **Flaky or order-dependent tests.** Fix or delete; never retry them green.
 - **Testing the framework** rather than your code.
 - **Sleeping for a guessed time.** `sleep(0.5)` then assert passes on a fast laptop and fails in CI. Wait for the condition itself (the event arrived, the file exists, the count reached five), poll it, and fail with a named timeout. A fixed delay is right only when timing is the behaviour under test, and then a comment says where the number came from.
