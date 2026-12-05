@@ -60,6 +60,21 @@ Copy is half the job; where each line breaks is the other half. Top marketing pa
 
 Check: at 390px and 1280px, read every line break in the screenshots and fix any that splits a unit or strands a word (Vivek, 5 Dec 2026: "not sure why you're so bad at fonts, or which words to keep in which line… it's not just about writing the content, it's also presentation"; the Arclight prototype split "Dr. Vinay Chandela, a / prosthodontist" and "10 / AM to 8 PM").
 
+### Landing pages that win leads
+
+Vivek's standard for a page that turns visitors into calls or messages (Arclight Dentistry, 5 Dec 2026). The first build was "under-par" and took a dozen rounds of his corrections; each line below is one of them.
+
+- **Study real sites before the first line.** Open 5 to 10 best-in-class sites in a browser at 390px and 1280px, and scroll each one end to end. Include the user's own references and a few sites from the same trade. Write down what each does on its first screen, the order of its sections, where its call to action sits and how it breaks lines. Then take the principles, never a copy ("no need to copy arini.ai as it is").
+- **The first screen answers who, what and where, with one main action and one trust signal.** For example: headline "Dental clinic in Sector 70, Gurugram", one line of what they do, Book on WhatsApp, and a 5.0 Google rating pill with gold stars. Nothing on it repeats further down (the fee and hours left the hero because the price list and the open-now badge already carry them).
+- **Wow comes from craft and one living moment, not slogans.** A quiet animated backdrop and one real interaction drawn live landed ("I love this. sweet": a WhatsApp message typing itself, with a hint reply). Explain the service with drawings of your own that animate with scroll (filling, root canal, crown, implant as SVG cross-sections, about 20 KB) rather than heavy 3D (royaldente's took 9.8 MB).
+- **Plain and positive copy.** Section headings name the section. No negative lines ("Closed now" becomes "Opens tomorrow at 10 AM"; "Start now, later, or not at all" was cut). Cut every word that repeats a fact already on screen ("Years of experience, Dr. Vinay" became "Years of experience"; a "10+ years" chip was removed).
+- **Treat people equally.** Never single out one team member where it slights another ("We won't insult Dr. Bhanu").
+- **Show the content, don't hide it.** All prices visible at once, grouped under subheads, not behind tabs. A label and its value are separate blocks, never cramped inline ("from ₹1,200" became "Starting at" above "₹1,200").
+- **Contact stays one tap away without showing the number.** Call and WhatsApp float stacked at the bottom-right and pop in after the hero; WhatsApp is labelled on phones. Buttons say "Call the clinic", and no phone number appears as text.
+- **Leave marked slots for real photos** (a swipeable row labelled as placeholders) instead of stock or generated images posing as the business.
+- **No dead space.** A decorative canvas or backdrop is positioned behind content and never takes up layout height (a sky canvas once left a screen-tall gap above "Book a visit").
+- **Who checks.** The author builds and checks every section in Claude in Chrome at 390, 768 and 1280px, light and dark. A separate reviewer runs qa-live-site on the same widths before the user sees it. The bar is "I shouldn't be able to find mistakes."
+
 ## 5. Look, in a real browser, every round
 
 - Screenshot at 390px, 768px and 1280px, light and dark, and 200% zoom. Every screenshot passes the Evidence rules in `references/ui-quality.md`.
