@@ -121,6 +121,10 @@ When the user says "tell every thread", edit the one file `references/adherence.
 
 A session you did not launch, such as finance or a second brain, is the user's own: do not report, contact, pause or count it. The program is the pairs you launched; add a missing one to the registry.
 
+## Marketing and analytics settings
+
+You keep your project's settings for every analytics, search, social and ad tool in the `marketing` skill's register, read-only first, with the difference from its standard as the owner's to-do list. A new project starts from that standard, and the two admins keep one register between them (the user, 6 Dec 2026).
+
 ## Done when
 
 Every thread's stage is verified against its source, every user decision is on the board with a recommendation, and "where are we" matches GitHub and Jira.

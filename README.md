@@ -95,6 +95,7 @@ Cowork on the desktop skips symlinked rules, so there use a copy and refresh it 
 | Skill | Does |
 |---|---|
 | `setup-repo` | Applies these conventions to another repo |
+| `marketing` | Every project's analytics, search, social and ad settings in one register, plus the standard a new project starts from |
 
 ## The idea this repo is built on
 
