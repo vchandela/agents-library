@@ -100,7 +100,7 @@ Read live with the project's connector after the owner's yes, 6 December 2026.
 | Search Console | not set up: the site is on arclight-dentistry.vercel.app with no domain yet | project records | set up a domain property after the domain is bought (waits on the owner's call with the clinic) |
 | YouTube | none | project records | none |
 | Meta | no ad account or business set up for Arclight; the clinic has an Instagram account (arclightdentistry), not linked to anything here, and the site does not link it yet | project records | none until the owner wants ads or links Instagram |
-| Google Business Profile | listing "Arclight" (Dentist in Gurgaon), 5.0 from 373 reviews; managed by Vivek's account ("You manage this Business Profile"); website button points to a dead domain; review link https://g.page/r/CfQhRO4EhsYLEBM; Place ID not yet read | owner's screenshots, 6 Dec | after the clinic's yes: rename to "Arclight Dentistry" (matches signage), set the website button to the new domain with the gbp campaign label; read the Place ID |
+| Google Business Profile | listing "Arclight" (Dentist in Gurgaon), 5.0 from 373 reviews; managed by Vivek's account ("You manage this Business Profile"); website button points to a dead domain; review link https://g.page/r/CfQhRO4EhsYLEBM; Place ID ChIJLxOCd94jDTkR9CFE7gSGxgs (one Places Text Search, 6 Dec, via Wavepoint's Cloud project and a Maps demo key); in the Places data the listing title is "Arclight Dentistry - Dentist in Gurgaon Sector 70", longer than the real name | owner's screenshots, 6 Dec | after the clinic's yes: rename to "Arclight Dentistry" (matches signage), set the website button to the new domain with the gbp campaign label; read the Place ID |
 
 ## Change log
 
