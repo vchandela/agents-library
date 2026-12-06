@@ -58,10 +58,54 @@ Read live with the PostHog connector (`project-get`) on 6 December 2026.
 
 ## Arclight
 
-To be filled by the Arclight chief of staff, using the new-project steps in `SKILL.md`. What its chief of staff already told the Wavepoint one on 6 December 2026, not yet read by this skill's author: GA4 Developer traffic filter Exclude and Active; Internal traffic Exclude and still Testing; Google signals and ads personalisation not confirmed; PostHog on US cloud (project 792220) with discard IP on and the rest at defaults.
+Read on 6 December 2026 by the Arclight chief of staff: GA4 from screenshots the owner sent, PostHog live through the project's own connector (`posthog_arclight`, `project-get`), the rest from the project's records.
+
+### Google Analytics 4: account "Arclight Dentistry" (418694393), property "Arclight Web" (567494802), measurement id G-9E4YEFYFR8
+
+| Setting | Value today | Source | To do |
+|---|---|---|---|
+| Property basics | time zone India, currency INR; web stream for https://arclight-dentistry.vercel.app, created 5 Dec 2026 | owner's setup screenshots, 5 Dec | add the domain to the stream once one is bought |
+| Internal traffic filter | exists (created by default), Exclude, state **Testing**, no IP rule defined | screenshot, 6 Dec | define the team's IP rule, then set Active |
+| Developer traffic filter | exists, Exclude, **Active** | screenshot, 6 Dec | none |
+| Event data retention | 14 months | screenshot, 6 Dec | none |
+| User data retention | 14 months, reset on new user activity on | screenshot, 6 Dec | none |
+| Google signals | **off** ("Turn on" is offered) | screenshot, 6 Dec | none |
+| User-provided data collection | not available for the property's industry category (health) | screenshot, 6 Dec | none |
+| Granular location and device data | on | screenshot, 6 Dec | none |
+| Ads personalisation | allowed in **0 of 307** regions | screenshot, 6 Dec | none (the standard leaves it open; this project chose off) |
+| Enhanced measurement | left at Google's defaults when the stream was created; toggles not read | owner, 5 Dec | read the stream's gear and turn form interactions off |
+| Data sharing, data processing terms | all four sharing boxes unticked; terms accepted 5 Dec 2026 | screenshot, 6 Dec | none |
+| Consent and cookies | the tag is not live yet: it ships with the analytics change (repo PR #38), `gtag` loaded directly, with the privacy page naming GA4's two cookies; no banner | the repo's plan and PRs, 6 Dec | re-read once #38 is live |
+
+### PostHog: project 792220 "Arclight Web", US cloud (`us.i.posthog.com`)
+
+Read live with the project's connector after the owner's yes, 6 December 2026.
+
+| Setting | Value today | To do |
+|---|---|---|
+| Region | US (the owner signed up there; the standard's EU default was not followed) | none: owner's choice, recorded |
+| Discard client IP | on | none |
+| Autocapture | off | none |
+| Session recording | off (was on until 6 Dec) | none |
+| Heatmaps | off | none |
+| Web vitals, dead clicks | off, off | none |
+| Console log and performance capture | on, on (defaults, same as Wavepoint) | none |
+| Person profiles | not shown by the project record; the code sends anonymous server-side tap events only | read in the PostHog settings page |
+| Events flowing | none yet: server-side taps arrive with repo PR #38 (no posthog-js, no cookies, IP not forwarded) | confirm the first test tap after #38 lands |
+
+### Search Console, YouTube and Meta
+
+| Tool | Value today | Source | To do |
+|---|---|---|---|
+| Search Console | not set up: the site is on arclight-dentistry.vercel.app with no domain yet | project records | set up a domain property after the domain is bought (waits on the owner's call with the clinic) |
+| YouTube | none | project records | none |
+| Meta | no ad account or business set up for Arclight; the clinic has an Instagram account (arclightdentistry), not linked to anything here, and the site does not link it yet | project records | none until the owner wants ads or links Instagram |
+| Google Business Profile | managed by the clinic; its website button still points to a dead domain | project records | change only after the owner's call with the clinic |
 
 ## Change log
 
 | Date (IST) | Project | Tool | Setting | From | To | By |
 |---|---|---|---|---|---|---|
 | 6 Dec 2026 | both | all | first register written | none | read values above | chiefs of staff |
+| 6 Dec 2026 | Arclight | PostHog | session recording, autocapture, heatmaps, web vitals, dead clicks; name | recording on, others unread; "Default project" | all off; "Arclight Web" | Arclight chief of staff, owner's yes |
+| 6 Dec 2026 | Arclight | GA4 | Developer traffic filter | absent | Exclude, Active | owner |
