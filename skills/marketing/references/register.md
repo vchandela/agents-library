@@ -112,3 +112,4 @@ Read live with the project's connector after the owner's yes, 6 December 2026.
 | 6 Dec 2026 | Arclight | GA4 | Enhanced measurement, form interactions | on | off | owner |
 | 6 Dec 2026 | Arclight | PostHog | session recording, autocapture, heatmaps, web vitals, dead clicks; name | recording on, others unread; "Default project" | all off; "Arclight Web" | Arclight chief of staff, owner's yes |
 | 6 Dec 2026 | Arclight | GA4 | Developer traffic filter | absent | Exclude, Active | owner |
+| 6 Dec 2026 | Arclight | Google Business Profile | business name | "Arclight Dentistry - Dentist in Gurgaon Sector 70" | "Arclight Dentistry" (pending Google review) | owner, with the clinic's yes |
