@@ -9,6 +9,7 @@
 
 - **Never a plain `--force`, and never amend or rewrite a pushed commit.** Fix with a new commit on the branch the fix belongs to.
 - **The one allowed rewrite is a stack rebuilt onto a moved main.** Push each of your own branches with `git push --force-with-lease=<branch>:<sha you last checked> --force-if-includes`, so the push is refused if anyone else pushed since. Push only after every rebuilt commit adds and removes the same lines as the reviewed one.
+- **After any push that changes a head, search every PR body in the stack for each old head SHA and fix the lines that cite it.** A body line like "Tests on this head (<sha>)" outlives the head it names. On the AWS MCP stack a restacked upper PR's old head stayed in the lower PR's body, and the reviewer found it twice (rounds 7 and 10). For each PR run `gh pr view <n> --json body --jq .body | grep -E '<old sha>|<old sha>'`, rerun the cited tests on the new head, and write the new SHA and counts only from that run.
 
 ## Keep every upper branch linear
 
