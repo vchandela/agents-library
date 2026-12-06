@@ -55,6 +55,10 @@ Read live with the PostHog connector (`project-get`) on 6 December 2026.
 | YouTube | channel read only since 4 Dec 2026 (the owner's consent day) | the project's metrics reader | by-day reads for videos, subscribers and sources are being built |
 | Meta ad account | id 1077939445067336, INR, ACTIVE, no payment method, no owning business, no dataset (pixel), no page has run ads | Meta ads connector, 6 Dec | link the account to a business the owner controls; payment method only with the owner's yes |
 | Meta Instagram | account "wavepointatsea" is linked to the ad account, with its Facebook page | Meta ads connector, 6 Dec | none |
+| Vercel Web Analytics | on since 6 Sep 2026 (the script was added later, so it counted nothing for two days); script is same-origin `/_vercel/insights/script.js`, in `base.html` once; Hobby plan | repo `app/templates/base.html`, `docs/implementation-plan.md` | read the Analytics tab and the plan's monthly event cap, then record both |
+| Vercel Speed Insights | on since 14 Nov 2026 (the owner's decision); same-origin `/_vercel/speed-insights/script.js`; no cookie, privacy sentence approved by the owner | repo `app/templates/base.html` | read the Speed Insights tab and record whether samples arrive |
+| Own field vitals beacon | built but switched off: `WEB_VITALS_ENABLED = False`, `POST /api/vitals` answers 404, so no field p75 exists from our own code | repo `app/config.py` | turning it on is a separate owner decision with a privacy-policy change; Speed Insights is the field source meanwhile |
+| Supabase | project `kxvnwvjqffmqbfdpuzso`, Postgres 17, Free plan, Mumbai (`ap-south-1`); the nightly snapshot reads it as the read-only login `metrics_reader` through the session pooler (port 5432), its address held only as a GitHub Actions secret; the Supabase connector used by chiefs of staff is read-only | `docs/implementation-plan.md` section 1A and the secrets register | none |
 
 ## Arclight
 
@@ -109,6 +113,7 @@ Read live with the project's connector after the owner's yes, 6 December 2026.
 | Date (IST) | Project | Tool | Setting | From | To | By |
 |---|---|---|---|---|---|---|
 | 6 Dec 2026 | both | all | first register written | none | read values above | chiefs of staff |
+| 6 Dec 2026 | Wavepoint | Vercel, Supabase | rows added | none | read from the repo and its register | admin-wavepoint |
 | 6 Dec 2026 | Wavepoint | GA4 | Developer traffic filter | absent | Exclude, Active | owner |
 | 6 Dec 2026 | Wavepoint | GA4 | Ads personalisation | 307 of 307 regions | off | owner |
 | 6 Dec 2026 | Arclight | GA4 | Enhanced measurement, form interactions | on | off | owner |
