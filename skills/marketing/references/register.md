@@ -18,13 +18,13 @@ Read on 6 December 2026 by the Wavepoint chief of staff, from screenshots the ow
 |---|---|---|---|
 | Property basics | time zone Asia/Calcutta, currency INR, standard tier, created 11 Oct 2026 | GA4 connector, 6 Dec | none |
 | Internal traffic filter | exists, Exclude, state **Testing** | screenshot, 6 Dec | define the team's IP rule, then set Active |
-| Developer traffic filter | **absent** (only the Internal Traffic filter is listed) | screenshot, 6 Dec | create it, Exclude, Active |
+| Developer traffic filter | exists, Exclude, **Active** (created by the owner on 6 Dec) | screenshot, 6 Dec | none |
 | Event data retention | 14 months | screenshot, 6 Dec | none |
 | User data retention | 14 months, reset on new user activity on | screenshot, 6 Dec | none |
 | Google signals | **off** ("Turn on" is offered) | screenshot, 6 Dec | none |
 | User-provided data collection | **off** ("Turn on" is offered) | screenshot, 6 Dec | none |
 | Granular location and device data | on | screenshot, 6 Dec | none |
-| Ads personalisation | allowed in 307 of 307 regions | screenshot, 6 Dec | **open**: owner's decision (students may be under 18) |
+| Ads personalisation | turned off in all regions by the owner on 6 Dec (was allowed in 307 of 307) | owner's word, 6 Dec; not re-read | re-read at the next audit |
 | Enhanced measurement | page views on, scrolls on, outbound clicks on, site search on, form interactions **off**, video engagement on, file downloads on | screenshot, 6 Dec | none |
 | Consent settings | the page was not captured | not read | ask the owner for a screenshot |
 | Tag behaviour | `gtag` on public pages, signed-out visitors only; cookies `_ga` and `_ga_4ZJS5PZZFD`; no consent banner on the live home page | the site's code and its live home page, 6 Dec | none |
@@ -73,7 +73,7 @@ Read on 6 December 2026 by the Arclight chief of staff: GA4 from screenshots the
 | User-provided data collection | not available for the property's industry category (health) | screenshot, 6 Dec | none |
 | Granular location and device data | on | screenshot, 6 Dec | none |
 | Ads personalisation | allowed in **0 of 307** regions | screenshot, 6 Dec | none (the standard leaves it open; this project chose off) |
-| Enhanced measurement | left at Google's defaults when the stream was created; toggles not read | owner, 5 Dec | read the stream's gear and turn form interactions off |
+| Enhanced measurement | Google's defaults, form interactions turned off by the owner on 6 Dec | owner's word, 6 Dec; not re-read | re-read the stream's gear at the next audit |
 | Data sharing, data processing terms | all four sharing boxes unticked; terms accepted 5 Dec 2026 | screenshot, 6 Dec | none |
 | Consent and cookies | the tag is not live yet: it ships with the analytics change (repo PR #38), `gtag` loaded directly, with the privacy page naming GA4's two cookies; no banner | the repo's plan and PRs, 6 Dec | re-read once #38 is live |
 
@@ -107,5 +107,8 @@ Read live with the project's connector after the owner's yes, 6 December 2026.
 | Date (IST) | Project | Tool | Setting | From | To | By |
 |---|---|---|---|---|---|---|
 | 6 Dec 2026 | both | all | first register written | none | read values above | chiefs of staff |
+| 6 Dec 2026 | Wavepoint | GA4 | Developer traffic filter | absent | Exclude, Active | owner |
+| 6 Dec 2026 | Wavepoint | GA4 | Ads personalisation | 307 of 307 regions | off | owner |
+| 6 Dec 2026 | Arclight | GA4 | Enhanced measurement, form interactions | on | off | owner |
 | 6 Dec 2026 | Arclight | PostHog | session recording, autocapture, heatmaps, web vitals, dead clicks; name | recording on, others unread; "Default project" | all off; "Arclight Web" | Arclight chief of staff, owner's yes |
 | 6 Dec 2026 | Arclight | GA4 | Developer traffic filter | absent | Exclude, Active | owner |

@@ -34,7 +34,7 @@ Where: analytics.google.com, Admin (the gear icon), property settings. Signed in
 | Google signals | Data collection | Off, unless the owner turns on ads features | It links sessions to signed-in Google accounts; privacy first |
 | User-provided data collection | Data collection | Off | Nothing is sent to it |
 | Granular location and device data | Data collection | On (default) | Needed for device and country reports |
-| Ads personalisation | Data collection, advanced settings | **open**: on in all regions is the default | Inert with signals off and no ads link, but a product whose students may be under 18 needs the owner's decision |
+| Ads personalisation | Data collection, advanced settings | Off in all regions (the owner's choice for both projects, 6 Dec 2026) | Inert with signals off and no ads link; students may be under 18 |
 | Enhanced measurement | Data streams, the web stream, gear | Page views, scrolls, outbound clicks, site search, video engagement, file downloads on; form interactions off | Form events are noisy; every other event costs nothing |
 | Consent and cookies | the project's privacy page and code | Matches what the register says the tag does | A cookie the privacy page does not name is a legal defect |
 
