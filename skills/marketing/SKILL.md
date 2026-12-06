@@ -32,6 +32,10 @@ Two files carry the content, and you read both before you touch a setting:
 
 Add one section to `references/standard.md` (settings, target, why, where to click, how to read it) and one block per project in `references/register.md`. Do both in the same commit. A tool used by only one project still gets a section, so the next project knows it exists.
 
+## Keep learning
+
+When a session learns something about a tool (a setting that cannot be read, a default that surprised, a limit), the chief of staff adds one dated line under "What we have learned about each tool" in `references/standard.md` the same day, and turns it into a standard row once the owner has decided it. A tool with no section yet gets a stub in the same file.
+
 ## Rules that held every time
 
 - Read before you write, and read after.

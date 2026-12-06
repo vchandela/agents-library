@@ -10,6 +10,8 @@ Written 6 December 2026 from the first two projects. A setting marked **open** n
 - PostHog
 - YouTube
 - Meta Business Suite and ads
+- Other tools (stubs)
+- What we have learned about each tool
 
 ## How each tool is read
 
@@ -77,3 +79,28 @@ Where: the project's settings in PostHog, region as chosen for the project (EU o
 | Linked Instagram account and Facebook page | Linked to the ad account; the page has accepted the lead ads terms if lead ads are used | Ads and boosts need both |
 | Dataset (pixel) | Created only with the privacy page's consent behaviour decided first | A pixel is another processor |
 | Campaigns | Created and edited only with the owner's yes | Spend is money |
+
+## Other tools (stubs, so the next project knows they exist)
+
+Each stub names what to read and the register block to fill. None has a verified standard yet; the first project to read one writes the standard row from what it found.
+
+| Tool | What to record | Known so far |
+|---|---|---|
+| Vercel Web Analytics and Speed Insights | whether on, the plan, whether the field vitals beacon sends | One project is on the Hobby plan; its field vitals beacon is dark (no samples), so field p75 numbers do not exist yet |
+| Resend (email) | sending domain, verified records, webhook, suppression and unsubscribe behaviour | Used for the lifecycle emails; settings not yet read into the register |
+| Google Business Profile | owner, listing, the website button's address | Managed by the client, not by us, on the one project that has one |
+| Campaign labels (UTM) | one naming rule for source, medium and campaign, used by every link we post | Not yet written down as a standard; sign-ups carry the campaign label in one project |
+| Instagram and Facebook insights | account type, which page is linked | Instagram linked to the ad account in one project; insights not read |
+
+## What we have learned about each tool
+
+Add a line here the day you learn something, with the date and the project. A lesson that is only in a chat is lost.
+
+- **GA4 (6 Dec 2026).** The connector reads the property basics, key events and reports only. Filters, retention, Google signals, ads personalisation, enhanced measurement and consent settings need a screenshot from the owner. The admin page opens under whichever Google account Chrome picks first; the owner's own screenshots carried `authuser=2`, so a tool-opened tab landed in a different account.
+- **GA4 filters (6 Dec 2026).** A filter in Testing excludes nothing; both projects had the Internal traffic filter in Testing. Developer traffic is the one that works without an IP address.
+- **PostHog (6 Dec 2026).** `project-get` shows IP discard, autocapture, recording, heatmaps, web vitals and dead clicks, but not the person-profiles setting. A project that sends server-side events only has no page views in PostHog; page views come from GA4. The region is chosen when the project is created and cannot be moved later.
+- **Search Console (6 Dec 2026).** Google leaves out rare searches, so the listed searches never add up to the total. The dashboard's query pool was picked by clicks, so searches with many views and no clicks never entered; rank by views (impressions).
+- **YouTube (6 Dec 2026).** Analytics history begins when the owner's consent is given, so a time window longer than that holds the same days as a shorter one; the panel must say so. Per-video daily reads were assumed refused in the code and are being verified against Google's own reference.
+- **Meta (6 Dec 2026).** An ad account can exist with no owning business, no pixel and no payment method; check the three before any ad work. Page access and Instagram linking show in the ads connector read-only.
+- **Dashboards (6 Dec 2026).** Every panel follows the time window or says why it cannot. A page that mixes fixed and windowed panels without saying so reads as a bug to a first-time reader.
+
