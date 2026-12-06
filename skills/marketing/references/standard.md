@@ -10,6 +10,7 @@ Written 6 December 2026 from the first two projects. A setting marked **open** n
 - PostHog
 - YouTube
 - Meta Business Suite and ads
+- Google Business Profile
 - Other tools (stubs)
 - What we have learned about each tool
 
@@ -80,6 +81,22 @@ Where: the project's settings in PostHog, region as chosen for the project (EU o
 | Dataset (pixel) | Created only with the privacy page's consent behaviour decided first | A pixel is another processor |
 | Campaigns | Created and edited only with the owner's yes | Spend is money |
 
+## Google Business Profile
+
+Where: search the business's name on Google while signed in as a manager ("Your business on Google"), or business.google.com. For a local business it is often the biggest source of calls and directions, so it is kept as carefully as the site.
+
+| Setting | Standard | Why |
+|---|---|---|
+| Managers | The business owner is primary owner; our admin's account is a manager, never the owner | The business keeps control; we keep access |
+| Business name | Exactly the real-world name on the signage, nothing added | Google's guidelines; a keyword-stuffed name risks suspension |
+| Primary category | The most specific true category (for example "Dentist") | Decides which searches show it |
+| Website button | The site's own domain, with a campaign label (`?utm_source=google&utm_medium=organic&utm_campaign=gbp`) | A dead or third-party address loses the click; the label shows these visits in GA4 |
+| Phone, address, hours | Identical to the site (same number, same address text, Tuesday-style closures and special hours set) | Name, address and phone that disagree cost local ranking and trust |
+| Directions target | The site's "Get directions" uses the listing's Place ID (`destination_place_id`) | Lands on the listing, not the building or a namesake |
+| Review link | The listing's short link (`g.page/r/<id>`) recorded; the site's rating links to the profile, and `/review` is used only where we ask for a review | One home for the link |
+| Products and services | Each points at the site or WhatsApp, never a dead short link | Every tap should reach the business |
+| Changes | Only with the owner's yes, recorded in the register's change log | It is the business's public face |
+
 ## Other tools (stubs, so the next project knows they exist)
 
 Each stub names what to read and the register block to fill. None has a verified standard yet; the first project to read one writes the standard row from what it found.
@@ -88,7 +105,6 @@ Each stub names what to read and the register block to fill. None has a verified
 |---|---|---|
 | Vercel Web Analytics and Speed Insights | whether on, the plan, whether the field vitals beacon sends | One project is on the Hobby plan; its field vitals beacon is dark (no samples), so field p75 numbers do not exist yet |
 | Resend (email) | sending domain, verified records, webhook, suppression and unsubscribe behaviour | Used for the lifecycle emails; settings not yet read into the register |
-| Google Business Profile | owner, listing, the website button's address | Managed by the client, not by us, on the one project that has one |
 | Campaign labels (UTM) | one naming rule for source, medium and campaign, used by every link we post | Not yet written down as a standard; sign-ups carry the campaign label in one project |
 | Instagram and Facebook insights | account type, which page is linked | Instagram linked to the ad account in one project; insights not read |
 
