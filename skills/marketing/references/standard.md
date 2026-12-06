@@ -11,6 +11,8 @@ Written 6 December 2026 from the first two projects. A setting marked **open** n
 - YouTube
 - Meta Business Suite and ads
 - Google Business Profile
+- Vercel Web Analytics and Speed Insights
+- Supabase (as a source of numbers)
 - Other tools (stubs)
 - What we have learned about each tool
 
@@ -97,13 +99,35 @@ Where: search the business's name on Google while signed in as a manager ("Your 
 | Products and services | Each points at the site or WhatsApp, never a dead short link | Every tap should reach the business |
 | Changes | Only with the owner's yes, recorded in the register's change log | It is the business's public face |
 
+## Vercel Web Analytics and Speed Insights
+
+Where: vercel.com, the project, the Analytics and Speed Insights tabs. Both count without cookies, so they need no consent text beyond one privacy line.
+
+| Setting | Standard | Why |
+|---|---|---|
+| Web Analytics | On, with the script served from the site's own origin (`/_vercel/insights/script.js`) | A second, cookieless count of visits that does not depend on Google; it also sees visitors who block GA |
+| Speed Insights | On (`/_vercel/speed-insights/script.js`) | Real visitors' page speed (Core Web Vitals) on their phones, which the lab tests cannot show |
+| Plan limits | Record the plan and its monthly event cap in the register | The free tier stops counting past its cap |
+| Privacy page | One line: Vercel counts visits and page speed without cookies | The page names every tool that counts |
+| Content security policy | No new host: both scripts are same-origin | A policy change is a security change |
+
+## Supabase (as a source of numbers)
+
+Supabase is a project's database, not a marketing tool, but when the site stores sign-ups, bookings or enquiries it holds the numbers that matter most (real conversions, not taps).
+
+| Setting | Standard | Why |
+|---|---|---|
+| Region | Recorded in the register (Mumbai, `ap-south-1`, for Indian users unless the owner chooses otherwise) | Data residency and latency |
+| Read access for metrics | A read-only role or connector (`?read_only=true`), never the service key | A dashboard must not be able to write |
+| What is counted | Named conversion rows (for example a booking) counted by day, so any window adds up | Matches GA4 and PostHog windows |
+| Personal data | Counts only; no names, phones or messages leave the database for reporting | DPDP and the clinic's trust |
+
 ## Other tools (stubs, so the next project knows they exist)
 
 Each stub names what to read and the register block to fill. None has a verified standard yet; the first project to read one writes the standard row from what it found.
 
 | Tool | What to record | Known so far |
 |---|---|---|
-| Vercel Web Analytics and Speed Insights | whether on, the plan, whether the field vitals beacon sends | One project is on the Hobby plan; its field vitals beacon is dark (no samples), so field p75 numbers do not exist yet |
 | Resend (email) | sending domain, verified records, webhook, suppression and unsubscribe behaviour | Used for the lifecycle emails; settings not yet read into the register |
 | Campaign labels (UTM) | one naming rule for source, medium and campaign, used by every link we post | Not yet written down as a standard; sign-ups carry the campaign label in one project |
 | Instagram and Facebook insights | account type, which page is linked | Instagram linked to the ad account in one project; insights not read |
