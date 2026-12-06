@@ -52,13 +52,13 @@ Check: the page reads in order with CSS and script switched off.
 
 Copy is half the job; where each line breaks is the other half. Top marketing pages set every headline and short line by hand. Rules:
 
-- **A unit never splits across lines:** a person's name ("Dr. Vinay Chandela"), a place ("Reach 3 Roads Mall"), a time range ("10 AM to 8 PM"), a price or range ("₹3,500 to ₹4,500"), a registration number. Wrap each in `white-space:nowrap`.
-- **No line ends on a dangling small word** ("a", "the", "Dr.", "to"). Use `text-wrap:balance` on headings and short centred text, and `text-wrap:pretty` on paragraphs.
+- **A unit never splits across lines:** a person's name ("Dr. Vinay Chandela"), a place ("Reach 3 Roads Mall"), a time range ("10 AM to 8 PM"), a price or range ("₹3,500 to ₹4,500"), a date, a number with its unit, a product or organisation name, a hyphenated name or code, a registration number. Wrap them in one shared helper at render time (a no-break span), never by hand, and add ONE test over every rendered page that each unit sits in that span. A footnote marker stays with the word before it. This was the largest real class in an audit of 82 live Wavepoint pages (221 of the findings).
+- **No line ends on a dangling small word** ("a", "the", "Dr.", "to"). Use `text-wrap:balance` on headings and short blocks (buttons, cards, ledes), and `text-wrap:pretty` on paragraphs, list items, table cells and captions; table cells left at auto were the audit's biggest gap. Count this only in headings and blocks up to about 160 characters: in long paragraphs it is mostly noise.
 - **A short sentence sits on one line where the width allows.** Ledes, CTAs and card lines stay under about 60 characters, so they fit one line on a laptop and break at a natural phrase on a phone. If a sentence can't fit, shorten it before you shrink the type.
 - **One fact per line in lists, footers and tables:** hours, addresses and credentials each get their own line, never run-on prose that wraps mid-fact.
 - **Headings say what is below in plain words** ("Treatments and prices"), not slogans, unless the user asks for voice.
 
-Check: at 390px and 1280px, read every line break in the screenshots and fix any that splits a unit or strands a word (Vivek, 5 Dec 2026: "not sure why you're so bad at fonts, or which words to keep in which line… it's not just about writing the content, it's also presentation"; the Arclight prototype split "Dr. Vinay Chandela, a / prosthodontist" and "10 / AM to 8 PM").
+Check: at 390px and 1280px, read every line break in the screenshots and fix any that splits a unit or strands a word (Vivek, 5 Dec 2026: "not sure why you're so bad at fonts, or which words to keep in which line… it's not just about writing the content, it's also presentation"; the Arclight prototype split "Dr. Vinay Chandela, a / prosthodontist" and "10 / AM to 8 PM"). Check both widths: phone defects are mostly units and headings, laptop defects mostly table cells. A detector over-reports (a price beside its note, badges, hyphenated ordinary words, URLs), so look at the screenshot before keeping a finding.
 
 ### Landing pages that win leads
 
