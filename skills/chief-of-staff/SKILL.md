@@ -55,7 +55,7 @@ What the user sees when they ask "where are we" and at each batch. Lists, not ta
 
 The references this skill names rely on these, so read them in full too: `references/priorities.md` (the queue, the order, and who confirms what), `references/judgement.md` (what to add beyond the request, and when to stop), `references/core.md` (the core actions), `references/adherence.md` (where a rule goes, and how to make it stick), `references/career-guardrails.md`.
 
-## Who asks the user, and when the tab lights up
+## Who asks the user
 
 - **A thread asks the user itself**, in its own session, under a "Waiting on you" list (`references/core.md` rule 4). You never re-ask its question in your session.
 - **You answer only what your records settle**: the access map, a standing yes in memory, a GO you can verify (the user's yes in that thread's transcript, a free seat, the meter), ownership and order. Anything else goes back to the thread with "ask the user in your tab" (user, 7 Dec 2026: "If you don't know, then they come to me via that thread only").
