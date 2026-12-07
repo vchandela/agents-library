@@ -15,6 +15,7 @@ Written 6 December 2026 from the first two projects. A setting marked **open** n
 - Vercel Web Analytics and Speed Insights
 - Supabase (as a source of numbers)
 - Other tools (stubs)
+- Replies to people (every surface)
 - What we have learned about each tool
 
 ## How each tool is read
@@ -72,6 +73,7 @@ Where: the project's settings in PostHog, region as chosen for the project (EU o
 |---|---|---|
 | Reads | Only after the channel owner's consent, with the consent date written in the register | The dashboard counts from that day |
 | Reporting | By day, so any window can be added up | A panel that cannot follow the time window is a defect |
+| Replying by API | Budget the quota first: 10,000 units a day by default, 50 for posting a comment (https://developers.google.com/youtube/v3/determine_quota_cost, read 7 Dec 2026) | Reads spend from the same quota |
 
 ## Meta Business Suite and ads
 
@@ -92,6 +94,7 @@ Where: the project's settings in PostHog, region as chosen for the project (EU o
 | Permissions | Only what is used; no ads and no publishing permissions | A leaked token can do no more than the job |
 | Tokens | System user tokens, one per surface, role Employee; the owner saves each to a mode 600 file outside every repo | They do not expire, and never pass through a chat |
 | Terms | The owner clicks "Create app", which accepts the Platform Terms | Accepting terms is the owner's step |
+| Privacy policy URL and data deletion URL | Both set in the app's basic settings to the public privacy page | Platform Terms 4.a asks for the privacy URL in the app dashboard (https://developers.facebook.com/terms/); it does not ask for a link in the Instagram bio or on the Page |
 | Business verification | Started as soon as messages are wanted | Messages from people with no role on the app need Advanced Access, which needs it |
 | AI that reads comments or messages | An API key under the provider's commercial terms, not a consumer plan; the privacy page names the provider first | Platform Terms 5.a.i asks a service provider to agree in writing (https://developers.facebook.com/terms/); our reading, no lawyer has confirmed it |
 
@@ -153,6 +156,16 @@ Each stub names what to read and the register block to fill. None has a verified
 | Campaign labels (UTM) | one naming rule for source, medium and campaign, used by every link we post | Not yet written down as a standard; sign-ups carry the campaign label in one project |
 | Instagram and Facebook insights | account type, which page is linked | Instagram linked to the ad account in one project; insights not read |
 
+## Replies to people (every surface)
+
+| Setting | Standard | Why |
+|---|---|---|
+| Surfaces | List every place a person can write to the project: social comments, mentions and tags, ad comments, direct messages, the site's own board, video comments, each mailbox, map reviews, WhatsApp | A surface nobody listed goes unanswered |
+| Approval | Software drafts, a person approves or asks for changes, until the owner says otherwise | A public reply is the business talking |
+| Limits | A per-person limit on each surface, approved by the owner and kept in the project's config; none on a complaints mailbox | A cap must never make a legal complaint go unanswered |
+| Voice and facts | One file in the project's repo holds the voice and the facts rule, read by every surface | Two copies drift |
+| Privacy | The privacy page says who reads each surface's words before any software reads them | The writer was told something else otherwise |
+
 ## What we have learned about each tool
 
 Add a line here the day you learn something, with the date and the project. A lesson that is only in a chat is lost.
@@ -166,3 +179,6 @@ Add a line here the day you learn something, with the date and the project. A le
 - **Dashboards (6 Dec 2026).** Every panel follows the time window or says why it cannot. A page that mixes fixed and windowed panels without saying so reads as a bug to a first-time reader.
 - **Vercel and Supabase (6 Dec 2026, Wavepoint).** A script switched on in the Vercel dashboard counts nothing until the site ships its script tag; Wavepoint lost two days that way, so a test must assert the tag is present. A metrics job running on GitHub Actions cannot use Supabase's direct host on the free plan (IPv6 only); it reads through the session pooler on port 5432 with a read-only login. A field-vitals beacon of our own is optional when Speed Insights is on, and adds a privacy-policy change.
 - **Meta app and verification (6 and 7 Dec 2026).** A custom login configuration offered only `business_management` and `pages_show_list`, with no comment permissions, so use the steps in the Meta developer app section. The app-managed system user made by the Instagram route did not show in the System users list, so the Page token got its own system user. A domain with no mail server cannot take the verification email code. After submitting, Meta's screen said about 2 business days.
+- **Meta (7 Dec 2026).** Business verification came back within a day although the screen said about 2 business days; the email goes to the business's admin mailbox. The app's privacy URL can be read back with Graph `GET /app?fields=privacy_policy_url`, printing no token.
+- **AI drafting cost (7 Dec 2026).** A Claude Max plan includes a monthly API credit, claimed by linking a Console organisation. It pays for direct API calls and the Agent SDK, not interactive Claude Code, so a drafting job calls the API itself (https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans). Check what a plan includes before quoting a cost.
+- **Mailboxes (7 Dec 2026).** A Gmail connector holds one account. Other project mailboxes were read and answered through the signed-in browser; read the Sent view or the thread before calling a message unanswered, and check spam.

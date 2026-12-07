@@ -69,8 +69,9 @@ Read live with the PostHog connector (`project-get`) on 6 December 2026.
 | Instagram account | wavepointatsea, id 17841418958806819, added as Instagram Tester | app dashboard, 6 Dec | none |
 | Instagram token | system user, never expires: `instagram_basic`, `instagram_manage_comments`, `instagram_manage_messages`, `instagram_manage_insights`; file `~/.config/wavepoint/instagram-token.txt` | `debug_token`, 7 Dec | add `instagram_manage_engagement` (comment heart) when reactions are built |
 | Facebook Page token | system user "Wavepoint Page replies", never expires: `pages_show_list`, `pages_read_engagement`, `pages_read_user_content`, `pages_manage_engagement`, `read_insights`; file `~/.config/wavepoint/facebook-token.txt` | `debug_token`, 7 Dec | add the message permissions when the message code is ready |
-| Business verification | submitted 7 Dec 2026, Meta said about 2 business days | the owner's screenshot | read the status around 9 Dec |
-| Messages from students | not available: needs verification, then app review | the reply plan, 7 Dec | apply after the code is ready |
+| Business verification | verified 7 Dec 2026 | Meta's email, 7 Dec | none |
+| App privacy policy URL | set to the public privacy page | read from Graph, 7 Dec | none |
+| Messages from students | not available: needs app review | the reply plan, 7 Dec | apply after the code is ready |
 | Reply tool's AI key | Anthropic API key, file `~/.config/wavepoint/anthropic-key.txt` | models list call, 7 Dec | privacy words go live before it reads anything |
 
 ## Arclight
@@ -129,6 +130,8 @@ Read live with the project's connector after the owner's yes, 6 December 2026.
 | 6 Dec 2026 | Wavepoint | Vercel, Supabase | rows added | none | read from the repo and its register | admin-wavepoint |
 | 6 Dec 2026 | Wavepoint | Meta | app, Instagram and Page tokens | none | created, read above | owner and admin-wavepoint |
 | 7 Dec 2026 | Wavepoint | Meta | business verification | not started | submitted | owner |
+| 7 Dec 2026 | Wavepoint | Meta | business verification | submitted | verified | Meta |
+| 7 Dec 2026 | Wavepoint | Meta | app privacy policy URL | empty | the privacy page | owner |
 | 6 Dec 2026 | Wavepoint | GA4 | Developer traffic filter | absent | Exclude, Active | owner |
 | 6 Dec 2026 | Wavepoint | GA4 | Ads personalisation | 307 of 307 regions | off | owner |
 | 6 Dec 2026 | Arclight | GA4 | Enhanced measurement, form interactions | on | off | owner |
