@@ -257,7 +257,7 @@ def setup_statusline():
         out.append(f"statusLine already runs something else, left alone: {current}")
     return out
 
-problems = patch_warp() + patch_warp_stop() if PATCH_ONLY else setup_tmux() + patch_warp() + patch_warp_stop() + setup_amphetamine() + setup_timer() + setup_statusline()
+problems = patch_warp() if PATCH_ONLY else setup_tmux() + patch_warp() + setup_amphetamine() + setup_timer() + setup_statusline()
 for p in problems: print(p)
 if not PATCH_ONLY: print("machine ready" if not problems else f"{len(problems)} to fix")
 sys.exit(1 if problems and CHECK else 0)
