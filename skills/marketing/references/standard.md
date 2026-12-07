@@ -10,6 +10,7 @@ Written 6 December 2026 from the first two projects. A setting marked **open** n
 - PostHog
 - YouTube
 - Meta Business Suite and ads
+- Meta developer app
 - Google Business Profile
 - Vercel Web Analytics and Speed Insights
 - Supabase (as a source of numbers)
@@ -83,6 +84,26 @@ Where: the project's settings in PostHog, region as chosen for the project (EU o
 | Dataset (pixel) | Created only with the privacy page's consent behaviour decided first | A pixel is another processor |
 | Campaigns | Created and edited only with the owner's yes | Spend is money |
 
+## Meta developer app (comments, messages and insights by API)
+
+| Setting | Standard | Why |
+|---|---|---|
+| App | One per project, linked to the business portfolio that owns the Page and the Instagram account | One place to revoke access |
+| Permissions | Only what is used; no ads and no publishing permissions | A leaked token can do no more than the job |
+| Tokens | System user tokens, one per surface, role Employee; the owner saves each to a mode 600 file outside every repo | They do not expire, and never pass through a chat |
+| Terms | The owner clicks "Create app", which accepts the Platform Terms | Accepting terms is the owner's step |
+| Business verification | Started as soon as messages are wanted | Messages from people with no role on the app need Advanced Access, which needs it |
+| AI that reads comments or messages | An API key under the provider's commercial terms, not a consumer plan; the privacy page names the provider first | Platform Terms 5.a.i asks a service provider to agree in writing (https://developers.facebook.com/terms/); our reading, no lawyer has confirmed it |
+
+Steps that worked (6 and 7 December 2026; menu names can change):
+
+1. Instagram: app, Use cases, "Manage messaging & content on Instagram", Customize, API setup with Unified Login, create the configuration, Edit permissions: untick the ads and publishing ones; keep `instagram_basic`, `instagram_manage_comments`, `instagram_manage_messages`, `instagram_manage_insights`.
+2. Add the Instagram account as an Instagram Tester (type the handle, then pick the suggestion), accept at instagram.com/accounts/manage_access, Tester Invites, then Generate token.
+3. Facebook Page: in the Page use case press Add on `pages_read_engagement`, `pages_read_user_content`, `pages_manage_engagement`, `read_insights`.
+4. Business settings, Users, System users, Add (Employee). Add assets: the Page (partial access: community activity, messages and calls, insights) and the app. Without the app the token screen says "No permissions available". Generate token.
+5. Business verification: business settings, Security Center, scroll to the bottom, Business Verification, use case "App requires access to permissions on Meta for Developers", Start verification. The email option needs a mailbox on the website's domain.
+6. Read what a token holds with Graph `debug_token`, printing the scopes and never the token.
+
 ## Google Business Profile
 
 Where: search the business's name on Google while signed in as a manager ("Your business on Google"), or business.google.com. For a local business it is often the biggest source of calls and directions, so it is kept as carefully as the site.
@@ -144,3 +165,4 @@ Add a line here the day you learn something, with the date and the project. A le
 - **Meta (6 Dec 2026).** An ad account can exist with no owning business, no pixel and no payment method; check the three before any ad work. Page access and Instagram linking show in the ads connector read-only.
 - **Dashboards (6 Dec 2026).** Every panel follows the time window or says why it cannot. A page that mixes fixed and windowed panels without saying so reads as a bug to a first-time reader.
 - **Vercel and Supabase (6 Dec 2026, Wavepoint).** A script switched on in the Vercel dashboard counts nothing until the site ships its script tag; Wavepoint lost two days that way, so a test must assert the tag is present. A metrics job running on GitHub Actions cannot use Supabase's direct host on the free plan (IPv6 only); it reads through the session pooler on port 5432 with a read-only login. A field-vitals beacon of our own is optional when Speed Insights is on, and adds a privacy-policy change.
+- **Meta app and verification (6 and 7 Dec 2026).** A custom login configuration offered only `business_management` and `pages_show_list`, with no comment permissions, so use the steps in the Meta developer app section. The app-managed system user made by the Instagram route did not show in the System users list, so the Page token got its own system user. A domain with no mail server cannot take the verification email code. After submitting, Meta's screen said about 2 business days.
