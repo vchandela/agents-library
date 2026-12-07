@@ -1,0 +1,146 @@
+# The standard: what each setting should be
+
+Written 6 December 2026 from the first two projects. A setting marked **open** needs the owner's decision; until then both values are allowed and the register records which each project has.
+
+## Contents
+
+- How each tool is read
+- Google Analytics 4
+- Google Search Console
+- PostHog
+- YouTube
+- Meta Business Suite and ads
+- Google Business Profile
+- Vercel Web Analytics and Speed Insights
+- Supabase (as a source of numbers)
+- Other tools (stubs)
+- What we have learned about each tool
+
+## How each tool is read
+
+| Tool | Read with a connector | Needs a screenshot from the owner |
+|---|---|---|
+| GA4 | property name, time zone, currency, key events, custom dimensions, reports | data filters, retention, Google signals, ads personalisation, enhanced measurement, consent settings |
+| Search Console | reports and sitemaps through the project's own metrics reader | ownership, users, settings pages |
+| PostHog | the whole project record (`project-get`): IP discard, autocapture, recording, heatmaps, web vitals, dead clicks | person profiles setting |
+| YouTube | channel and video reports through the project's metrics reader | channel and Studio settings |
+| Meta | ad accounts, linked Instagram accounts, pages, datasets (read-only tools) | Business Suite settings, privacy and consent pages |
+
+## Google Analytics 4
+
+Where: analytics.google.com, Admin (the gear icon), property settings. Signed in as the account that owns the property.
+
+| Setting | Page | Standard | Why |
+|---|---|---|---|
+| Internal traffic filter | Data collection and modification, Data filters | Exists, operation Exclude, state **Active**, with the team's own IP rule defined in the stream's tag settings | A filter left in Testing excludes nothing |
+| Developer traffic filter | same page | Exists, operation Exclude, state **Active** | Debug traffic from the builders is not audience |
+| Event data retention | Data retention | 14 months, the longest the free tier allows | Longer history for comparisons |
+| User data retention | Data retention | 14 months; reset on new activity as default | Same |
+| Google signals | Data collection | Off, unless the owner turns on ads features | It links sessions to signed-in Google accounts; privacy first |
+| User-provided data collection | Data collection | Off | Nothing is sent to it |
+| Granular location and device data | Data collection | On (default) | Needed for device and country reports |
+| Ads personalisation | Data collection, advanced settings | Off in all regions (the owner's choice for both projects, 6 Dec 2026) | Inert with signals off and no ads link; students may be under 18 |
+| Enhanced measurement | Data streams, the web stream, gear | Page views, scrolls, outbound clicks, site search, video engagement, file downloads on; form interactions off | Form events are noisy; every other event costs nothing |
+| Consent and cookies | the project's privacy page and code | Matches what the register says the tag does | A cookie the privacy page does not name is a legal defect |
+
+## Google Search Console
+
+| Setting | Standard | Why |
+|---|---|---|
+| Property type | Domain property, verified by DNS | Covers every subdomain and protocol |
+| Sitemap | Submitted and read without errors | Indexing coverage |
+| Users | The owner is owner; the project's admin account is a restricted user only if needed | Least access |
+
+## PostHog
+
+Where: the project's settings in PostHog, region as chosen for the project (EU or US; record which).
+
+| Setting | Standard | Why |
+|---|---|---|
+| Discard client IP data | On | No visitor IP stored |
+| Autocapture | Off for a server-side-event project | The events are named and sent by the code |
+| Session recording | Off | Not used; each one would need its own privacy text |
+| Heatmaps | Off | Same |
+| Web vitals, dead clicks | Off unless the project loads the browser snippet | Nothing to measure otherwise |
+| Person profiles | Only for signed-in accounts | Anonymous visitors are counted by Google Analytics |
+| Region | EU for a project with EU or Indian student data unless the owner chooses otherwise | **open**; record the project's choice |
+
+## YouTube
+
+| Setting | Standard | Why |
+|---|---|---|
+| Reads | Only after the channel owner's consent, with the consent date written in the register | The dashboard counts from that day |
+| Reporting | By day, so any window can be added up | A panel that cannot follow the time window is a defect |
+
+## Meta Business Suite and ads
+
+| Setting | Standard | Why |
+|---|---|---|
+| Ad account | One per project, currency and time zone of the project | Spend and results read in one unit |
+| Business ownership | The account sits under a business that the owner controls (an account with no owning business is a gap to close) | Access survives a login change |
+| Payment method | Added only when the owner approves the first spend | No spend without a yes |
+| Linked Instagram account and Facebook page | Linked to the ad account; the page has accepted the lead ads terms if lead ads are used | Ads and boosts need both |
+| Dataset (pixel) | Created only with the privacy page's consent behaviour decided first | A pixel is another processor |
+| Campaigns | Created and edited only with the owner's yes | Spend is money |
+
+## Google Business Profile
+
+Where: search the business's name on Google while signed in as a manager ("Your business on Google"), or business.google.com. For a local business it is often the biggest source of calls and directions, so it is kept as carefully as the site.
+
+| Setting | Standard | Why |
+|---|---|---|
+| Managers | The business owner is primary owner; our admin's account is a manager, never the owner | The business keeps control; we keep access |
+| Business name | Exactly the real-world name on the signage, nothing added | Google's guidelines; a keyword-stuffed name risks suspension |
+| Primary category | The most specific true category (for example "Dentist") | Decides which searches show it |
+| Website button | The site's own domain, with a campaign label (`?utm_source=google&utm_medium=organic&utm_campaign=gbp`) | A dead or third-party address loses the click; the label shows these visits in GA4 |
+| Phone, address, hours | Identical to the site (same number, same address text, Tuesday-style closures and special hours set) | Name, address and phone that disagree cost local ranking and trust |
+| Directions target | The site's "Get directions" uses the listing's Place ID (`destination_place_id`) | Lands on the listing, not the building or a namesake |
+| Review link | The listing's short link (`g.page/r/<id>`) recorded; the site's rating links to the profile, and `/review` is used only where we ask for a review | One home for the link |
+| Products and services | Each points at the site or WhatsApp, never a dead short link | Every tap should reach the business |
+| Changes | Only with the owner's yes, recorded in the register's change log | It is the business's public face |
+
+## Vercel Web Analytics and Speed Insights
+
+Where: vercel.com, the project, the Analytics and Speed Insights tabs. Both count without cookies, so they need no consent text beyond one privacy line.
+
+| Setting | Standard | Why |
+|---|---|---|
+| Web Analytics | On, with the script served from the site's own origin (`/_vercel/insights/script.js`) | A second, cookieless count of visits that does not depend on Google; it also sees visitors who block GA |
+| Speed Insights | On (`/_vercel/speed-insights/script.js`) | Real visitors' page speed (Core Web Vitals) on their phones, which the lab tests cannot show |
+| Plan limits | Record the plan and its monthly event cap in the register | The free tier stops counting past its cap |
+| Privacy page | One line: Vercel counts visits and page speed without cookies | The page names every tool that counts |
+| Content security policy | No new host: both scripts are same-origin | A policy change is a security change |
+
+## Supabase (as a source of numbers)
+
+Supabase is a project's database, not a marketing tool, but when the site stores sign-ups, bookings or enquiries it holds the numbers that matter most (real conversions, not taps).
+
+| Setting | Standard | Why |
+|---|---|---|
+| Region | Recorded in the register (Mumbai, `ap-south-1`, for Indian users unless the owner chooses otherwise) | Data residency and latency |
+| Read access for metrics | A read-only role or connector (`?read_only=true`), never the service key | A dashboard must not be able to write |
+| What is counted | Named conversion rows (for example a booking) counted by day, so any window adds up | Matches GA4 and PostHog windows |
+| Personal data | Counts only; no names, phones or messages leave the database for reporting | DPDP and the clinic's trust |
+
+## Other tools (stubs, so the next project knows they exist)
+
+Each stub names what to read and the register block to fill. None has a verified standard yet; the first project to read one writes the standard row from what it found.
+
+| Tool | What to record | Known so far |
+|---|---|---|
+| Resend (email) | sending domain, verified records, webhook, suppression and unsubscribe behaviour | Used for the lifecycle emails; settings not yet read into the register |
+| Campaign labels (UTM) | one naming rule for source, medium and campaign, used by every link we post | Not yet written down as a standard; sign-ups carry the campaign label in one project |
+| Instagram and Facebook insights | account type, which page is linked | Instagram linked to the ad account in one project; insights not read |
+
+## What we have learned about each tool
+
+Add a line here the day you learn something, with the date and the project. A lesson that is only in a chat is lost.
+
+- **GA4 (6 Dec 2026).** The connector reads the property basics, key events and reports only. Filters, retention, Google signals, ads personalisation, enhanced measurement and consent settings need a screenshot from the owner. The admin page opens under whichever Google account Chrome picks first; the owner's own screenshots carried `authuser=2`, so a tool-opened tab landed in a different account.
+- **GA4 filters (6 Dec 2026).** A filter in Testing excludes nothing; both projects had the Internal traffic filter in Testing. Developer traffic is the one that works without an IP address.
+- **PostHog (6 Dec 2026).** `project-get` shows IP discard, autocapture, recording, heatmaps, web vitals and dead clicks, but not the person-profiles setting. Arclight sends server-side tap events only, so PostHog holds no page views there (read from its code and plan, 6 Dec). Whether a project's region can be changed later is not verified; check PostHog's documentation before promising either way.
+- **Search Console (6 Dec 2026).** Google leaves out rare searches, so the listed searches never add up to the total. The dashboard's query pool was picked by clicks, so searches with many views and no clicks never entered; rank by views (impressions).
+- **YouTube (6 Dec 2026).** Analytics history begins when the owner's consent is given, so a time window longer than that holds the same days as a shorter one; the panel must say so. Per-video daily reads were assumed refused in the code and are being verified against Google's own reference.
+- **Meta (6 Dec 2026).** An ad account can exist with no owning business, no pixel and no payment method; check the three before any ad work. Page access and Instagram linking show in the ads connector read-only.
+- **Dashboards (6 Dec 2026).** Every panel follows the time window or says why it cannot. A page that mixes fixed and windowed panels without saying so reads as a bug to a first-time reader.
+- **Vercel and Supabase (6 Dec 2026, Wavepoint).** A script switched on in the Vercel dashboard counts nothing until the site ships its script tag; Wavepoint lost two days that way, so a test must assert the tag is present. A metrics job running on GitHub Actions cannot use Supabase's direct host on the free plan (IPv6 only); it reads through the session pooler on port 5432 with a read-only login. A field-vitals beacon of our own is optional when Speed Insights is on, and adds a privacy-policy change.
