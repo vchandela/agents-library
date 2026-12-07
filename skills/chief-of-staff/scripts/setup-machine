@@ -68,6 +68,34 @@ NEW = OLD + r'''
 '''.replace("MARK", MARK)
 
 
+STOP_MARK = "# notify only when the user is needed (chief-of-staff setup-machine)"
+STOP_OLD = '"$SCRIPT_DIR/warp-notify.sh" "warp://cli-agent" "$BODY"'
+STOP_NEW = STOP_MARK + r"""
+# The tab's unread dot comes from this notification. The user wants it only when a thread
+# needs him (user, 7 Dec 2026: "I don't want to see those blue dots unless a decision is
+# needed from me"). The admin session always notifies; any other session notifies only when
+# its last reply asks him something (core.md rule 4's "Waiting on you" list, or a hand-off).
+_cos_tmux=$(tmux display-message -p -t "${TMUX_PANE:-}" '#S' 2>/dev/null)
+if [ "$_cos_tmux" != "claude_admin" ]; then
+    _cos_full=$(jq -rs '[.[] | select(.type == "assistant" and .message.content)] | last | [.message.content[] | select(.type == "text") | .text] | join(" ")' "$TRANSCRIPT_PATH" 2>/dev/null)
+    if ! printf '%s' "$_cos_full" | grep -Eqi 'waiting on you|needs you|ready for your (review|merge|approval|yes)|your (yes|go-ahead|decision|pick) (is needed|on)'; then
+        exit 0
+    fi
+fi
+""" + STOP_OLD
+
+
+def patch_warp_stop():
+    out = []
+    for p in glob.glob(os.path.expanduser("~/.claude/plugins/cache/claude-code-warp/warp/*/scripts/on-stop.sh")):
+        s = open(p).read()
+        if STOP_MARK in s: continue
+        if s.count(STOP_OLD) != 1: out.append(f"Warp on-stop changed shape, NOT PATCHED: {p}"); continue
+        if CHECK: out.append(f"Warp on-stop not patched: {p}"); continue
+        open(p, "w").write(s.replace(STOP_OLD, STOP_NEW, 1)); print(f"patched {p}")
+    return out
+
+
 def patch_warp():
     out = []
     for p in glob.glob(os.path.expanduser("~/.claude/plugins/cache/claude-code-warp/warp/*/scripts/emit-terminal-sequence.sh")):
@@ -227,7 +255,7 @@ def setup_statusline():
         out.append(f"statusLine already runs something else, left alone: {current}")
     return out
 
-problems = patch_warp() if PATCH_ONLY else setup_tmux() + patch_warp() + setup_amphetamine() + setup_timer() + setup_statusline()
+problems = patch_warp() + patch_warp_stop() if PATCH_ONLY else setup_tmux() + patch_warp() + patch_warp_stop() + setup_amphetamine() + setup_timer() + setup_statusline()
 for p in problems: print(p)
 if not PATCH_ONLY: print("machine ready" if not problems else f"{len(problems)} to fix")
 sys.exit(1 if problems and CHECK else 0)
