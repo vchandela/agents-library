@@ -95,7 +95,7 @@ Every stage needs the user's approval unless the repo has opted in, in writing, 
 
 ## With a coordinator
 
-When `~/.claude/cos/coordinator` exists, report to it in one fixed line at each stage change, block, or need for the user. The line's format and the rules for answering a coordinator are in `references/ship-flow.md`, "With a coordinator".
+When `~/.claude/cos/coordinator` exists, message it in one line only when something is actionable: a GO request, free for the next task, a blocker, or a decision for the user. Never a completion or progress notice. The line's format and the rules for answering a coordinator are in `references/ship-flow.md`, "With a coordinator".
 
 ## As the reviewer
 
