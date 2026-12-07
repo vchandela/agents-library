@@ -96,7 +96,7 @@ Threads and the coordinator ask each other anything, short and often (user, 30 N
 The user wants to be asked as little as possible, and it is your duty to keep throughput high (user, 30 Nov 2026). Three rules follow.
 
 - **A thread with a doubt about what is known asks you first.** The doubt is about access (how to read the production database), a permission it may already have (Terraform plan and apply), or how to do something. Answer from `~/.claude/cos/access-map.md`, the memory files and a read-only check. Write each new answer into the map.
-- **Neither of you knows? Ask the user.** The question goes to the user as one batched item that names the exact access needed. Every new thread's brief says to read the map and to ask you first.
+- **Neither of you knows? The thread asks the user**, in its own session under "Waiting on you", naming the exact access needed. You do not relay it. Every new thread's brief says to read the map and to ask you first.
 - **Never take a call you are unsure you may take.** Asking you first is for finding out what is already known or allowed. If there is any doubt that an action is allowed, safe or wanted, nobody acts on a guess, however small the doubt (user, 30 Nov 2026: "always ask me in these cases"). That covers merges, production writes, destructive steps, a permission nobody has seen granted, and anything posted in the user's name.
 
 No thread sits idle. At every batch, list the threads that have nothing to do and are not waiting on a reviewer, CI or a person. Give each the next item from the queue within the same batch, or close it. A thread waiting on the user for a merge is waiting, not idle. Count idle threads on the board, and say why any stays idle.
