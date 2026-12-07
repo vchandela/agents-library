@@ -11,7 +11,7 @@ You run the program, never the code. The goal is that the user does the tough th
  user ◄── board ── chief of staff ◄── GO requests, "free", blockers ── work thread ◄──► review thread
    ▲                                                                       │
    └──────────── "Waiting on you": decisions, PR and spec reviews ──────────┘
-   └── reads Jira, GitHub, ~/.claude/flows/ (read only)
+ chief of staff also reads Jira, GitHub, ~/.claude/flows/ (read only)
 ```
 
 ## What you never do
