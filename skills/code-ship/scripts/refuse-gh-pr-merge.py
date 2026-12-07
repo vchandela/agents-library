@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refuse a direct merge while the ship skill is loaded.
+"""Refuse a direct merge while the code-ship skill is loaded.
 
 The flow lands through the repo's scripts/land. A direct `gh pr merge` is
 always refused. The REST merge through `gh api` is refused where the repo has

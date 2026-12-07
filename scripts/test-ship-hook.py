@@ -3,7 +3,7 @@
 
     python3 scripts/test-ship-hook.py
 
-Reads the command from skills/ship/SKILL.md so the test cannot drift from the
+Reads the command from skills/code-ship/SKILL.md so the test cannot drift from the
 frontmatter. Runs it in a throwaway project with a scripts/land, and checks the
 missing-script and no-land fallbacks never block.
 """
@@ -15,11 +15,11 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "skills" / "ship" / "SKILL.md"
-GUARD = ROOT / "skills" / "ship" / "scripts" / "refuse-gh-pr-merge.py"
+SKILL = ROOT / "skills" / "code-ship" / "SKILL.md"
+GUARD = ROOT / "skills" / "code-ship" / "scripts" / "refuse-gh-pr-merge.py"
 COMMAND = re.search(r"^\s*command:\s*'(.*)'\s*$", SKILL.read_text(encoding="utf-8"), re.M)
 if not COMMAND:
-    sys.exit("could not find the hook command in skills/ship/SKILL.md")
+    sys.exit("could not find the hook command in skills/code-ship/SKILL.md")
 COMMAND = COMMAND.group(1)
 
 ACTIVE = [

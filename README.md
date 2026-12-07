@@ -37,7 +37,7 @@ Cowork on the desktop skips symlinked rules, so there use a copy and refresh it 
 
 ## What is in here
 
-**The pipeline.** Six skills, one workflow, run in order, and `ship` to drive them. Two skills feed it when the shape is still open: `prototype` when a build can settle the question, `architect` when the change spans call sites.
+**The pipeline.** Six skills, one workflow, run in order, and `code-ship` to drive them. Two skills feed it when the shape is still open: `prototype` when a build can settle the question, `architect` when the change spans call sites.
 
 | Skill | Does |
 |---|---|
@@ -49,7 +49,7 @@ Cowork on the desktop skips symlinked rules, so there use a copy and refresh it 
 | `implement-plan` | Executes an approved plan, stops when unsure |
 | `split-commits` | One change becomes logical commits |
 | `review-pr` | Reviews a diff, design first, line level last |
-| `ship` | Runs spec, plan and PRs end to end: a second session reviews each stage until it approves, then you approve |
+| `code-ship` | Runs spec, plan and PRs end to end: a second session reviews each stage until it approves, then you approve |
 | `chief-of-staff` | Coordinates your other agent sessions: one registry, claims checked in GitHub and Jira, pairs converge before you are asked |
 
 **Understanding.**

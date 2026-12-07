@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- `ship` is renamed `code-ship` (`/code-ship`), because Claude Code has its own `/ship` and it won over ours. The `[ship <topic>]` message tag that the review-request hook matches is unchanged.
+
 ### Added
 - `marketing`: one skill and register for every project's analytics, search, social and ad tool settings (GA4, Search Console, PostHog, YouTube, Meta), with the standard a new project starts from and each project's values, dates and sources; the chiefs of staff keep it current (the user, 6 Dec 2026). `chief-of-staff` points to it.
 - `explain-simply` and the hand-off protocol: when a change swaps one process for another, explain the new thing in one plain sentence, then one real example today next to later, then one table of what stays (`references/explaining.md`, "Explain a swapped process with today and later"). From the runbooks merge queue thread, where the user preferred that shape over a decision-first message full of unmet terms (30 Nov 2026).

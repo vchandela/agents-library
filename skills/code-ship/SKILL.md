@@ -1,12 +1,12 @@
 ---
-name: ship
-description: Use when the user says /ship followed by the reviewer session's process ID and what to build, to run spec, plan and PR through a separate reviewer session and the user's approval at each stage, until the PR merges. Also used by the reviewer session when a "[ship" review request arrives.
+name: code-ship
+description: Use when the user says /code-ship followed by the reviewer session's process ID and what to build, to run spec, plan and PR through a separate reviewer session and the user's approval at each stage, until the PR merges. Also used by the reviewer session when a "[ship" review request arrives.
 hooks:
   PreToolUse:
     - matcher: "Bash"
       hooks:
         - type: command
-          command: 'p="$CLAUDE_PLUGIN_ROOT/skills/ship/scripts/refuse-gh-pr-merge.py"; [ -f "$p" ] || p="$CLAUDE_PROJECT_DIR/.claude/skills/ship/scripts/refuse-gh-pr-merge.py"; [ -f "$p" ] || p="$HOME/.claude/skills/ship/scripts/refuse-gh-pr-merge.py"; [ -f "$p" ] || exit 0; python3 "$p"'
+          command: 'p="$CLAUDE_PLUGIN_ROOT/skills/code-ship/scripts/refuse-gh-pr-merge.py"; [ -f "$p" ] || p="$CLAUDE_PROJECT_DIR/.claude/skills/code-ship/scripts/refuse-gh-pr-merge.py"; [ -f "$p" ] || p="$HOME/.claude/skills/code-ship/scripts/refuse-gh-pr-merge.py"; [ -f "$p" ] || exit 0; python3 "$p"'
           timeout: 10
 ---
 
@@ -15,7 +15,7 @@ hooks:
 One command runs the whole pipeline. You (the author) write each stage, and a separate reviewer session reviews it until it approves. The user reviews the spec and the plan together, once the reviewer has approved both: after the reviewer approves the spec, write the plan without waiting for the user. The user then approves the PR stage on its own.
 
 ```
-/ship 62540 <what to build>     (62540: the number in the reviewer's /status Peer address)
+/code-ship 62540 <what to build>     (62540: the number in the reviewer's /status Peer address)
 
  author (you)                        reviewer session                user
  ────────────                        ────────────────                ────
@@ -50,11 +50,11 @@ The user set these on 11 Nov 2026 from cost per task (Artificial Analysis index,
 
 ## Starting
 
-**`/ship <number> <text>`**. The user opens a fresh session for the reviewer, runs `/status` there and gives the number in its **Peer address** (`uds:/tmp/cc-socks/62540.sock` → `/ship 62540 ...`). It is that session's process ID, unique among running sessions. Send to `uds:/tmp/cc-socks/<number>.sock`. A full address or a name ListAgents shows in place of the number works too. Session IDs and the `/status` session name do not: SendMessage refuses them. `<text>` plus this conversation is the brief. When the project's docs disagree, the newest one wins: check each source's date.
+**`/code-ship <number> <text>`**. The user opens a fresh session for the reviewer, runs `/status` there and gives the number in its **Peer address** (`uds:/tmp/cc-socks/62540.sock` → `/code-ship 62540 ...`). It is that session's process ID, unique among running sessions. Send to `uds:/tmp/cc-socks/<number>.sock`. A full address or a name ListAgents shows in place of the number works too. Session IDs and the `/status` session name do not: SendMessage refuses them. `<text>` plus this conversation is the brief. When the project's docs disagree, the newest one wins: check each source's date.
 
-- Send the reviewer a first message: `[ship <topic>] you are the reviewer`, the state file path, and "load the ship skill and follow As the reviewer, and launch `explain-simply` before you write anything a person reads, naming both skills in your first reply". It needs nothing typed by the user.
+- Send the reviewer a first message: `[ship <topic>] you are the reviewer`, the state file path, and "load the code-ship skill and follow As the reviewer, and launch `explain-simply` before you write anything a person reads, naming both skills in your first reply". It needs nothing typed by the user.
 - If the send fails or the address is this session's own, tell the user and stop.
-- **`/ship`** alone: list the flows in `~/.claude/flows/` and resume the one the user picks.
+- **`/code-ship`** alone: list the flows in `~/.claude/flows/` and resume the one the user picks.
 - Pick the first stage from the brief: spec, unless the user says an approved spec or plan already exists.
 - **Before the first stage, ask the user two things in one message**, each with your guess. These are admin choices: always ask, on every new flow and every resume (show what the state file recorded and ask if it still holds). Never take them from another flow or from memory without asking.
   1. **Where the approved artifacts go.** Each task has its own store, usually a Notion hub page. Propose the one this conversation already uses, if any. Each approved spec and plan (docs and artifacts) then gets one link there, added only after the user approves it. Never individual PRs: a hub page holds child docs and artifacts only. Never a draft. Ask in the same question whether you may add the link yourself; if not, give the user the line to paste. The same page holds the project's ToDos: apply `references/project-todos.md` (every deferral from any source, the same turn, kept current by adding, updating, ticking and deleting).

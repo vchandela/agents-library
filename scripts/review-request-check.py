@@ -18,7 +18,7 @@
    A hand-off is what reaches the user: a final reply that links a PR (Stop), or a message
    to the coordinator, the session that passes work on to the user, that says the work is
    ready for them. The author sends the coordinator one [cos] line at every stage change
-   (ship SKILL.md, "With a coordinator"); only a line whose verdict is "approve", or whose
+   (code-ship SKILL.md, "With a coordinator"); only a line whose verdict is "approve", or whose
    "needs user" asks for a review, is a hand-off. A "changes" or "blocked" line is a status
    report, sent while CI is red on purpose, and passes untouched. A review request goes out
    before CI and threads are clear, by design, so it is never gated.

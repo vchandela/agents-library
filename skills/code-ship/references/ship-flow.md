@@ -1,6 +1,6 @@
 # Ship flow details
 
-The parts of the `ship` skill that every pair reads in full but that do not need to sit in the skill file. The skill's own file keeps the stages, the loop and the reviewer rules.
+The parts of the `code-ship` skill that every pair reads in full but that do not need to sit in the skill file. The skill's own file keeps the stages, the loop and the reviewer rules.
 
 ## The state file
 
