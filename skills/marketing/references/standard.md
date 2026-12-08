@@ -41,8 +41,8 @@ Where: analytics.google.com, Admin (the gear icon), property settings. Signed in
 | Google signals | Data collection | Off, unless the owner turns on ads features | It links sessions to signed-in Google accounts; privacy first |
 | User-provided data collection | Data collection | Off | Nothing is sent to it |
 | Granular location and device data | Data collection | On (default) | Needed for device and country reports |
-| Ads personalisation | Data collection, advanced settings | Off in all regions (the owner's choice for both projects, 6 Dec 2026) | Inert with signals off and no ads link; students may be under 18 |
-| Enhanced measurement | Data streams, the web stream, gear | Page views, scrolls, outbound clicks, site search, video engagement, file downloads on; form interactions off | Form events are noisy; every other event costs nothing |
+| Ads personalisation | Data collection, advanced settings | Off in all regions (the owner's choice, 6 Dec 2026) | Inert with signals off and no ads link; some visitors may be under 18 |
+| Enhanced measurement | Data streams, the web stream, gear | Page views, scrolls, outbound clicks, site search, video engagement, file downloads on; form interactions off. Outbound clicks off too when a link carries text a visitor typed | Form events are noisy; an outbound click sends the full link address |
 | Consent and cookies | the project's privacy page and code | Matches what the register says the tag does | A cookie the privacy page does not name is a legal defect |
 
 ## Google Search Console
@@ -65,7 +65,7 @@ Where: the project's settings in PostHog, region as chosen for the project (EU o
 | Heatmaps | Off | Same |
 | Web vitals, dead clicks | Off unless the project loads the browser snippet | Nothing to measure otherwise |
 | Person profiles | Only for signed-in accounts | Anonymous visitors are counted by Google Analytics |
-| Region | EU for a project with EU or Indian student data unless the owner chooses otherwise | **open**; record the project's choice |
+| Region | EU for a project with EU or Indian users' data unless the owner chooses otherwise | **open**; record the project's choice |
 
 ## YouTube
 
@@ -115,7 +115,7 @@ Where: search the business's name on Google while signed in as a manager ("Your 
 |---|---|---|
 | Managers | The business owner is primary owner; our admin's account is a manager, never the owner | The business keeps control; we keep access |
 | Business name | Exactly the real-world name on the signage, nothing added | Google's guidelines; a keyword-stuffed name risks suspension |
-| Primary category | The most specific true category (for example "Dentist") | Decides which searches show it |
+| Primary category | The most specific true category (for example "Bakery", not "Shop") | Decides which searches show it |
 | Website button | The site's own domain, with a campaign label (`?utm_source=google&utm_medium=organic&utm_campaign=gbp`) | A dead or third-party address loses the click; the label shows these visits in GA4 |
 | Phone, address, hours | Identical to the site (same number, same address text, Tuesday-style closures and special hours set) | Name, address and phone that disagree cost local ranking and trust |
 | Directions target | The site's "Get directions" uses the listing's Place ID (`destination_place_id`) | Lands on the listing, not the building or a namesake |
@@ -144,7 +144,7 @@ Supabase is a project's database, not a marketing tool, but when the site stores
 | Region | Recorded in the register (Mumbai, `ap-south-1`, for Indian users unless the owner chooses otherwise) | Data residency and latency |
 | Read access for metrics | A read-only role or connector (`?read_only=true`), never the service key | A dashboard must not be able to write |
 | What is counted | Named conversion rows (for example a booking) counted by day, so any window adds up | Matches GA4 and PostHog windows |
-| Personal data | Counts only; no names, phones or messages leave the database for reporting | DPDP and the clinic's trust |
+| Personal data | Counts only; no names, phones or messages leave the database for reporting | DPDP and the customers' trust |
 
 ## Other tools (stubs, so the next project knows they exist)
 
@@ -168,16 +168,16 @@ Each stub names what to read and the register block to fill. None has a verified
 
 ## What we have learned about each tool
 
-Add a line here the day you learn something, with the date and the project. A lesson that is only in a chat is lost.
+Add a line here the day you learn something, with the date and no project name. A lesson that is only in a chat is lost.
 
 - **GA4 (6 Dec 2026).** The connector reads the property basics, key events and reports only. Filters, retention, Google signals, ads personalisation, enhanced measurement and consent settings need a screenshot from the owner. The admin page opens under whichever Google account Chrome picks first; the owner's own screenshots carried `authuser=2`, so a tool-opened tab landed in a different account.
-- **GA4 filters (6 Dec 2026).** A filter in Testing excludes nothing; both projects had the Internal traffic filter in Testing. Developer traffic is the one that works without an IP address.
-- **PostHog (6 Dec 2026).** `project-get` shows IP discard, autocapture, recording, heatmaps, web vitals and dead clicks, but not the person-profiles setting. Arclight sends server-side tap events only, so PostHog holds no page views there (read from its code and plan, 6 Dec). Whether a project's region can be changed later is not verified; check PostHog's documentation before promising either way.
+- **GA4 filters (6 Dec 2026).** A filter in Testing excludes nothing; a new property's Internal traffic filter starts in Testing. Developer traffic is the one that works without an IP address.
+- **PostHog (6 Dec 2026).** `project-get` shows IP discard, autocapture, recording, heatmaps, web vitals and dead clicks, but not the person-profiles setting. A project that sends only server-side tap events has no page views in PostHog. Whether a project's region can be changed later is not verified; check PostHog's documentation before promising either way.
 - **Search Console (6 Dec 2026).** Google leaves out rare searches, so the listed searches never add up to the total. The dashboard's query pool was picked by clicks, so searches with many views and no clicks never entered; rank by views (impressions).
 - **YouTube (6 Dec 2026).** Analytics history begins when the owner's consent is given, so a time window longer than that holds the same days as a shorter one; the panel must say so. Per-video daily reads were assumed refused in the code and are being verified against Google's own reference.
 - **Meta (6 Dec 2026).** An ad account can exist with no owning business, no pixel and no payment method; check the three before any ad work. Page access and Instagram linking show in the ads connector read-only.
 - **Dashboards (6 Dec 2026).** Every panel follows the time window or says why it cannot. A page that mixes fixed and windowed panels without saying so reads as a bug to a first-time reader.
-- **Vercel and Supabase (6 Dec 2026, Wavepoint).** A script switched on in the Vercel dashboard counts nothing until the site ships its script tag; Wavepoint lost two days that way, so a test must assert the tag is present. A metrics job running on GitHub Actions cannot use Supabase's direct host on the free plan (IPv6 only); it reads through the session pooler on port 5432 with a read-only login. A field-vitals beacon of our own is optional when Speed Insights is on, and adds a privacy-policy change.
+- **Vercel and Supabase (6 Dec 2026).** A script switched on in the Vercel dashboard counts nothing until the site ships its script tag; one project lost two days that way, so a test must assert the tag is present. A metrics job running on GitHub Actions cannot use Supabase's direct host on the free plan (IPv6 only); it reads through the session pooler on port 5432 with a read-only login. A field-vitals beacon of our own is optional when Speed Insights is on, and adds a privacy-policy change.
 - **Meta app and verification (6 and 7 Dec 2026).** A custom login configuration offered only `business_management` and `pages_show_list`, with no comment permissions, so use the steps in the Meta developer app section. The app-managed system user made by the Instagram route did not show in the System users list, so the Page token got its own system user. A domain with no mail server cannot take the verification email code. After submitting, Meta's screen said about 2 business days.
 - **Meta (7 Dec 2026).** Business verification came back within a day although the screen said about 2 business days; the email goes to the business's admin mailbox. The app's privacy URL can be read back with Graph `GET /app?fields=privacy_policy_url`, printing no token.
 - **AI drafting cost (7 Dec 2026).** A Claude Max plan includes a monthly API credit, claimed by linking a Console organisation. It pays for direct API calls and the Agent SDK, not interactive Claude Code, so a drafting job calls the API itself (https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans). Check what a plan includes before quoting a cost.
@@ -185,3 +185,6 @@ Add a line here the day you learn something, with the date and the project. A le
 - **Instagram comment likes (8 Dec 2026).** A system user's key could not be given `instagram_manage_engagement`. The Graph API Explorer, signed in as the app admin, offered it as a user key; extend that key in the token debugger and keep it apart from the other keys.
 - **Razorpay Payment Page (8 Dec 2026).** Publishing needs a support phone number, shown publicly. A long description is cut behind "Show More", so a no-refund line goes near the top and is checked on the published page.
 - **Google Meet for a paid session (8 Dec 2026).** A personal account's meeting set to Trusted makes every guest with only the link ask to join. Turn on Host management, then switch off others' screen, microphone and video, and turn off third-party apps collecting audio and video.
+- **GA4 outbound clicks (8 Dec 2026).** This event sends the full link address. When a WhatsApp link carries text a visitor typed, turn it off and count taps with the project's own event.
+- **PostHog settings pages (8 Dec 2026).** Autocapture, web vitals and dead clicks share the Autocapture page (`/settings/project-autocapture`). IP discard is on `/settings/project-privacy`.
+- **Google Business Profile map pin (8 Dec 2026).** Google can place a rural address in the wrong village. Before confirming, compare the pin with a neighbouring business and drag it if needed. Test the site's directions link too, because the same address text can go to the same wrong place.
