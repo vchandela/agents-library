@@ -30,7 +30,7 @@ class SkillsToRelaunch(unittest.TestCase):
     def test_a_transcript_with_skill_calls_prints_each_skill_once_in_first_use_order(self):
         code, out = run_hook(TRANSCRIPT)
         self.assertEqual(code, 0)
-        self.assertEqual(out.strip(), "Re-launch these skills: ship, explain-simply. Where a memory file and this summary differ, trust the memory file.")
+        self.assertEqual(out.strip(), "Re-launch these skills: code-ship, explain-simply. Where a memory file and this summary differ, trust the memory file.")
         self.assertNotIn("decoy", out)
 
     def test_a_transcript_with_no_skill_calls_still_names_the_writing_skill(self):

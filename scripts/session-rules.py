@@ -23,6 +23,12 @@ import sys
 WRITING_SKILL = "explain-simply"
 
 
+# A skill renamed in this library: a session that launched the old name before a
+# compaction must re-launch the new one. `ship` became `code-ship` on 8 Dec 2026,
+# because Claude Code's own /ship won over ours; the bare name now loads Claude's.
+RENAMED = {"ship": "code-ship"}
+
+
 def skills_used(transcript_path: str) -> list[str]:
     """Skill names from the Skill tool calls in a transcript, in first-use order, without repeats."""
     names: list[str] = []
@@ -35,6 +41,7 @@ def skills_used(transcript_path: str) -> list[str]:
             for block in content if isinstance(content, list) else []:
                 if isinstance(block, dict) and block.get("type") == "tool_use" and block.get("name") == "Skill":
                     name = (block.get("input") or {}).get("skill")
+                    name = RENAMED.get(name, name)
                     if name and name not in names:
                         names.append(name)
     return names
