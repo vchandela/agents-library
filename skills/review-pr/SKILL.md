@@ -51,7 +51,7 @@ Write each simplification as one numbered line, `N. file:line: <tag> <what to cu
 
 ## Before writing any finding
 
-Resolve the base ref and confirm the diff is not empty before starting. A bad ref fails here, not inside a sub-agent.
+Resolve the base ref and confirm the diff is not empty before starting; when the work is not committed yet, include `git diff HEAD` in scope. A bad ref fails here, not inside a sub-agent.
 
 Answer all five. If any answer is no, drop the finding or lower its severity.
 

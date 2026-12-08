@@ -17,6 +17,8 @@ Find the project's verification tooling: its generated feature map, its browser 
 
 Run `doctor` first. It checks the app URL, the browser, the test auth, the fixture data, the database host and every declared outbound integration, and it scans the app's configuration by key name and value for integration keys that have no manifest row. Do not continue past a failed doctor.
 
+Before you report BLOCKED, look for a project skill that knows how to run the app, in `.claude/skills/` at the repo root and in each changed folder. Once a run works after a cold start, save the commands that worked as a short project skill (`.claude/skills/run-<app>/SKILL.md`), and edit an existing one only where it steered you wrong. Source: Claude Code's built-in `/verify`.
+
 ## The loop
 
 1. Build one piece.

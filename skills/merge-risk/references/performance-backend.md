@@ -44,6 +44,14 @@ These are starting targets: set yours from a measured baseline on your own data,
 - Counting large tables on every request: keep a maintained count or cache it, as the system-design toolbox puts it under counting and aggregation.
 - An upsert on every page load (`ON CONFLICT DO UPDATE`): read first, write only when missing. A row rewritten on every request is a write where a read would do.
 - A scan hidden in a function, a trigger or a view that runs per row.
+
+## Costs outside the database
+
+From Claude Code's built-in `/simplify`:
+
+- Independent calls run one after another. Three reads that don't depend on each other, awaited in turn, take the sum of their times; run them together (`asyncio.gather`) and they take the longest one.
+- A long-lived object built from a closure. It keeps the whole enclosing scope alive, including any large value that scope held, for as long as the object lives.
+- Slow work added to startup or a hot path, such as a network call at import time or a file read on every request. Move it to first use, or cache it.
 - A cache key that omits an input the response depends on (viewer, tenant, locale) is a security bug before it is a performance bug.
 
 ## The pool is not the fix

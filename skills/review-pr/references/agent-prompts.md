@@ -83,6 +83,8 @@ One block beats rules scattered across the file, because the model reads one cle
 
 Each brief carries an objective, an output format, the tools and sources to use, the boundaries (what other sub-agents cover, what not to touch) and a size for what comes back. That is about a thousand to two thousand tokens, or an artifact written to a file with only the path returned. A brief without boundaries produces overlapping work. A brief without a return size floods the coordinator's context.
 
+A worker running in parallel can't ask the user anything. So when its work must be checked, the brief carries the check itself: the command, the request or the replay that proves the change, settled with the user before the fan-out. Make each worker's last line machine-readable, such as `PR: <url>` or `PR: none — <reason>`, so the coordinator can collect results without reading prose. Source: Claude Code's built-in `/batch`.
+
 ## Review and finder prompts
 
 - **Ask for every finding, then filter in a separate pass.** Opus 5 reads "report only high-severity issues" literally and reports less. Have it list everything with a severity, then a second pass (or the reader) filters.
