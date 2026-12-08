@@ -14,7 +14,7 @@ The references this skill names rely on these, so read them in full too: `refere
 
 ## Two sizes
 
-- **Focused** (the default): a question, a diff, one subsystem. Use the parts below that apply. No ledger, no report files.
+- **Focused** (the default): a question, a diff, one subsystem. Use the parts below that apply. No ledger, no report files. On a diff, report only what the diff introduces; a flaw that was already there goes in a separate list for its own ticket and never blocks the PR.
 - **Full audit**: only when the user asks to audit the codebase or for a full report.
 
 If the request could be either, ask one question before starting.

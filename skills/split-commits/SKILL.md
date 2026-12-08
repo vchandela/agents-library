@@ -16,6 +16,10 @@ The references this skill names rely on these, so read them in full too: `refere
 
 Group by intent, not by file. A rename, a behaviour change and a test usually belong in different commits even when they touch one file. A change and its test usually belong in the same one.
 
+Stage files by name (`git add path/a.py path/b.py`), never `git add -A` or `git add .`: a blanket add picks up whatever else sits in the tree, such as a `tunnel.log`, a `tmp/` folder or a `.env`. Check `git diff --cached --stat` before each commit.
+
+When a pre-commit hook fails, the commit did not happen. `git commit --amend` would then rewrite the previous commit and can lose its work. Fix the problem, stage again and make a new commit; never skip the hook with `--no-verify`. Source: Claude Code's built-in `/commit`.
+
 Each commit should leave the repo working. A commit that breaks the build is a commit that cannot be reverted alone, which defeats the point of splitting.
 
 ## The message
