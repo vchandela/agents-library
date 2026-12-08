@@ -39,12 +39,13 @@ Write each simplification as one numbered line, `N. file:line: <tag> <what to cu
 
 **4. Line level, last.** Real bugs, misused APIs, missing error handling, unhandled edge cases.
 
-**Four checks a diff-only read misses.** Each one is easy to miss in a diff-only read.
+**Five checks a diff-only read misses.** Each one is easy to miss in a diff-only read.
 
 1. **Follow every new failure path out of the diff** to the loop, scheduler, cursor or retry that runs it, and write the day 1 and day N scene: what waits, what is re-done, and whether either grows while it stays stuck (`references/engineering-principles.md`, "Errors never go silent", item 5).
 2. **Map the changed files to their deployable units** (`references/shipping.md`, "Before deploying"). Two or more units with no deploy order in the PR is a finding.
 3. **Run the repo's whole static toolchain on the changed files, not only what CI gates**: the formatter in check mode, the type checker, the linter, and the repo's semgrep rules. Run the same on the base, and report only what the diff adds.
 4. **The tests the diff removes or weakens.** List every test the diff deletes, skips or loosens. A deleted test is a finding until the author says which behaviour it protected and where that is tested now; a loosened assertion is a finding until the author names the case it no longer catches. An agent's easiest way to pass is to remove the test, and a weakened assertion keeps the line count while dropping the case.
+5. **The guards the diff deletes.** For every line the diff deletes or replaces, name the check or behaviour it enforced, then find where the new code enforces it. A guard with no new home is a finding. Example: a rewritten route drops `if not user.can_operate`. Source: Claude Code's built-in `/code-review`.
 
 ## Before writing any finding
 

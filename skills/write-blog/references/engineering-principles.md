@@ -113,6 +113,16 @@ Run the sweep as a list: for each smell, every instance found and its verdict (f
 
 The user said it plainly after catching two of these: "please think of things like these instead of waiting for my comments." Smells 5 to 7 were added after the user had to ask a third time in one day for fallbacks to be removed and code simplified.
 
+**Then sweep for the bugs a first read misses.** These are runtime bug classes, not design smells, and each one passed a first read in Claude Code's own review (its built-in `/code-review`). Check every touched function for each:
+
+- Code that was moved or extracted and lost a guard, an early return or a lock on the way.
+- A default evaluated once and shared, such as a Python mutable default argument or a dataclass default that is not a `default_factory`.
+- A lock that now covers less code than before.
+- A method that reads like a question (`is_ready()`) but changes state.
+- `hash()` or set order used where the result must be the same on every run.
+- A config default that the diff flipped, which changes behaviour for everyone who never set it.
+- Test setup that creates something its teardown does not remove.
+
 **Direct beats general.** Reuse a shared, general API only when it is also the simplest way to get exactly what you need. A narrow call in the feature's own code usually wins over a general one plus settings to fence it in.
 
 **No citation, no claim.** Every statement about code (what it does, what exists, what something can or cannot do, what a change would cost) carries a `file:line` citation to the code that shows it, the way Wikipedia needs a source for every claim. This holds in chat as much as in documents. Trace the actual code flow and cite the lines along it.

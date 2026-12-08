@@ -4,7 +4,9 @@ An agent that changes a running app has to see the change work, not infer it fro
 
 ## Contents
 
+- Find the surface
 - The loop
+- Verdicts
 - The feature map is generated, never typed
 - The CLI is thin
 - Call what the page returns data
@@ -16,15 +18,42 @@ An agent that changes a running app has to see the change work, not infer it fro
 - The upkeep cost
 - What this does not replace
 
+## Find the surface
+
+Check the change where a user or a program meets it, not where the code lives. Most of this guide drives a browser, but most changes reach some other surface:
+
+| The change reaches | Where you check it | What you do |
+|---|---|---|
+| A web page | the browser | drive it through the project's fixture, screenshot (the rest of this guide) |
+| A route or API | the socket | send the request, keep the status and the body |
+| A CLI | the terminal | type the command, keep the output and the exit code |
+| A library | its public export | call it through `import pkg`, never `./src/...` |
+| A prompt, workflow or agent config | the agent | run the agent on one real input and keep what it did, for example one Artemis replay with side effects off |
+| A CI workflow | the CI run | dispatch it and read the run |
+
+An internal function is not a surface. Follow its callers to the row they end at, and check there. Tests and the type checker are the author's evidence, not a check of the running change. A change with no runtime surface at all (docs only, types only, tests only) is SKIP, with one line saying why. Source: Claude Code's built-in `/verify` skill (2.1.286), adopted 8 Dec 2026.
+
 ## The loop
 
 1. Build one piece, small enough to run on its own.
-2. Run it in the real app, through the project's browser fixture and test auth.
-3. Observe what a user would see: the screen, the trace, the console, the numbers. Save the screenshot and keep the trace file.
+2. Run it at its surface (above). For a web page, that is the real app, through the project's browser fixture and test auth.
+3. Observe what a user would see: the screen, the response, the trace, the console, the numbers. Save the screenshot, the response or the trace file.
 4. Fix the difference between what you saw and what the piece was meant to do.
 5. Re-run the same observation on the same input. The evidence has to change.
+6. Try at least one input off the happy path, at the same surface. Pick it from what the change touches: a route gets a missing field or the wrong method, a new flag gets an empty value, a state change gets run twice. A probe that finds nothing is still reported, with what it returned.
 
 A loop that ends on "the test passes" is a different loop. The unit test stays; this one proves the app.
+
+## Verdicts
+
+Every check ends in exactly one of four verdicts:
+
+- **PASS:** you ran it at its surface and it did what it should. A green test suite, a clean build or code that reads right is not a pass.
+- **FAIL:** you ran it and it doesn't, it breaks something else, or the description and the diff disagree. There is no partial pass: 3 of 4 checks passing is FAIL until the fourth passes or is explained. Output you can't read clearly is FAIL, with the raw output attached.
+- **BLOCKED:** you could not reach a state where the change can be seen, for example the build broke or a login was missing. Say exactly where it stopped and ask for the access that would unblock it.
+- **SKIP:** there is nothing to run (docs, types or tests only), with one line saying why.
+
+When in doubt, FAIL: a false pass ships broken code, and a false fail costs one more look.
 
 ## The feature map is generated, never typed
 
