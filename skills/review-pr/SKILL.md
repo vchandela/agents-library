@@ -11,6 +11,8 @@ If you wrote this code, stop. See `references/handoff-protocol.md`. Apply `refer
 
 **Read `REVIEW.md` when it exists**, at the repo root or the nearest directory above the files in the diff. It is the reviewer's brief: what failure looks like in that area, paths to skip, the evidence format, and pointers into the repo's docs. A pointer into the repo's docs is read there, never copied into the review or the brief. `REVIEW.md` can raise the bar; it never lowers it below this skill.
 
+**Also read every `CLAUDE.md` and `AGENTS.md`** at the repo root and in each folder above a changed file; a folder's file applies only to files at or below it. Flag a broken rule only when you quote the rule and the line that breaks it. In Artemis this is where the shipped traps live, such as the three places a poller source must be added. Source: Claude Code's built-in `/code-review`.
+
 The references this skill names rely on these, so read them in full too: `references/respect-human-attention.md` (what a reader's time is worth), `references/visuals.md` (charts, diagrams and the visuals checklist), `references/ambition.md` (the ambitious option next to the obvious one), `references/shipping.md` (deploying and checking a change live), `references/core.md` (the core actions), `references/verification.md` (the six rules for generated answers).
 
 Apply `references/judgement.md`: the checks below are a floor. Report what an expert reviewer would catch beyond them.
@@ -55,7 +57,7 @@ Answer all five. If any answer is no, drop the finding or lower its severity.
 
 1. Can I cite the exact file and line?
 2. Can I name the concrete failure: the input, the state, and the wrong outcome?
-3. Have I read the callers, the imports and the test?
+3. Have I read the callers, the imports, the test, and the whole function around each hunk? A bug in an unchanged line of a touched function is in scope, because the change re-exposes it or fails to fix it.
 4. Is the severity defensible?
 5. For a test the change adds, did I check it by experiment? Invert one condition the change adds, run the suite, restore. A mutation that stays green is a finding: name the missing case.
 

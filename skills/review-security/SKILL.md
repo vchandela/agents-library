@@ -82,6 +82,11 @@ A full audit ends one of two ways: everything written, or the report stating exa
 | "It crashes, so it is code execution" | Report the effect you observed, not the one it might lead to. |
 | "Prompt injection is possible" | Show the code that grants the authority or reaches the sink. |
 | "The flag is set wrong" | A flag is not a finding. Trace what it exposes. |
+| "An attacker could set this environment variable or CLI flag" | Whoever sets them already runs the process. Not a finding. |
+| "The id can be guessed" | A random UUID can't. Show the id is sequential or leaked before you claim it. |
+| "This renders user text, so it is XSS" | React and similar frameworks escape text. A finding needs `dangerouslySetInnerHTML` or an equivalent raw sink. |
+| "The browser code skips the permission check" | The server must check; browser code is not a boundary. Find the server path that skips it. |
+| "The URL is user-controlled, so it is SSRF" | Controlling only the path on a fixed host is not SSRF. Show control of the host or scheme. |
 
 ## Done when
 

@@ -122,6 +122,8 @@ The user said it plainly after catching two of these: "please think of things li
 - `hash()` or set order used where the result must be the same on every run.
 - A config default that the diff flipped, which changes behaviour for everyone who never set it.
 - Test setup that creates something its teardown does not remove.
+- A wrapper (a cache, a proxy, an adapter) that reaches the data through a shared registry, session or global instead of the object it wraps, so it re-enters itself; or one that does not forward a method its callers use.
+- Language traps. In Python: a closure in a loop that sees only the loop variable's last value, a coroutine called without `await`, `if x:` that treats 0 or an empty string as missing, `==` on floats, a naive datetime mixed with an aware one, and an `except` that swallows an error the caller needed. In JavaScript: falsy zero and `==` coercion.
 
 **Direct beats general.** Reuse a shared, general API only when it is also the simplest way to get exactly what you need. A narrow call in the feature's own code usually wins over a general one plus settings to fence it in.
 
