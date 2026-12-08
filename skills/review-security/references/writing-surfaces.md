@@ -29,17 +29,17 @@ The user reads this in a terminal, in between other work.
 The user's own Slack messages are the model. They read like a teammate talking, not like a document.
 
 - **Casual and short.** Lowercase sentence starts are fine and common. No headings, no bold, no tables.
-- **Answer the question in the first line.** "yes, Artemis will be able to read any public site, no list for reading."
+- **Answer the question in the first line.** "yes, the agent will be able to read any public site, no list for reading."
 - **Sections are a short lowercase label ending in a colon,** on its own line, with bullets under it: "why I dropped the web step earlier:", "what I propose:".
 - **A worked example is a bullet with sub-bullets,** one step per line: "here's a real example:" then the ticket, the page, what leaks.
 - **Proposals and asks are a numbered list.** Facts are bullets.
-- **One fact per bullet, with its number and its source.** "213,784 stored spans have raw_token= in http.url, across 76,172 different URLs."
+- **One fact per bullet, with its number and its source.** "1,240 orders have no delivery date, across 310 customers."
 - **Close with one plain line and a question or a clear ask.** "does this work for you?", "A follow-up ticket for both would be great."
 - **Warm, never stiff.** Own a change of mind plainly ("some context on the back and forth :sweat_smile:"). Credit the reader where it fits ("You know the token side much better than I do."). One emoji at most.
 - **Links inline, in brackets after the claim.** No link dumps at the end.
 - Hand it over in a plain code block, one line per paragraph or bullet, and end with "Rewrite this in your own words before sending." (`references/writing-voice.md`).
 
-Real examples to copy the shape from: his reply to Harshil on the web step (#artemis-project-mgmt, 1 Dec, p1796108646534639) and his reply to Bart on Honeycomb tokens (#ask-foundations, 1 Dec, p1796095996552369).
+To copy the shape from a real one, read two or three of the user's own recent replies first.
 
 ## GitHub review comments
 

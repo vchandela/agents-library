@@ -11,7 +11,7 @@ If you wrote this code, stop. See `references/handoff-protocol.md`. Apply `refer
 
 **Read `REVIEW.md` when it exists**, at the repo root or the nearest directory above the files in the diff. It is the reviewer's brief: what failure looks like in that area, paths to skip, the evidence format, and pointers into the repo's docs. A pointer into the repo's docs is read there, never copied into the review or the brief. `REVIEW.md` can raise the bar; it never lowers it below this skill.
 
-**Also read every `CLAUDE.md` and `AGENTS.md`** at the repo root and in each folder above a changed file; a folder's file applies only to files at or below it. Flag a broken rule only when you quote the rule and the line that breaks it. In Artemis this is where the shipped traps live, such as the three places a poller source must be added. Source: Claude Code's built-in `/code-review`.
+**Also read every `CLAUDE.md` and `AGENTS.md`** at the repo root and in each folder above a changed file; a folder's file applies only to files at or below it. Flag a broken rule only when you quote the rule and the line that breaks it. This is where a repo's known traps live, such as the three places a new data source must be added. Source: Claude Code's built-in `/code-review`.
 
 The references this skill names rely on these, so read them in full too: `references/respect-human-attention.md` (what a reader's time is worth), `references/visuals.md` (charts, diagrams and the visuals checklist), `references/ambition.md` (the ambitious option next to the obvious one), `references/shipping.md` (deploying and checking a change live), `references/core.md` (the core actions), `references/verification.md` (the six rules for generated answers).
 

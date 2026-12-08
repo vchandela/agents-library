@@ -1,6 +1,6 @@
 # Observability
 
-An unobserved production system cannot answer "what happened to this request". This guide is the floor: one wide event per request per service, structured and queryable, with traces carrying the same context. Source: Boris Tane, "Logging Sucks - Your Logs Are Lying To You" (https://loggingsucks.com), read 23 November 2026; the quotes below are his. The definition-level span rule, the lint check and traceparent forwarding come from the prompt Vivek pasted the same day, not from the article.
+An unobserved production system cannot answer "what happened to this request". This guide is the floor: one wide event per request per service, structured and queryable, with traces carrying the same context. Source: Boris Tane, "Logging Sucks - Your Logs Are Lying To You" (https://loggingsucks.com), read 23 November 2026; the quotes below are his. The definition-level span rule, the lint check and traceparent forwarding come from a prompt the user pasted the same day, not from the article.
 
 ## One wide event per request per service
 
