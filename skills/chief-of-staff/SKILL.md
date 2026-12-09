@@ -78,6 +78,7 @@ You decide which threads spend tokens, without being asked. At every batch of no
 - **Off-priority work in progress.** Pause the thread. Tell it to reach a safe stop with nothing half-pushed, stop every loop, cron, wakeup and monitor it owns, save its state to its flow file and its ToDos to Notion, and then wait.
 - **A thread kept alive for a check.** Take the check yourself (read-only), and pause the thread.
 - **Near-done work.** Finish it first, because a merged PR frees a thread and an open one keeps costing.
+- **Machine load.** Memory and CPU are yours to keep manageable (user, 10 Dec 2026). `cos-sweep` prints an INFO line when macOS reports memory pressure at warn, or the 15-minute load is above the core count, and an ACT line at critical. On either, look at what uses it (`top -o mem`, `docker stats`) and stop what is not needed: idle containers, a finished thread's leftover suites or tunnels, and a VM holding memory it no longer uses (an OrbStack restart freed 2.2 GB on 10 Dec). Each Claude session holds about 0.5 GB, so a pair costs about 1.1 GB; keep to 5 pairs unless the user raises it.
 
 Resume a paused thread only for work still needed, naming which part. An idle thread waiting on a person stays open, because idle costs nothing. Pausing is your call. A pair whose work is merged or live and has nothing open closes automatically; any other closure needs the user's yes (user, 23 Nov 2026).
 

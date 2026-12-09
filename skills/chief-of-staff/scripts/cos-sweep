@@ -89,6 +89,24 @@ def unanswered_since(rec):
     return asked if asked and answered < asked else None
 
 
+def machine_load():
+    """A short reason when memory or CPU is over the OS's own bar, else ""."""
+    reasons = []
+    try:
+        level = int(subprocess.run(["sysctl", "-n", "kern.memorystatus_vm_pressure_level"],
+                                   capture_output=True, text=True, timeout=2).stdout)
+        if level >= 2:
+            reasons.append("memory pressure %s" % {2: "warn", 4: "critical"}.get(level, level))
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+    try:
+        if os.getloadavg()[2] > (os.cpu_count() or 1):
+            reasons.append("15-min load %.1f on %d cores" % (os.getloadavg()[2], os.cpu_count()))
+    except OSError:
+        pass
+    return ", ".join(reasons), any("critical" in r for r in reasons)
+
+
 def registry_time(t):
     """Seconds since the epoch when the registry entry was last updated (IST, no zone)."""
     import datetime
@@ -262,6 +280,17 @@ def main():
                 % (name, fmt_age(age), " ".join(bits)))
             continue
         oks.append("OK  %s: %s" % (name, " ".join(bits)))
+
+    # Machine load is the coordinator's to keep manageable (user, 10 Dec 2026).
+    # The bars are the OS's own: macOS's memory pressure level (1 normal,
+    # 2 warn, 4 critical) and a 15-minute load average above the core count.
+    # Only critical memory is an ACT: a warn level or a busy CPU can last an
+    # hour while suites run, and an ACT then wakes the watcher every round.
+    load, critical = machine_load()
+    if critical:
+        acts.append("ACT machine load: %s; pause or close a pair now" % load)
+    elif load and not args.state:
+        print("INFO machine load: %s; check what is not needed" % load)
 
     if args.state:
         print(json.dumps({"acts": acts, "fingerprint": fingerprint,
