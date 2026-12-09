@@ -191,7 +191,7 @@ def main():
         fingerprint[name] = [wait, len(t.get("needs_user") or [])]
         if status not in ("idle", "shell"):
             quiet = False
-        elif not reviewer and (not wait or wait.lower().startswith(("self", "reviewer"))):
+        elif not reviewer and (not wait or wait.lower().startswith(("self", "own", "reviewer"))):
             quiet = False
         age = transcript_age(rec)
         bits = [status, "active %s" % fmt_age(age), "stage %s" % stage]
