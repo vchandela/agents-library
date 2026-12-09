@@ -28,6 +28,10 @@ for f in glob.glob(os.path.expanduser('~/.claude/sessions/*.json')):
     if not target:
         print(f"NOT IN TMUX  {j.get('name')} (pid {j['pid']})"); continue
     name = j.get('name') or ''
+    # Typing into an open question dialog would answer it for the user.
+    pane = subprocess.run(['tmux', 'capture-pane', '-p', '-t', target], capture_output=True, text=True).stdout
+    if 'Enter to select' in pane:
+        print(f"SKIPPED     {name} (a question is open in its pane; rerun after it is answered)"); continue
     subprocess.run(['tmux', 'send-keys', '-t', target, '-l', f'/remote-control {name}'.strip()])
     time.sleep(0.5)
     subprocess.run(['tmux', 'send-keys', '-t', target, 'Enter'])

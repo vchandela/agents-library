@@ -242,7 +242,15 @@ def main():
 
         target = (rec.get("tmux") or "").split(":")[0]
         tail = pane_tail(target) if target else []
-        marker = next((m for m in MARKERS if m in "\n".join(tail)), None)
+        pane = "\n".join(tail)
+        # A question the thread asked the user (AskUserQuestion) also shows
+        # "Esc to cancel", and Enter would pick its first option for them. On
+        # 10 Dec 2026 that option was a secret read and a paid eval run.
+        if "Enter to select" in pane:
+            needs.append("NEEDS %s: a question is open in its pane (tmux %s); the user answers it there"
+                         % (name, target))
+            continue
+        marker = next((m for m in MARKERS if m in pane), None)
         if marker:
             acts.append(
                 "ACT %s stall: pane shows %r; dismiss with tmux send-keys -t %s Enter"
