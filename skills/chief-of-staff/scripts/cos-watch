@@ -5,7 +5,7 @@ coordinator needs to look. Costs no tokens while nothing changes.
 The coordinator starts it with the Bash tool's run_in_background, so its exit
 wakes the coordinator. It exits, printing one line, when:
   - the sweep has an ACT line (exit 1),
-  - any thread's status, wait or decision count changed (exit 0),
+  - any thread's recorded wait or decision count changed (exit 0),
   - every thread is quiet: none busy, every work thread waiting on a person or
     event, so nothing can stall until someone answers (exit 0, "quiet").
 Otherwise it sleeps, doubling the gap each quiet round from --start up to

@@ -185,7 +185,10 @@ def main():
         status = rec.get("status") or "?"
         wait = t.get("waiting_on") or ""
         reviewer = t.get("role") == "reviewer"
-        fingerprint[name] = [status, wait, len(t.get("needs_user") or [])]
+        # Busy and idle flip every few minutes on a working thread, so status
+        # is left out: a stall shows as an ACT line (the stale-wait check), and
+        # a wake on every flip cost a coordinator turn each time (9 Dec 2026).
+        fingerprint[name] = [wait, len(t.get("needs_user") or [])]
         if status not in ("idle", "shell"):
             quiet = False
         elif not reviewer and (not wait or wait.lower().startswith(("self", "reviewer"))):
