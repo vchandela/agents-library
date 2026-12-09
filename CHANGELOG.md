@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Changed
+- `marketing` gains "Connecting the tools for a project" (one connection per tool per business, `<tool>_<site>` names in local scope, the owner signs in with `/mcp`), "Moving a site to its own domain" (seven steps, the outside settings included), and lessons on Speed Insights routes, request-log windows, font layout shift and 405 for unsupported methods, so a new project moves without an admin's help (the user, 9 Dec 2026).
 - `marketing` gains a website launch standard (share previews, description, structured data, hours, directions, speed scripts and their test, security headers, privacy page, hosting plan terms), gathered from four sites, and lessons on Vercel's first deployment and Hobby plan terms (the user, 9 Dec 2026).
 - Every rule and example is generic: business, employer and people's names, private PR numbers, chat links and internal system details are gone, with each lesson kept. `references/adherence.md` carries the rule for new ones (the user, 8 Dec 2026).
 - `setup-machine` takes the retired Warp dot rule out of a laptop that still has it, so a finished session shows its tick.

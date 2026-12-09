@@ -5,6 +5,7 @@ Written 6 December 2026 from the first two projects. A setting marked **open** n
 ## Contents
 
 - How each tool is read
+- Connecting the tools for a project
 - Google Analytics 4
 - Google Search Console
 - PostHog
@@ -13,6 +14,7 @@ Written 6 December 2026 from the first two projects. A setting marked **open** n
 - Meta developer app
 - Google Business Profile
 - Website launch
+- Moving a site to its own domain
 - Vercel Web Analytics and Speed Insights
 - Supabase (as a source of numbers)
 - Other tools (stubs)
@@ -28,6 +30,25 @@ Written 6 December 2026 from the first two projects. A setting marked **open** n
 | PostHog | the whole project record (`project-get`): IP discard, autocapture, recording, heatmaps, web vitals, dead clicks | person profiles setting |
 | YouTube | channel and video reports through the project's metrics reader | channel and Studio settings |
 | Meta | ad accounts, linked Instagram accounts, pages, datasets (read-only tools) | Business Suite settings, privacy and consent pages |
+
+## Connecting the tools for a project
+
+Each project gets its own connection to each tool, signed in to that business's own account, so a session can read and change settings itself instead of asking the owner for screenshots (9 Dec 2026). A shared connector signed in to another business's account is never used for this project.
+
+| Tool | How to connect | Sign-in |
+|---|---|---|
+| Vercel | `claude mcp add --transport http -s local vercel_<site> https://mcp.vercel.com` | OAuth |
+| PostHog | the same, with `https://mcp-eu.posthog.com/mcp` for an EU project or `https://mcp.posthog.com/mcp` for US | OAuth |
+| Supabase | the same, with `https://mcp.supabase.com/mcp?project_ref=<ref>&read_only=true` | OAuth |
+| Meta ads | the same, with `https://mcp.facebook.com/ads` | OAuth |
+| GA4 | a stdio server: `uvx --from analytics-mcp google-analytics-mcp`, with `GOOGLE_APPLICATION_CREDENTIALS` pointing at a key file (mode 600) for a service account made in the project's own Google Cloud project and added as Viewer on the property | key file |
+| Search Console | no server; read with the owner's screenshots | none |
+
+- Name every server `<tool>_<site>`, so it never collides with a shared connector of the same tool.
+- Run the command from the site's repo folder: local scope loads the server only in sessions started there.
+- The owner signs in: in a session started in that folder, they run `/mcp`, pick the server and approve the sign-in in the browser. A session cannot do that step. A server added while a session runs loads only after that session restarts.
+- Tokens stay with Claude Code or in the key file: never in chat, a repo or the register.
+- The GA4 server reads only. Settings changes in GA4 stay with the owner, in its admin page.
 
 ## Google Analytics 4
 
@@ -148,6 +169,18 @@ What every public site of a project ships with, gathered from the first four sit
 | Pre-launch checklist | No-JS and reduced-motion both render, checked at 390 px, every number and link points at the business | Catches a personal number or a dead link before launch |
 | Hosting plan | A plan whose terms allow business use | Vercel's free Hobby plan is for "personal or non-commercial use" only (https://vercel.com/legal/terms, section 4, read 9 Dec 2026) |
 
+## Moving a site to its own domain
+
+In order, the first time a project's site gets its own address (9 Dec 2026).
+
+1. Raise the hosting plan with the owner first: a business site on a free personal plan breaks the host's terms (see Hosting plan above).
+2. Buy the domain at the host's registrar when it sells that ending, so the host wires DNS itself. Vercel did not sell `.in` on 9 Dec 2026; check with its availability and price API before proposing a name.
+3. Attach both forms. Vercel's default serves `www` and sends the bare domain there with a 308; keep that unless the owner wants the reverse. Check `http` goes to `https`.
+4. In one reviewed change, move every place the site names its own address: canonical, `og:url`, sitemap, robots.txt, structured data, the post-deploy check's config. Send the old host address to the new one with a 308 that keeps the path.
+5. Check the review previews still sit behind the host's login after a custom domain is attached.
+6. Outside the code, in this order: the GA4 web stream URL; PostHog's authorized URLs; the Google Business Profile website, with `?utm_source=google&utm_medium=organic&utm_campaign=gbp`; a Search Console domain property, verified by a DNS TXT record added through the host's DNS; the sitemap submitted there; every social profile's website link.
+7. Run the post-deploy check against the new address and record each outside change in the register with its date.
+
 ## Vercel Web Analytics and Speed Insights
 
 Where: vercel.com, the project, the Analytics and Speed Insights tabs. Both count without cookies, so they need no consent text beyond one privacy line.
@@ -193,6 +226,10 @@ Each stub names what to read and the register block to fill. None has a verified
 
 ## What we have learned about each tool
 
+- **Vercel Speed Insights (9 Dec 2026).** On a plain HTML site every visit lands under route "Unknown" until the script tag carries `data-route` with the page's path. The script skips headless and automated browsers, so a small sample is real visitors, not tests. On the free plan the dashboard shows only the overall score; the per-metric breakdown needs a paid add-on, so measure causes in a throttled lab run instead.
+- **Vercel request logs (9 Dec 2026).** On the free plan the API returns about the last 3 hours; a 24-hour window answers `plan_upgrade_required`. A post-deploy check reads a window that fits the plan, set in its config.
+- **Layout shift from web fonts (9 Dec 2026).** When a web font replaces a fallback of a different width, short rows (two buttons side by side) can re-wrap and push the page down, scoring "poor" at some phone widths only. Measure at several widths around 360 to 480 px, and fix with a size-adjusted fallback `@font-face`.
+- **Serverless Python endpoints (9 Dec 2026).** A handler that defines only POST answers GET with 501. Answer unsupported methods with 405 and test it in the post-deploy check.
 Add a line here the day you learn something, with the date and no project name. A lesson that is only in a chat is lost.
 
 - **GA4 (6 Dec 2026).** The connector reads the property basics, key events and reports only. Filters, retention, Google signals, ads personalisation, enhanced measurement and consent settings need a screenshot from the owner. The admin page opens under whichever Google account Chrome picks first; the owner's own screenshots carried `authuser=2`, so a tool-opened tab landed in a different account.

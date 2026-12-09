@@ -21,6 +21,7 @@ Read both files before you touch a setting:
 
 ## A new project, in order
 
+0. Connect each tool to the business's own account, as `references/standard.md`, "Connecting the tools for a project", says, so the steps below read and change settings directly instead of through the owner's screenshots.
 1. Copy every section of `references/standard.md` into a new block of the register for the project, with each value empty.
 2. Read the live value of each setting. Use the tool's connector where one exists (the connector table in `references/standard.md`), otherwise ask the owner for a screenshot of the named page. A screenshot is evidence; a memory of an earlier state is not.
 3. Write the values, the date in the owner's time zone, and the source.
