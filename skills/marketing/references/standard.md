@@ -133,6 +133,12 @@ Steps that worked (6 and 7 December 2026; menu names can change):
 
 Where: search the business's name on Google while signed in as a manager ("Your business on Google"), or business.google.com. For a local business it is often the biggest source of calls and directions, so it is kept as carefully as the site.
 
+How we change it: through Claude in Chrome, in the owner's signed-in browser, with the owner's yes for each change.
+
+The Business Profile API does not work for a new listing. Google grants it only to a profile verified for 60 days or more. It also needs an application, reviewed in up to 14 days (https://developers.google.com/my-business/content/prereqs, read 9 Dec 2026).
+
+The photo and logo upload box sits in a frame the browser tools cannot reach. Prepare the file, and the owner clicks "Select image". Google reviews every edit: a service area took minutes, and a phone number edit said up to 7 days.
+
 | Setting | Standard | Why |
 |---|---|---|
 | Managers | The business owner is primary owner; our admin's account is a manager, never the owner | The business keeps control; we keep access |
@@ -144,6 +150,14 @@ Where: search the business's name on Google while signed in as a manager ("Your 
 | Review link | The listing's short link (`g.page/r/<id>`) recorded; the site's rating links to the profile, and `/review` is used only where we ask for a review | One home for the link |
 | Products and services | Each points at the site or WhatsApp, never a dead short link | Every tap should reach the business |
 | Changes | Only with the owner's yes, recorded in the register's change log | It is the business's public face |
+| Service area | The real delivery area, as at most 20 entries; use districts (type "<name> District" in the search) so one entry covers a district's towns and villages; never a whole country | Google caps the list at 20 and wants the whole area within about 2 hours' drive of the business (https://support.google.com/business/answer/9157481, read 9 Dec 2026); a country-wide area tells searchers nothing |
+| Logo | The symbol alone, square, about 1080 px, fitting inside a circle | Google shows it round and small beside the name |
+| Cover photo | 16:9, 1024 x 576 or larger, text inside the middle 80% | Google crops the edges differently on each surface |
+| Photos | Real photos of the place, the team and the work, added as they come; no stock | A listing with photos gets more direction requests and calls; Google prompts for them until there are some |
+| Opening date | The year or month the business opened | Shows customers the business is established; empty fields count against "profile strength" |
+| Posts | One post a month with a real photo, such as a finished job | Keeps the listing active |
+| Reviews | Send recent customers the review link; print its QR code on a card | The main trust signal, and a local ranking factor |
+| GA4 link | Made in GA4: Admin, Product links, Google Business Profile links. Needs Editor on the property and Manager on the listing | Listing calls and clicks show in GA4. Until linked, the listing shows a "Create a GA account" card |
 
 ## Website launch
 
@@ -230,6 +244,10 @@ Each stub names what to read and the register block to fill. None has a verified
 - **Vercel request logs (9 Dec 2026).** On the free plan the API returns about the last 3 hours; a 24-hour window answers `plan_upgrade_required`. A post-deploy check reads a window that fits the plan, set in its config.
 - **Layout shift from web fonts (9 Dec 2026).** When a web font replaces a fallback of a different width, short rows (two buttons side by side) can re-wrap and push the page down, scoring "poor" at some phone widths only. Measure at several widths around 360 to 480 px, and fix with a size-adjusted fallback `@font-face`.
 - **Serverless Python endpoints (9 Dec 2026).** A handler that defines only POST answers GET with 501. Answer unsupported methods with 405 and test it in the post-deploy check.
+- **Google Business Profile service area (9 Dec 2026).** The list holds at most 20 places. The search offers districts ("Hisar District"), and a district covers its towns, so 19 entries covered a 125 km delivery area of 24 towns. Measure each place's distance from the listing's pin with public geocoding, not from memory, and say whether the limit is by road or straight line; the two differ.
+- **Google Business Profile review link (9 Dec 2026).** "Ask for reviews" gives a `g.page/r/<id>/review` link and a QR code. Check the link belongs to the right listing before sending it out: it redirects to Google's write-review page with the listing's place ID.
+- **A shared business name (9 Dec 2026).** Another company with the same name can fill the first search results, even with a verified listing. Photos, reviews and the website link set the listing apart, and links we share should be the listing's own, not "search for our name".
+- **Logo files from a design tool (9 Dec 2026).** A logo PDF can be one picture per page, holding no drawing a site can use. Ask the designer for SVG. Otherwise rebuild the mark from its font and shapes, and prove the match with a pixel overlay.
 Add a line here the day you learn something, with the date and no project name. A lesson that is only in a chat is lost.
 
 - **GA4 (6 Dec 2026).** The connector reads the property basics, key events and reports only. Filters, retention, Google signals, ads personalisation, enhanced measurement and consent settings need a screenshot from the owner. The admin page opens under whichever Google account Chrome picks first; the owner's own screenshots carried `authuser=2`, so a tool-opened tab landed in a different account.
