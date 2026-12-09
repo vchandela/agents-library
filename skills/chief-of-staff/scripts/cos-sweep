@@ -18,6 +18,7 @@ import argparse
 import glob
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -53,7 +54,10 @@ def transcript_path(rec):
     cwd = rec.get("cwd") or ""
     sid = rec.get("sessionId") or ""
     return os.path.expanduser(
-        "~/.claude/projects/%s/%s.jsonl" % (cwd.replace("/", "-"), sid)
+        # Claude Code names the folder with every "/" and "." turned into "-";
+        # turning only "/" missed every cwd under /Users/vivek.chandela, so the
+        # age was unknown for all threads.
+        "~/.claude/projects/%s/%s.jsonl" % (re.sub(r"[/.]", "-", cwd), sid)
     )
 
 
@@ -83,6 +87,18 @@ def unanswered_since(rec):
     except OSError:
         return None
     return asked if asked and answered < asked else None
+
+
+def registry_time(t):
+    """Seconds since the epoch when the registry entry was last updated (IST, no zone)."""
+    import datetime
+    try:
+        d = datetime.datetime.fromisoformat(t.get("updated") or "")
+    except ValueError:
+        return 0
+    if d.tzinfo is None:
+        d = d.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+    return d.timestamp()
 
 
 def fmt_age(seconds):
@@ -228,6 +244,19 @@ def main():
             acts.append(
                 "ACT %s idle with no recorded wait (%s); ask for its next step or record what it waits on"
                 % (name, " ".join(bits)))
+            continue
+        # A recorded wait can be stale: the thread moved on, then went idle
+        # without telling anyone. On 9 Dec 2026 access gaps sat idle 5 h under
+        # a wait recorded on 6 Dec, and this sweep called it OK. A wait counts
+        # only when the registry entry is newer than the thread's last turn.
+        if (status in ("idle", "shell") and not reviewer and wait
+                and stage not in ("parked", "merged") and age is not None
+                and age > args.idle_minutes * 60
+                and registry_time(t) < time.time() - age):
+            acts.append(
+                "ACT %s idle %s, and its recorded wait predates its last turn (%s); "
+                "confirm the wait or give it its next step"
+                % (name, fmt_age(age), " ".join(bits)))
             continue
         oks.append("OK  %s: %s" % (name, " ".join(bits)))
 
