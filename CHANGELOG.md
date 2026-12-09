@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Changed
+- `marketing` gains a website launch standard (share previews, description, structured data, hours, directions, speed scripts and their test, security headers, privacy page, hosting plan terms), gathered from four sites, and lessons on Vercel's first deployment and Hobby plan terms (the user, 9 Dec 2026).
 - Every rule and example is generic: business, employer and people's names, private PR numbers, chat links and internal system details are gone, with each lesson kept. `references/adherence.md` carries the rule for new ones (the user, 8 Dec 2026).
 - `setup-machine` takes the retired Warp dot rule out of a laptop that still has it, so a finished session shows its tick.
 - `marketing` is generic: it keeps the steps, the standard settings and the lessons, and each project's values move to a private register outside the repo (the user, 8 Dec 2026).

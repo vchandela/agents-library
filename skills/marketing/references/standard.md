@@ -12,6 +12,7 @@ Written 6 December 2026 from the first two projects. A setting marked **open** n
 - Meta Business Suite and ads
 - Meta developer app
 - Google Business Profile
+- Website launch
 - Vercel Web Analytics and Speed Insights
 - Supabase (as a source of numbers)
 - Other tools (stubs)
@@ -123,6 +124,30 @@ Where: search the business's name on Google while signed in as a manager ("Your 
 | Products and services | Each points at the site or WhatsApp, never a dead short link | Every tap should reach the business |
 | Changes | Only with the owner's yes, recorded in the register's change log | It is the business's public face |
 
+## Website launch
+
+What every public site of a project ships with, gathered from the first four sites (9 Dec 2026). Before building a new site, check the earlier sites' repos for each row and copy the working version; build fresh only what none has. A site that is missing a row puts it on its to-do list.
+
+| Setting | Standard | Why |
+|---|---|---|
+| Title and meta description | One description per page, kept in the words file and used for both the search snippet and the share preview | Without it the search engine writes its own line |
+| Share preview | `og:title`, `og:description`, `og:url`, a 1200×630 `og:image` and `twitter:card` on every page | Links shared on WhatsApp or social show a card instead of a bare address |
+| Icon | A square PNG favicon and apple-touch-icon at a crawlable path, once there is a logo | Search results show it beside the name |
+| Structured data | The most specific `LocalBusiness` type, with address, geo, phone, `openingHoursSpecification` and `sameAs`, each only from a real value | Feeds local results; a placeholder value is left out, never shown |
+| Hours and "open now" | Hours in one facts file, shown in the business's time zone, phrased positively ("Opens tomorrow at 9 AM", never "Closed now") | Same hours as the Google profile |
+| Directions | By the listing's Place ID or exact coordinates, tested in a real browser | Rural addresses geocode to the wrong place |
+| Speed and visits | Web Analytics and Speed Insights scripts, plus one test that every built page has exactly one of each | A dashboard switch counts nothing without the tag |
+| Security headers | A strict content security policy with no `unsafe-inline`, HSTS, `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors 'none'` | Cheap protection; the referrer rule limits what leaks to linked sites |
+| Caching | Long caching for hashed assets, short with revalidation for pages | Repeat visits on slow data |
+| Tap counting | Contact taps counted with the project's own named events; analytics tools named on a privacy page | See the GA4 outbound-clicks lesson below |
+| Privacy page | Names every tool that counts or stores, and every cookie | Required before any counting tag ships |
+| Social links | Shown only when the account exists; never a dead placeholder | A dead link loses trust |
+| Line breaks | Names, units, prices and times never split across lines, by one shared helper and one test | See the design skill's typesetting rules |
+| robots.txt and sitemap | Sitemap listed; training crawlers blocked, search crawlers allowed, as the owner chooses | Indexing and the owner's say over training |
+| Search Console | Verified by DNS once the site has its own domain; the sitemap submitted | Shows what Google indexed |
+| Pre-launch checklist | No-JS and reduced-motion both render, checked at 390 px, every number and link points at the business | Catches a personal number or a dead link before launch |
+| Hosting plan | A plan whose terms allow business use | Vercel's free Hobby plan is for "personal or non-commercial use" only (https://vercel.com/legal/terms, section 4, read 9 Dec 2026) |
+
 ## Vercel Web Analytics and Speed Insights
 
 Where: vercel.com, the project, the Analytics and Speed Insights tabs. Both count without cookies, so they need no consent text beyond one privacy line.
@@ -188,3 +213,5 @@ Add a line here the day you learn something, with the date and no project name. 
 - **GA4 outbound clicks (8 Dec 2026).** This event sends the full link address. When a WhatsApp link carries text a visitor typed, turn it off and count taps with the project's own event.
 - **PostHog settings pages (8 Dec 2026).** Autocapture, web vitals and dead clicks share the Autocapture page (`/settings/project-autocapture`). IP discard is on `/settings/project-privacy`.
 - **Google Business Profile map pin (8 Dec 2026).** Google can place a rural address in the wrong village. Before confirming, compare the pin with a neighbouring business and drag it if needed. Test the site's directions link too, because the same address text can go to the same wrong place.
+- **Vercel's first deployment (9 Dec 2026).** A project's first deployment always goes to Production, even when asked for a preview. A test or probe deploy then sits on the public address until the real one replaces it, so make the first deploy the real, checked site. A plain `vercel deploy` makes a preview after that; a production deploy needs `--prod`.
+- **Vercel Hobby plan (9 Dec 2026).** Its terms allow only personal or non-commercial use; Pro is $20 a month (https://vercel.com/pricing, read 9 Dec 2026). Settle the plan with the owner before a business site launches.
