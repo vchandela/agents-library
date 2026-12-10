@@ -72,7 +72,7 @@ Where: analytics.google.com, Admin (the gear icon), property settings. Signed in
 | Setting | Standard | Why |
 |---|---|---|
 | Property type | Domain property, verified by DNS | Covers every subdomain and protocol |
-| Sitemap | Submitted and read without errors | Indexing coverage |
+| Sitemap | Submitted as the full address (`https://<domain>/sitemap.xml`) and read without errors | Indexing coverage; a Domain property refuses a bare file name |
 | Users | The owner is owner; the project's admin account is a restricted user only if needed | Least access |
 
 ## PostHog
@@ -155,7 +155,7 @@ The photo and logo upload box sits in a frame the browser tools cannot reach. Pr
 | Cover photo | 16:9, 1024 x 576 or larger, text inside the middle 80% | Google crops the edges differently on each surface |
 | Photos | Real photos of the place, the team and the work, added as they come; no stock | A listing with photos gets more direction requests and calls; Google prompts for them until there are some |
 | Opening date | The year or month the business opened | Shows customers the business is established; empty fields count against "profile strength" |
-| Posts | One post a month with a real photo, such as a finished job | Keeps the listing active |
+| Posts | One post a week, scheduled a month ahead, each with a real photo and a Call button; one named owner posts, and nobody else | Keeps the listing active and answers price questions before the call; activity is the weakest of the eight ranking levers below, so it never displaces reviews or citations |
 | Reviews | Send recent customers the review link; print its QR code on a card | The main trust signal, and a local ranking factor |
 | GA4 link | Made in GA4: Admin, Product links, Google Business Profile links. Needs Editor on the property and Manager on the listing | Listing calls and clicks show in GA4. Until linked, the listing shows a "Create a GA account" card |
 
@@ -273,6 +273,11 @@ Each stub names what to read and the register block to fill. None has a verified
 - **Google Business Profile phone (10 Dec 2026).** A phone number can sit "pending" for up to seven days from an edit made elsewhere, so there may be nothing to accept. Check that the number belongs to the business before calling it a stray.
 - **Google Business Profile posts (10 Dec 2026).** Read every existing post before writing a new one. Others with access may keep posting text that breaks the trade's advertising rules, and one post had a pasted email page, the owner's address included. Deleting old posts fixes nothing while that poster keeps going, so agree who posts first.
 - **Google Business Profile photo upload (10 Dec 2026).** The upload box sits in a frame that browser tools can't reach. Put the files in one folder, numbered in upload order, and give the owner one short sitting. Crop the cover to 16:9 with the sign inside the middle 80%, and choose the logo as the mark alone on a square.
+- **Google Business Profile posts, full clean-up (10 Dec 2026).** Read each post's full text, not the three-line preview: of 147 posts, 115 broke the trade's claim rules, most only in hashtags at the end (#bestdentistnearme in 38). Plan for that scale and tell the owner the count before deleting, because deleted posts cannot be restored. Posts can now be scheduled weeks ahead from the owner panel.
+- **Google Business Profile photo grid (10 Dec 2026).** Number photos from the owner's "Photos and videos" grid on google.com; "View all photos" opens google.co.in, where the browser session could not act. Deleting one shifts every later number, so re-read the grid before each batch, and keep the copy with more views when two match.
+- **Search Console sitemap in a Domain property (10 Dec 2026).** Typing `sitemap.xml` gives "Invalid sitemap address"; the full `https://<domain>/sitemap.xml` works.
+- **A brand-new domain in search (10 Dec 2026).** Google indexed the home page within a day of the domain going live, but a search for the domain itself still showed the business's Instagram and directory pages first. Google's AI summary took the address from those pages, old shop number and all. Fix the social bios and directories first, and list the profiles in the site's `sameAs`.
+- **Public deletions done by another session (10 Dec 2026).** A working session may refuse a yes passed on by a coordinator for public, irreversible actions. Ask the owner to type the yes in the session that will act, or let the session that holds the yes do it; never both at once.
 Add a line here the day you learn something, with the date and no project name. A lesson that is only in a chat is lost.
 
 - **GA4 (6 Dec 2026).** The connector reads the property basics, key events and reports only. Filters, retention, Google signals, ads personalisation, enhanced measurement and consent settings need a screenshot from the owner. The admin page opens under whichever Google account Chrome picks first; the owner's own screenshots carried `authuser=2`, so a tool-opened tab landed in a different account.
