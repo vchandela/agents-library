@@ -159,6 +159,21 @@ The photo and logo upload box sits in a frame the browser tools cannot reach. Pr
 | Reviews | Send recent customers the review link; print its QR code on a card | The main trust signal, and a local ranking factor |
 | GA4 link | Made in GA4: Admin, Product links, Google Business Profile links. Needs Editor on the property and Manager on the listing | Listing calls and clicks show in GA4. Until linked, the listing shows a "Create a GA account" card |
 
+### What moves the local pack, in order
+
+Source: Whitespark's Local Search Ranking Factors survey, 2026 edition (expert votes, not Google's disclosure): https://whitespark.ca/local-search-ranking-factors/ . Google's own three words are relevance, distance and prominence: https://support.google.com/business/answer/7091 .
+
+| Lever | What to do | Can we change it? |
+|---|---|---|
+| Primary category | The single category that matches the money search ("Dentist" or "Dental clinic"): look at what the top three use for that search, and pick the true one that matches | Yes, the strongest lever |
+| Distance to the searcher | Nothing to do: it is the address | No |
+| Keywords in the business name | Ranks high in the survey, but Google's rules ban it and it risks suspension; keep the real name and win on the other levers | No, by choice |
+| Open at the time of the search | Correct hours, special hours for holidays; longer hours win evening searches | Only the business decides its hours |
+| Reviews | Star rating, how many have text, and how recent; ask every finished patient or customer, reply to every review within a few days | Yes: a routine, not a campaign |
+| Website | The listing links to the site's own domain; the site says the same name, address and phone and is about this place and these services | Yes |
+| Citations | The same name, address and phone on the big directories in the country (in India: Justdial, Practo, Sulekha, Lybrate) | Yes: fix the wrong ones first |
+| Activity | Photos and posts added over time; services filled in | Yes |
+
 ## Website launch
 
 What every public site of a project ships with, gathered from the first four sites (9 Dec 2026). Before building a new site, check the earlier sites' repos for each row and copy the working version; build fresh only what none has. A site that is missing a row puts it on its to-do list.
@@ -251,6 +266,8 @@ Each stub names what to read and the register block to fill. None has a verified
 - **Vercel access tokens (9 Dec 2026).** A token made with a team as its scope deploys, but Vercel answers "User not found" for its owner, and the CLI refuses it for `vercel logs` and `whoami`. A script that reads request logs needs a token scoped to the account. Check a new token with `GET https://api.vercel.com/v2/user`: it must name the account.
 - **Vercel runtime logs by API (9 Dec 2026).** `/v1/projects/<id>/deployments/<id>/runtime-logs` is a live tail, not history: it shows only what happens while it is connected. It holds function lines only, not static pages, and the status code is -1 (it appears only inside the message text). To count server errors since a deploy, use `vercel logs requests`, which keeps history and has `httpStatus`.
 - **GA4 "no data received" banner (9 Dec 2026).** It can stay up to 48 hours after the tag goes live. Prove the tag fires by watching a real browser send `g/collect` hits and by checking the Realtime report, rather than waiting for the banner.
+- **Local ranking (10 Dec 2026).** A rival with the same rating and review count can still outrank a listing through its primary category, its distance from the searcher, or keywords in its name. So before changing anything, compare the top results for the money search: category, hours, review count, and whether the website link works.
+- **Directories (10 Dec 2026).** Old directory pages (Justdial and similar) can carry a different address spelling, such as "Sector 70a" against "Sector 70", or a dead website. Search the business name, list every directory that shows, and fix them to match the listing.
 Add a line here the day you learn something, with the date and no project name. A lesson that is only in a chat is lost.
 
 - **GA4 (6 Dec 2026).** The connector reads the property basics, key events and reports only. Filters, retention, Google signals, ads personalisation, enhanced measurement and consent settings need a screenshot from the owner. The admin page opens under whichever Google account Chrome picks first; the owner's own screenshots carried `authuser=2`, so a tool-opened tab landed in a different account.
