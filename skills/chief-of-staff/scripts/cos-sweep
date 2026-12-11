@@ -55,7 +55,7 @@ def transcript_path(rec):
     sid = rec.get("sessionId") or ""
     return os.path.expanduser(
         # Claude Code names the folder with every "/" and "." turned into "-";
-        # turning only "/" missed every cwd under /Users/vivek.chandela, so the
+        # turning only "/" missed every cwd under a home folder with a dot in its name, so the
         # age was unknown for all threads.
         "~/.claude/projects/%s/%s.jsonl" % (re.sub(r"[/.]", "-", cwd), sid)
     )
@@ -275,7 +275,7 @@ def main():
                 % (name, " ".join(bits)))
             continue
         # A recorded wait can be stale: the thread moved on, then went idle
-        # without telling anyone. On 9 Dec 2026 access gaps sat idle 5 h under
+        # without telling anyone. On 9 Dec 2026 a work thread sat idle 5 h under
         # a wait recorded on 6 Dec, and this sweep called it OK. A wait counts
         # only when the registry entry is newer than the thread's last turn.
         # A "shell" status means a background command is still running, and
