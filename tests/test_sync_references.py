@@ -1,7 +1,7 @@
 """scripts/sync_references.py: copies the shared references each skill needs into its folder.
 
 A skill can also keep reference files of its own, which have no copy under the root
-references/ folder (marketing's register.md and standard.md). A sync must refresh the
+references/ folder (marketing's standard.md). A sync must refresh the
 shared copies and leave those files alone; on 8 Dec 2026 every sync deleted them.
 
 Each test builds a small library in a temporary folder with the real scripts and runs it.

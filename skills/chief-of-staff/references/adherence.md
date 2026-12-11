@@ -26,6 +26,7 @@ A coordinator that's asked to "tell every thread" edits the file this table name
 
 - **Say what to do, not what to avoid.** In superpowers' own tests, a ban on a behaviour did worse than no guidance at all, and a step-by-step recipe did best. A ban on one discrete act is the exception, and it works (https://github.com/obra/superpowers). For when to speak, list the allowed reasons, as Anthropic's Opus 5.5 prompting guide does with its four acceptable turn endings.
 - **Give the reason and one example, in calm words.** Capitals and "MUST" added nothing measurable in superpowers' tests (issue #2377). Anthropic says emphasis now makes models apply a rule too broadly.
+- **Keep the example generic, because this library is public.** Keep the lesson, its numbers and its date. Leave out business, client, employer and people's names, account ids, private PR or ticket numbers, chat links and internal system details; a project's own facts go in its repo or a private file (user, 8 Dec 2026).
 - **Make the rule checkable.** "No TODOs, no partial implementations" beats "remember to finish" (Cursor). A limit is a flag on the command, not a sentence: superpowers' "stay bounded" rule failed twice in prose, and only a timeout flag worked (issue #2472).
 - **Put rules that fire at the end of a job in a hook.** A rule meant for the end of a response dropped by up to 50% in one study (arXiv 2603.23530).
 

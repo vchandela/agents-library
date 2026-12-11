@@ -7,16 +7,16 @@ The parts of the `code-ship` skill that every pair reads in full but that do not
 `~/.claude/flows/<topic-slug>.json`, outside any scratchpad, so both sessions can read it. Write it at every change. After a compaction, read it before doing anything; trust it over memory.
 
 ```json
-{"topic": "runbook PR 2", "author": "anyscale-e5", "reviewer": "anyscale-a9",
+{"topic": "runbook PR 2", "author": "myrepo-e5", "reviewer": "myrepo-a9",
  "stage": "plan", "version": 3, "round": 2, "approach_changed": null,
  "artifacts": [{"kind": "spec", "url": "https://claude.ai/artifact/spec...", "source": "/path/spec.html"},
                {"kind": "plan", "url": "https://claude.ai/artifact/...", "source": "/path/plan.html"}],
- "contract": "spec v25 https://claude.ai/artifact/...", "repo": "anyscale/x", "pr": null,
+ "contract": "spec v25 https://claude.ai/artifact/...", "repo": "owner/repo", "pr": null,
  "base_commit": "7ff2d92", "human": "waiting",
  "findings": [{"id": "R2", "severity": "required", "origin": "new", "class": "error-path",
                "round": 2, "outcome": null, "survived": null}],
- "store": "https://app.notion.com/p/...", "jira": ["ART-123"],
- "heads": {"anyscale/x#123": "abc1234"}}
+ "store": "https://app.notion.com/p/...", "jira": ["PROJ-123"],
+ "heads": {"owner/repo#123": "abc1234"}}
 ```
 
 `round` is a gate, not a note: a fourth round needs `approach_changed` set to what changed, and the reviewer refuses a round 4 request without it. `findings` records every finding: id, severity, origin, class, round, outcome (null until a reply, then one of the four reply words) and `survived`, true when the fix was still there at the merge. `artifacts` lists each hand-off artifact by `kind` (spec, plan, diagram, recording) with its link and source path; an older flow's single `artifact` object reads as one entry.

@@ -85,7 +85,7 @@ Explanation is not the same as teaching. If the reader wants to learn the materi
 
 From Matt Pocock's `writing-shape` and `writing-beats` skills. Defining terms is not enough: a sentence can lean on an idea the reader lacks with no jargon in it at all.
 
-- **Write down the prerequisites first.** Before the first sentence, list what this reader already knows on arrival, for example "knows what a Kubernetes cluster and Grafana are; does not know the admin zone or the learner". Confirm it with the user when a page has more than one reader. Everything not on it must be grounded before anything relies on it.
+- **Write down the prerequisites first.** Before the first sentence, list what this reader already knows on arrival, for example "knows what a Kubernetes cluster and Grafana are; does not know this system's own parts". Confirm it with the user when a page has more than one reader. Everything not on it must be grounded before anything relies on it.
 - **Keep a running grounded list while writing.** Each section either relies on concepts already grounded, or grounds a new one, landing the idea and its name together. When the next point needs an ungrounded concept, ground it first or move it to the prerequisites. Too much up front shuts readers out; too much inside drowns the opening in definitions.
 - **Check every block before keeping it.** Ask "If I cut this, what breaks?" If nothing breaks, cut it. Ask "Is this sentence doing two jobs?" If yes, split it. Ask "The opening promised X; are we still on X?" If not, re-thread or change the opening.
 

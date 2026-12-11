@@ -16,7 +16,7 @@ problems = []
 
 def shared(name):
     """A file in a skill's references/ is a copy when the root references/ has the same path.
-    Anything else is the skill's own file (marketing's register.md), and a sync never touches it."""
+    Anything else is the skill's own file (marketing's standard.md), and a sync never touches it."""
     return (REFS / name).is_file()
 
 

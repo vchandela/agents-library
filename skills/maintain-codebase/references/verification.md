@@ -1,6 +1,6 @@
 # Verifying generated answers
 
-A generated answer bank is a set of rows where each row has a stem, options and a key. The stem is the question text. The key is the correct answer. An agent writes the rows. The person who will use the bank needs evidence that the keys are right. These six rules come from the GP Rating question banks built on 9 and 10 November 2026. GP Rating is a merchant navy pre-sea course. The rules apply to any set of generated answers that a person will rely on.
+A generated answer bank is a set of rows where each row has a stem, options and a key. The stem is the question text. The key is the correct answer. An agent writes the rows. The person who will use the bank needs evidence that the keys are right. These six rules come from exam question banks built on 9 and 10 November 2026. The rules apply to any set of generated answers that a person will rely on.
 
 ## Contents
 

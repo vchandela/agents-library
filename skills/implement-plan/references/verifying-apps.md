@@ -28,7 +28,7 @@ Check the change where a user or a program meets it, not where the code lives. M
 | A route or API | the socket | send the request, keep the status and the body |
 | A CLI | the terminal | type the command, keep the output and the exit code |
 | A library | its public export | call it through `import pkg`, never `./src/...` |
-| A prompt, workflow or agent config | the agent | run the agent on one real input and keep what it did, for example one Artemis replay with side effects off |
+| A prompt, workflow or agent config | the agent | run the agent on one real input and keep what it did, for example one replay with side effects off |
 | A CI workflow | the CI run | dispatch it and read the run |
 
 An internal function is not a surface. Follow its callers to the row they end at, and check there. Tests and the type checker are the author's evidence, not a check of the running change. A change with no runtime surface at all (docs only, types only, tests only) is SKIP, with one line saying why. Source: Claude Code's built-in `/verify` skill (2.1.286), adopted 8 Dec 2026.
