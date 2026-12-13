@@ -66,6 +66,7 @@ Where: analytics.google.com, Admin (the gear icon), property settings. Signed in
 | Ads personalisation | Data collection, advanced settings | Off in all regions (the owner's choice, 6 Dec 2026) | Inert with signals off and no ads link; some visitors may be under 18 |
 | Enhanced measurement | Data streams, the web stream, gear | Page views, scrolls, outbound clicks, site search, video engagement, file downloads on; form interactions off. Outbound clicks off too when a link carries text a visitor typed | Form events are noisy; an outbound click sends the full link address |
 | Consent and cookies | the project's privacy page and code | Matches what the register says the tag does | A cookie the privacy page does not name is a legal defect |
+| Key events | Events, Create event, "Create with code" | Every action that means a lead is a key event, named exactly as the site sends it (for example each WhatsApp, call and directions tap, and a form submit); no default value; counted once per event. Leave Google's suggested `purchase`, `qualify_lead` and `close_convert_lead` unmarked unless the site sends them | With no key events GA4 reports 0 conversions, and no channel can be compared on bookings |
 
 ## Google Search Console
 
@@ -240,8 +241,12 @@ Each stub names what to read and the register block to fill. None has a verified
 | Tool | What to record | Known so far |
 |---|---|---|
 | Resend (email) | sending domain, verified records, webhook, suppression and unsubscribe behaviour | Used for the lifecycle emails; settings not yet read into the register |
-| Campaign labels (UTM) | one naming rule for source, medium and campaign, used by every link we post | Not yet written down as a standard; sign-ups carry the campaign label in one project |
+| Campaign labels (UTM) | see the rule below | Standard since 13 Dec 2026 |
 | Instagram and Facebook insights | account type, which page is linked | Instagram linked to the ad account in one project; insights not read |
+
+**Campaign labels (UTM), the rule (13 Dec 2026).** Every link we place on a profile we control carries `utm_source` = the platform (`google`, `instagram`, `youtube`, `facebook`), `utm_medium` = `organic` for the Google listing and `social` for social profiles, and `utm_campaign` = the place on that platform (`gbp`, `bio`, `channel`, `page`). Example: `https://example.com/?utm_source=instagram&utm_medium=social&utm_campaign=bio`. Without it, visits from in-app browsers (Instagram, Facebook) land in GA4 as Direct; in one project 94% of visits were Direct before the labels. Directory listings keep the plain address, the same on every directory, because consistency matters more there and the referrer already names the site.
+
+**Social insights, when to connect them (13 Dec 2026).** Measure social first through the labelled bio links in GA4, which counts the bookings each platform sends. Connect Meta Business Suite or YouTube Studio for reach and likes only when the team itself posts or advertises there; social signals rank near the bottom of local search factors (Whitespark 2026), so those numbers do not move the local pack.
 
 ## Replies to people (every surface)
 
@@ -305,3 +310,6 @@ Add a line here the day you learn something, with the date and no project name. 
 - **Instagram inbox (9 Dec 2026).** A professional account sorts chats into Primary, General and Requests, and only Primary notifies. The message-requests setting has no route to General, so a request can sit unseen for days; one sat 6. Check the Requests tab daily until a tool reads DMs.
 - **Instagram action button (9 Dec 2026).** A business profile can show one partner-supplied button, such as Book now. Remove it on the phone: Edit profile, Public business information, Action buttons, Active on profile, Remove action button. Web settings have no such option, and one account showed none on the phone either.
 - **Checking how a feature works (9 Dec 2026).** Never state a feature's behaviour from a search summary; one cited a help article about a different feature. Open the primary help page in the browser, because help pages that render by script return empty text to a plain fetch.
+- **GA4 key events (13 Dec 2026).** A Viewer cannot create events; ask the owner for Editor. Create each one under Admin, Data display, Events, Create event, "Create with code", type the exact event name, switch on "Mark as key event", pick "Don't set a default key event value", Create. Events the site already sends then show stream activity at once. The first visit to Admin for a new user opens an email-preferences box; "Uncheck all and save" is the private choice.
+- **Google Business Profile shop-front photo (13 Dec 2026).** Profile strength kept asking for a shop-front photo although exterior photos were already uploaded. It counted only a photo uploaded through its own prompt (Profile strength, Complete info, Add a shop front photo). Browser tools cannot reach that upload frame, so the owner does it.
+- **Directories (13 Dec 2026).** Owners get offers from many small directories. Free listings are fine, but ten listings with exactly the same name, address, phone and website beat thirty with small differences. Hand the owner one copy-paste block of those four lines, and no paid plan without the owner's yes. Fix the directories that rank on the business's own search page first.
