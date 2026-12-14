@@ -3,6 +3,12 @@
 ## [Unreleased]
 
 ### Changed
+- The hand-off gate refuses instead of only logging: a not-ready send to the coordinator is refused, and a final reply that calls a PR ready, approved or ready to merge while CI is red, a change is requested or a review thread is open goes back to the agent once. A repo listed in `~/.claude/review-bots.json` also needs the hand-off to say when its review bot has not reviewed the head (the user, 14 Dec 2026).
+- `code-ship`'s review request starts from a skeleton that carries the Principles check the hook asks for (the user, 14 Dec 2026).
+- `review-pr` and `review-plan` re-run every claim the author makes before the verdict (the user, 14 Dec 2026).
+- A SessionStart hook prints the coordinator's access map at start, resume and compaction, so standing yeses are in view before a session asks (the user, 14 Dec 2026).
+- A StopFailure hook records a turn that ended on an API error, and `cos-sweep` names the thread to continue once a usage limit has reset (the user, 14 Dec 2026).
+- A Stop hook sends back, once, a "Waiting on you" list that leans on a short name or a bare ticket key it never explains (the user, 14 Dec 2026).
 - `marketing` gains Google Business Profile standards for service area, logo, cover, photos, opening date, posts, reviews and the GA4 link, how to change a listing through the browser (no API for a new listing), and lessons on the 20-place limit, checking the review link, a shared business name, and logo PDFs that hold only pictures; and, from the Wavepoint admin, lessons on reading a Meta app's access level, who Meta lets a key read, the Instagram requests inbox and action button, and checking features on the primary help page (the user, 9 Dec 2026).
 - `marketing` gains "Connecting the tools for a project" (one connection per tool per business, `<tool>_<site>` names in local scope, the owner signs in with `/mcp`), "Moving a site to its own domain" (seven steps, the outside settings included), and lessons on Speed Insights routes, request-log windows, font layout shift and 405 for unsupported methods, so a new project moves without an admin's help (the user, 9 Dec 2026).
 - `marketing` gains a website launch standard (share previews, description, structured data, hours, directions, speed scripts and their test, security headers, privacy page, hosting plan terms), gathered from four sites, and lessons on Vercel's first deployment and Hobby plan terms (the user, 9 Dec 2026).
