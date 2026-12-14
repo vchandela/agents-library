@@ -74,7 +74,19 @@ Every flow keeps one JSON state file in `~/.claude/flows/` that records the topi
 
 1. **Shape first**, as write-spec's "Shape before spec" says, for the plan as well as the spec: the reviewer never sees a document whose shape the user has not settled.
    **Write or revise** with the stage's skill. Publish the artifact (spec, plan) or push the branches (PR). The PR stage is a stack of atomic PRs by default: each one builds, passes CI and is reviewable alone, and the plan names the cut. One big PR only when the user agrees to it in the plan. Push the stack linear (`references/stacked-prs.md`): every fix is an ordinary commit on the branch that owns it, and a merge commit only brings in the branch below. Spec questions the user must decide go to the user first, as `write-spec` says; the reviewer never answers them.
-2. **Send a review request** with SendMessage. First line: `[ship <topic>] <stage> v<n> round <r>: review request`. Second line names the skill to load: `use review-plan` for a spec or plan, `use review-pr` for a PR, so a reviewer that lost its context still knows. Then: the artifact the rule names, with its link and source path (`references/handoff-protocol.md`, "The hand-off leads with its artifact"), the contract it must meet (the brief for a spec, the reviewer-approved spec for a plan, the approved plan for a PR), `base_commit..HEAD` and the PR for code, the state file path, and the user's standing rules. Never your own verdict on it.
+2. **Send a review request** with SendMessage. First line: `[ship <topic>] <stage> v<n> round <r>: review request`. Second line names the skill to load: `use review-plan` for a spec or plan, `use review-pr` for a PR, so a reviewer that lost its context still knows. Then: the artifact the rule names, with its link and source path (`references/handoff-protocol.md`, "The hand-off leads with its artifact"), the contract it must meet (the brief for a spec, the reviewer-approved spec for a plan, the approved plan for a PR), `base_commit..HEAD` and the PR for code, the state file path, and the user's standing rules. Never your own verdict on it. Last, a `Principles check` section: one line per rule of the always-loaded technical index that the change touches, each with its verdict and a `file:line`. `scripts/review-request-check.py` refuses a request without it, and a transcript review on 14 Dec 2026 found 52 refusals, because threads wrote the request from this list and the section was not on it. Start every request from this skeleton:
+
+   ```
+   [ship <topic>] <stage> v<n> round <r>: review request
+   use review-pr
+   Artifact: <link> (<source path>)
+   Contract: <the approved spec, plan or brief>
+   Range: <base_commit>..<HEAD>, PR <link>
+   State file: <path>
+   Standing rules: <the user's rules that apply>
+   Principles check:
+   - <rule from the technical index>: <holds | breaks, and why> (<file:line>)
+   ```
    Keep messages short: links and paths, never pasted documents. The artifact and the state file carry the content.
 3. **End your turn without telling the user.** Review rounds, fixes, pushes and CI runs are not news to the user: no message about them, not even one line. The reviewer's reply wakes you; never poll. A turn the reviewer, a peer or a background task woke ends with one short line of ten words or fewer, never a status report, because every turn end marks the tab for the user (`references/core.md` rule 8). The harness asks for visible output, so the line is the minimum, not a summary. The user hears from you only at the hand-off in step 5, once the reviewer has approved and CI is green, or for a blocker only they can clear (`references/respect-human-attention.md`, "Silent while a loop runs").
 4. **On findings**: check each against the source, fix every instance of its class (search the repo for every copy of what it named, and read the fix back from the pushed head, not from your own summary), rerun the checks, then reply per finding with one of four words and the reason: `fixed` (with `fixed in <sha>; swept N other places, found M`), `wrong`, `intentional` or `not-material`. Resend as round r+1.
