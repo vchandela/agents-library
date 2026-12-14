@@ -1,9 +1,9 @@
 ---
-name: maintain-codebase
-description: "Use when the work is a maintenance batch for the repository's health rather than a feature: a red CI run that needs triage, flaky tests across the suite, dead or unused code, a flag or experiment platform full of stale entries, CI cost or a slow suite, a dependency or migration chore. Not for finding the cause of one failure; that is diagnose-bug. Not for reviewing a diff; that is review-pr. Not for a planned feature; that is implement-plan."
+name: improve-codebase
+description: "Use when the work is the repository's health rather than a feature: a red CI run that needs triage, flaky tests across the suite, dead or unused code, a flag or experiment platform full of stale entries, CI cost or a slow suite, a dependency or migration chore, or a tangled area to restructure so a typical change lands in one place (hidden links, special cases, shallow modules). Not for finding the cause of one failure; that is diagnose-bug. Not for reviewing a diff; that is review-pr. Not for a planned feature; that is implement-plan."
 ---
 
-# Maintain a codebase
+# Improve a codebase
 
 The work is a queue of small, provable changes. Every lane ends on evidence a person can check, and the change is one small commit or one draft pull request that a human merges. A maintenance change with no evidence is a guess with a green button.
 
@@ -90,6 +90,29 @@ Ask the agent: "What ideas do you have to relieve CI load in this repository? Li
 - A migration states its lock, its expected duration, its backup and the deploy order. A migration that cannot be reversed needs a person's yes before it runs.
 
 **Done when** the changelog quote, the suite result and the rollback are in the PR.
+
+## 7. Untangle the structure
+
+Agents write better code, read less and break less in a codebase where a typical change lands in one place. Ask one question of every piece: **should these change together?** The code gets it wrong in three ways (`references/engineering-principles.md`, "High cohesion, low coupling"):
+
+- **Hidden links:** pieces that must change together while nothing shows it. Copies of a value or rule, a module reading a global another one sets, one feature split across folders by layer, a call order callers just have to know.
+- **Needless links:** pieces tied together that change for different reasons. Callers that reach into internals, stable code importing volatile code, a general function with a parameter only one caller understands, a shallow module whose interface moves with its insides.
+- **Surplus:** pieces with no reason of their own to change. Pass-through wrappers, settings and extension points for things that never vary, dead code (lane 3).
+
+Also list every **special case**: an `if` for one value, a parameter for one caller, a swallowed exception, a retry or a sleep, a disabled test. Each is a requirement the design never accounted for, and how many remain is the best measure of how far the untangling has got.
+
+1. **List, change nothing.** Run `scripts/co-change.py` for the pairs of files in different folders that keep changing in the same commit; "5 10 10 a <-> b" means half of each file's changes needed the other. Run `scripts/skeleton.py <area>` so the whole area fits in context without its bodies, and script the import graph. Write every problem with its `file:line`.
+2. **Redesign from today's requirements.** Look for the one fix behind several problems; it often looks nothing like them. Write each fix above the problems it solves, as a decision log, so a compaction loses nothing:
+
+       - Make every user action one command with a name, a handler and an undo, so the toolbar, menu, shortcuts and undo history all read one list.
+         - `ui/Toolbar.tsx:40` and `ui/Menu.tsx:22` each check when the same actions are disabled.
+         - `shortcuts/keymap.ts:18` keeps its own switch of actions, missing the newer ones.
+         - `history/undo.ts:30` has a special case for every undoable action.
+
+3. **Get the user's pick, then ship one fix per small PR.** The log is the diagnosis page. Each fix the user picks ships as its own small, reviewed PR, stacked when they depend on each other; never one sweeping refactor of the whole area, which nobody can review and which collides with everyone else's work.
+4. **Comments and tests, only if the user asks.** Remove comments that restate the code; keep the ones about something outside it (`// the proxy drops websockets, so we poll`). Last, because tests are the safety net: remove tests that repeat the implementation or cannot fail, and rewrite tests tied to internals to test behaviour.
+
+**Done when** the decision log lists every problem under its fix, each shipped fix leaves fewer special cases than before and no import of something more volatile, and behaviour is unchanged apart from bugs the fix removed, shown by the suite before and after. Adapted from caldoai's untangle-codebase skill, with the whole-codebase single pass replaced by one reviewed PR per fix.
 
 ## What to hand off
 

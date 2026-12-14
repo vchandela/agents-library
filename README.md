@@ -78,7 +78,7 @@ Cowork on the desktop skips symlinked rules, so there use a copy and refresh it 
 
 | Skill | Does |
 |---|---|
-| `maintain-codebase` | The repo's recurring health: red CI, flaky tests, dead code, stale flags and experiments, CI cost, dependencies |
+| `improve-codebase` | The repo's health: red CI, flaky tests, dead code, stale flags and experiments, CI cost, dependencies, and untangling an area so a typical change lands in one place |
 
 **Writing.**
 
