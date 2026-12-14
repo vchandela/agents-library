@@ -18,8 +18,8 @@ LOGGER = ROOT / "scripts" / "memory-read-log.py"
 AUDIT = ROOT / "scripts" / "memory-audit.py"
 
 
-def memory(name, description, body="Body."):
-    return f"---\nname: {name}\ndescription: {description}\nmetadata:\n  type: feedback\n---\n\n{body}\n"
+def memory(name, description, body="Body.", kind="feedback"):
+    return f"---\nname: {name}\ndescription: {description}\nmetadata:\n  type: {kind}\n---\n\n{body}\n"
 
 
 class Rig:
@@ -31,8 +31,8 @@ class Rig:
         (self.folder / "MEMORY.md").write_text("- index\n")
         self.log = self.home / ".claude" / "logs" / "memory-reads.jsonl"
 
-    def add(self, name, description, body="Body."):
-        (self.folder / f"{name}.md").write_text(memory(name, description, body))
+    def add(self, name, description, body="Body.", kind="feedback"):
+        (self.folder / f"{name}.md").write_text(memory(name, description, body, kind))
 
     def env(self):
         return {**os.environ, "HOME": str(self.home)}
@@ -107,6 +107,23 @@ class TheAudit(unittest.TestCase):
         dead = out.split("3. dead references")[1]
         for skipped in ("src/live.py", "origin/main", "acme/app", "scratchpad/tmp.py"):
             self.assertNotIn(skipped, dead)
+
+
+class TheUncheckedFacts(unittest.TestCase):
+    def test_project_and_reference_memories_need_a_recent_check_and_rules_do_not(self):
+        rig = Rig()
+        today = datetime.now(timezone.utc).date().isoformat()
+        rig.add("alert-kept", "egress alert stays until the fix merges", kind="project")
+        rig.add("dash-link", "the cost dashboard url", body="Checked: 2026-01-02, opened it.", kind="reference")
+        rig.add("fresh-fact", "the gateway url", body=f"**Checked:** {today}, curl 200.", kind="reference")
+        rig.add("never-post", "never post to slack", kind="feedback")
+        _, out = rig.audit()
+        part = out.split("4. unchecked facts")[1]
+        self.assertIn("(2):", part)
+        self.assertIn("alert-kept.md: never checked", part)
+        self.assertIn("dash-link.md: last checked 2026-01-02", part)
+        self.assertNotIn("fresh-fact", part)
+        self.assertNotIn("never-post", part)
 
 
 if __name__ == "__main__":

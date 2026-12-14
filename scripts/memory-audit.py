@@ -20,6 +20,10 @@ checks them between sessions. It prints three lists for the coordinator to act o
    names, owner/repo slugs, secret names and routes are skipped, and so are scratch and /tmp
    paths, which are temporary by design. With no roots file, only ~ and / paths are checked.
 
+4. Unchecked facts: a project or reference memory (facts about the world, which drift, unlike
+   the user's own rules) with no "Checked: YYYY-MM-DD" line, or one older than --days. Re-check
+   it and update the line, or delete the memory if it is no longer true.
+
 It changes nothing. The coordinator merges, fixes or deletes, and brings any change to a rule the
 user gave to the user first.
 """
@@ -114,6 +118,25 @@ def dead_references(texts: dict[str, str]) -> list[tuple[str, str]]:
     return dead
 
 
+_CHECKED = re.compile(r"^\**Checked:?\**:?\s*(\d{4}-\d{2}-\d{2})", re.M)
+_TYPE = re.compile(r"^\s*type:\s*(\w+)", re.M)
+
+
+def unchecked(texts: dict[str, str], days: int) -> list[tuple[str, str]]:
+    cutoff = (datetime.now(timezone.utc) - timedelta(days=days)).date()
+    out = []
+    for name, text in texts.items():
+        kind = _TYPE.search(text)
+        if not kind or kind.group(1) not in ("project", "reference"):
+            continue
+        dates = _CHECKED.findall(text)
+        if not dates:
+            out.append((name, "never checked"))
+        elif max(datetime.strptime(d, "%Y-%m-%d").date() for d in dates) < cutoff:
+            out.append((name, f"last checked {max(dates)}"))
+    return out
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n", 1)[0])
     parser.add_argument("--days", type=int, default=30)
@@ -133,6 +156,10 @@ def main() -> int:
     print(f"\n3. dead references ({len(dead)}):")
     for name, ref in dead:
         print(f"  {name}: {ref}")
+    stale = unchecked(texts, args.days)
+    print(f"\n4. unchecked facts ({len(stale)}):")
+    for name, why in stale:
+        print(f"  {name}: {why}")
     return 0
 
 
