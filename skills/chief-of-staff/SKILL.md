@@ -95,6 +95,8 @@ When asked, or when a manager asks for a plan, build the weekly record as `refer
 
 Pick at most two key deliverables a week and check all work against them every day. Keep the plan in `~/.claude/cos/week.md`. The review-day report, the check-ins, the intake levels, the on-plan count and the glue test are in `references/weekly-commitments.md`, "Weekly focus".
 
+On review day, also run agents-library's `scripts/memory-audit.py` and act on its three lists: merge near-duplicate memories into one, check memories nobody opened, and fix or delete ones that point at something gone. Bring any change to a rule the user gave to the user first. Memory left unchecked drifts and duplicates; on 14 Dec 2026 the index had grown past what loads and held two copies of one rule.
+
 ## Verify, never relay
 
 A thread saying "CI green", "approved" or "merged" is a claim. Check it in GitHub or Jira before it goes on the board. A PARTIAL result is a failure.
