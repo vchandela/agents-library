@@ -41,9 +41,13 @@ If this breaks in production, will someone know before a user reports it? Look f
 
 Weights: impact and verification double, rollback cost one and a half, alignment and error detection single. The verdicts score 1 (good, small, low), 2 (decent, medium) and 3 (poor, large, high); not applicable for error detection scores 1. The weighted mean is the internal score; do not put the arithmetic in the output.
 
+**Code computes the grade, not you.** You give the five verdicts; run `scripts/merge-risk.py record <owner/repo> <pr> --verdicts alignment=<v>,impact=<v>,verification=<v>,rollback=<v>,errors=<v>` from this skill's folder, and report the grade it prints. The script also applies the repo's always-human rules from `~/.claude/merge-risk-gates.json` (paths such as deploy, auth, secrets, schema and CI, plus a line and file cap), and a PR that trips one goes to a person whatever its grade. It appends the PR, its head, the verdicts, the grade and the rules that fired to `~/.claude/logs/merge-risk.jsonl`. A new commit makes the grade stale: grade the new head again. Teams that let low-risk PRs merge without review put fixed path and size rules ahead of the model's judgement (Vercel, Ona, Greptile, Rootly), because a small diff can still widen access.
+
 - **Low** (below 1.5): merge. A light review is enough.
 - **Medium** (1.5 to below 2.25): merge after the named gaps are closed or carded with an owner, or wait for the one missing piece of evidence the gaps name.
 - **High** (2.25 and above): hold. Name the missing evidence, and put the sensitive area in front of a person before any merge.
+
+**Log only until the grade has earned trust.** The script's `MODE` is `log`: the grade is shown and recorded, and the user merges every PR as before. `scripts/merge-risk.py outcomes` checks each logged PR 14 days after it merged: a revert or a person's change request on a PR graded low is a miss, and a later fix PR naming it is listed to check. Auto-merge of low, eligible PRs is considered only after 100 have settled with zero misses (Intercom's pilot size; no public source gives a number), and only with the user's yes. Intercom ran a 100-PR pilot before trusting AI approval; Warp still merges every agent PR by hand.
 
 The grade is a decision aid, not a guarantee. A high grade with all evidence present can still merge after the person accepts the risk; a low grade never skips the review of the diff.
 
