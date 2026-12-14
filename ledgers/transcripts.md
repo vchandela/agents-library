@@ -37,13 +37,12 @@ c4dcabbc-7692-4c17-b1d5-05793e2e9b8f | 2026-11-10..2026-11-11 | lines 14862 | an
 3d0b21e4-49c6-412f-8e4f-5d0f33ffe3e6 | 2026-11-10..2026-11-11 | lines 18151 | analysed 11 Nov 2026 | library c466e69
 
 ## Laptop: office
-
 5b2ad6a2-5353-4285-b5ba-bd98de3bc8c3 | 2026-09-29..2026-10-25 | lines 74581 | analysed 25 Oct 2026 | library f66ad54
 2a70d197-e028-484a-bf45-7f02a791ae08 | 2026-10-25..2026-10-25 | lines 18 | analysed 25 Oct 2026 | library f66ad54
 ce4ad34e-6f89-4603-ab02-fd8018477266 | 2026-09-28..2026-10-25 | lines 2772 | analysed 25 Oct 2026 | library f66ad54
 8b9c0ac8-c157-452c-a2ac-94e86e9b967e | 2026-09-22..2026-10-25 | lines 10201 | analysed 25 Oct 2026 | library f66ad54
-a1a1d8b5-2813-40fc-ac3d-0ce4db89f81c | 2026-10-18..2026-10-25 | lines 25559 | analysed 25 Oct 2026 | library f66ad54
-b27fa8cd-52bf-4598-b770-2ea5f61c5118 | 2026-10-16..2026-10-25 | lines 34305 | analysed 25 Oct 2026 | library f66ad54
+a1a1d8b5-2813-40fc-ac3d-0ce4db89f81c | 2026-10-18..2026-12-11 | lines 124484 | analysed 14 Dec 2026 | library 58f96c9
+b27fa8cd-52bf-4598-b770-2ea5f61c5118 | 2026-10-16..2026-12-11 | lines 119769 | analysed 14 Dec 2026 | library 58f96c9
 c12fd0e2-c6e0-43c0-964f-58d9e3620e44 | 2026-09-28..2026-10-25 | lines 11543 | analysed 25 Oct 2026 | library f66ad54
 db0701b7-276c-4299-830c-cff7af6c1d05 | 2026-09-28..2026-10-25 | lines 12504 | analysed 25 Oct 2026 | library f66ad54
 f83d53ec-5349-464d-8751-03862d03c525 | 2026-10-19..2026-10-25 | lines 27417 | analysed 25 Oct 2026 | library f66ad54
@@ -85,3 +84,5 @@ f82eaadf-4f15-4f56-aa9d-7ed4e7dc4b26 | 2026-10-19..2026-10-19 | lines 4443 | ana
 f871b085-8aa9-4566-be67-89e2dfb5bf09 | 2026-10-08..2026-10-18 | lines 5390 | analysed 25 Oct 2026 | library f66ad54
 f8ff2896-8c6a-45bd-9569-be4b2ccfbc3e | 2026-09-30..2026-10-16 | lines 601 | analysed 25 Oct 2026 | library f66ad54
 f9d6c1d9-3fe7-44fe-a9c6-2468ef525612 | 2026-10-07..2026-10-25 | lines 14486 | analysed 25 Oct 2026 | library f66ad54
+3f19338a-711b-4257-9f9f-61587fd3a458 | 2026-11-17..2026-12-09 | lines 37775 | analysed 14 Dec 2026 | library 58f96c9
+45f23a4c-0b53-4234-a976-7cc620f1a775 | 2026-11-17..2026-12-11 | lines 71925 | analysed 14 Dec 2026 | library 58f96c9
