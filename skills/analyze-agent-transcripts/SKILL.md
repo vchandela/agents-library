@@ -80,6 +80,10 @@ One section per failure mode:
 
 Redact anything that looks like a secret, token, password, API key or personal data pulled from a tool result before it goes in the report.
 
+### Rules to retire
+
+For each hook and each core rule, count how often it fired in the batch and how often that firing was right (it caught a real mistake) or wrong (it sent back good work). The hooks' own logs under `~/.claude/logs/` hold the firings. A rule with no right firing in 30 days, or more wrong firings than right ones, is a candidate to delete or narrow; list it with its counts for the user to decide. Rules only ever added make the always-loaded layer longer and adherence worse (Addy Osmani, "Your coding agents made you a manager", 8 Nov 2026).
+
 ### Did the last changes work?
 
 For each rule that landed since the last run (the CHANGELOG entries, with their dates), compare its failure mode's share of the candidates before and after that date, and say whether it moved. A share of candidates is not a rate per hour of work, so say that too. Example: an "evidence before every claim" rule went into CLAUDE.md on 16 Oct, and unchecked claims stayed at 31% of candidates before and 30% after, which suggested the rule needed a different form. The stricter test of one instruction is a replay: take the session prompt it misdirected, run it twice from the same repository snapshot and model, once with the instruction unchanged and once with only that instruction removed or fixed, and compare task quality, tool calls, tokens, runtime and cost. Keep the change only if it helped. The replay is an `evals` case; this skill names the candidate and the evidence, it does not build the arm.
