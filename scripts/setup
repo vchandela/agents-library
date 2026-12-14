@@ -36,6 +36,11 @@ SKILLS = ROOT / "skills"
 RULES = [ROOT / "references" / "core.md", ROOT / "references" / "tech-index.md"]
 # (event, matcher, script, timeout in seconds). The two review-request-check rows wait at most 10 s:
 # the gate's own gh call times out at 5 s (scripts/review-request-check.py), plus room to start Python.
+# Read-deny rules for files that hold secrets: Claude's file tools never open them. They only add
+# limits, never loosen one. Anthropic's AI-native SDLC playbook (managed settings) denies the same
+# kinds of paths; the user kept this on 14 Dec 2026. Commands run through Bash are not covered.
+DENY_READS = ["Read(~/.aws/credentials)", "Read(~/.ssh/**)", "Read(//**/.env)", "Read(//**/.env.*)"]
+
 HOOKS = [
     ("PreToolUse", MATCHER, "skill-gate.py", None),
     ("PreToolUse", "Bash", "prod-query-guard.py", None),
@@ -176,6 +181,20 @@ def install_hooks() -> None:
             entries.append(new_entry)
         changes.append(f"updated {where} in {SETTINGS}")
         changed = True
+    perms = settings.setdefault("permissions", {})
+    deny = perms.setdefault("deny", []) if isinstance(perms, dict) else None
+    if not isinstance(deny, list):
+        problems.append(f"kept: 'permissions.deny' in {SETTINGS} is not a list; fix it, then rerun")
+    else:
+        for rule in DENY_READS:
+            if rule in deny:
+                continue
+            if check:
+                problems.append(f"missing: deny rule {rule} in {SETTINGS}")
+                continue
+            deny.append(rule)
+            changes.append(f"added deny rule {rule} to {SETTINGS}")
+            changed = True
     if os.path.expanduser(str(settings.get("autoMemoryDirectory", ""))) != os.path.expanduser(MEMORY_DIR):
         if check:
             problems.append(f"missing: autoMemoryDirectory in {SETTINGS} (want {MEMORY_DIR})")

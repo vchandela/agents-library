@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Changed
+- `scripts/setup` adds read-deny rules so Claude's file tools never open `~/.aws/credentials`, `~/.ssh/**` or `.env` files; they only add limits (the user, 14 Dec 2026, from Anthropic's AI-native SDLC playbook).
 - `chief-of-staff` keeps a small board (`~/.claude/cos/board.md`, open items only, rewritten in place) read first after a compaction, with `queue.md` as the append-only history archived after two weeks (the user, 14 Dec 2026).
 - `memory-audit.py` gains a fourth list: project and reference memories (facts that drift) with no "Checked: YYYY-MM-DD" line or one older than 30 days; the coordinator re-checks or deletes them at the weekly review (the user, 14 Dec 2026).
 - `scripts/suite-slot.py` runs a broad test suite in one of a few shared slots with a capped worker count (4 slots of 4 workers, 2 cores kept free, in `~/.claude/suite-slots.json`), and a PreToolUse hook refuses a broad pytest run that skips it (the user, 14 Dec 2026, after three parallel suites pushed the load average to 27.5 on 18 cores).

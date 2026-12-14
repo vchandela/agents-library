@@ -67,6 +67,8 @@ class Install(SetupTest):
         settings = json.loads((home / ".claude" / "settings.json").read_text())
         self.assertEqual(self.installed(settings), HOOKS)
         self.assertEqual(settings["autoMemoryDirectory"], "~/.claude/memory")
+        for rule in ("Read(~/.aws/credentials)", "Read(~/.ssh/**)", "Read(//**/.env)", "Read(//**/.env.*)"):
+            self.assertIn(rule, settings["permissions"]["deny"])
         self.assertIn("hook-settings.json", err)
         self.assertFalse((home / ".claude" / "hook-settings.json").exists())
 
@@ -97,6 +99,19 @@ class OnlyOnChange(SetupTest):
         file.write_bytes(compact)
         self.run_setup(home)
         self.assertEqual(file.read_bytes(), compact)
+
+
+class DenyRules(SetupTest):
+    def test_existing_deny_rules_are_kept_and_ours_are_added_once(self):
+        home = self.home()
+        mine = {"permissions": {"deny": ["mcp__tool__delete"], "allow": ["Bash(ls)"]}}
+        (home / ".claude" / "settings.json").write_text(json.dumps(mine))
+        self.run_setup(home)
+        self.run_setup(home)
+        perms = json.loads((home / ".claude" / "settings.json").read_text())["permissions"]
+        self.assertEqual(perms["deny"][0], "mcp__tool__delete")
+        self.assertEqual(perms["deny"].count("Read(~/.ssh/**)"), 1)
+        self.assertEqual(perms["allow"], ["Bash(ls)"])
 
 
 class TodaysSettings(SetupTest):
