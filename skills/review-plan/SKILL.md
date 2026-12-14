@@ -72,6 +72,10 @@ Apply `references/respect-human-attention.md`: judge the work, not whether an ag
 
 Put unresolved choices side by side. Mark one answer recommended and state the cost of the alternative. End with a compact reply template: finding ID, accept/reject/modify, exact before/after text, and counterevidence when rejected.
 
+## Re-run every claim the author makes
+
+Before the verdict, list each factual claim in the spec or plan, hand-off and replies (a count, "verified", "green", "merged", a cost, a name or id). Re-run, read-only, the command that shows each, and write one line: claim, command, result. A claim you cannot back up is a required finding. A transcript review on 14 Dec 2026 found 200 unchecked claims, the largest mistake, unmoved by the written rule (21% before 7 Dec, 23% after); one hand-off called cluster names "Verified" when one cluster no longer existed.
+
 ## Verdict
 
 End with one of:
@@ -88,4 +92,4 @@ When the plan comes back after fixes, show what the revision did: `references/ha
 
 ## Done when
 
-Every issue cites the plan line it is about, each has a fix or a question, and the verdict is one of the three above. The cold restatement is in the review, with every place the plan could not be followed named as a finding.
+Every claim in the hand-off has a line with the command that backs it or a finding. Every issue cites the plan line it is about, each has a fix or a question, and the verdict is one of the three above. The cold restatement is in the review, with every place the plan could not be followed named as a finding.

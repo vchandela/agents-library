@@ -49,6 +49,10 @@ Write each simplification as one numbered line, `N. file:line: <tag> <what to cu
 4. **The tests the diff removes or weakens.** List every test the diff deletes, skips or loosens. A deleted test is a finding until the author says which behaviour it protected and where that is tested now; a loosened assertion is a finding until the author names the case it no longer catches. An agent's easiest way to pass is to remove the test, and a weakened assertion keeps the line count while dropping the case.
 5. **The guards the diff deletes.** For every line the diff deletes or replaces, name the check or behaviour it enforced, then find where the new code enforces it. A guard with no new home is a finding. Example: a rewritten route drops `if not user.can_operate`. Source: Claude Code's built-in `/code-review`.
 
+## Re-run every claim the author makes
+
+Before the verdict, list each factual claim in the PR description, hand-off and replies (a count, "verified", "green", "merged", a cost, a name or id). Re-run, read-only, the command that shows each, and write one line: claim, command, result. A claim you cannot back up is a required finding. A transcript review on 14 Dec 2026 found 200 unchecked claims, the largest mistake, unmoved by the written rule (21% before 7 Dec, 23% after); one hand-off called cluster names "Verified" when one cluster no longer existed.
+
 ## Before writing any finding
 
 Resolve the base ref and confirm the diff is not empty before starting; when the work is not committed yet, include `git diff HEAD` in scope. A bad ref fails here, not inside a sub-agent.
@@ -139,4 +143,4 @@ Say what you checked and found sound, as well as what you did not. A review list
 
 ## Done when
 
-Design was considered before line level, every finding cites a line and a concrete failure, the trigger-scheduled security and adversarial passes ran with one line per family tried or their triggers were absent, and the summary starts with a count and says what was checked and found sound.
+Every claim in the hand-off has a line with the command that backs it or a finding. Design was considered before line level, every finding cites a line and a concrete failure, the trigger-scheduled security and adversarial passes ran with one line per family tried or their triggers were absent, and the summary starts with a count and says what was checked and found sound.
