@@ -9,6 +9,7 @@ with HOME in a temporary folder and the stand-in `gh` (tests/fixtures/bin/gh) pr
 shaped like the real GraphQL one. All names are placeholders.
 """
 
+import importlib.util
 import json
 import os
 import subprocess
@@ -57,7 +58,7 @@ class ARecordedPr(unittest.TestCase):
         self.rig = Rig()
 
     def test_a_calm_pr_off_every_gate_path_is_low_and_logged_with_its_head(self):
-        code, out = self.rig.run("record", "acme/shop", "7", "--verdicts", CALM,
+        code, out = self.rig.run("record", "acme/shop", "7", "--verdicts", CALM, "--reason", "A two-file view change with tests.",
                                  answer=pr_answer(["app/views.py", "tests/test_views.py"]))
         self.assertEqual(code, 0, out)
         self.assertIn("merge risk: low", out)
@@ -66,7 +67,7 @@ class ARecordedPr(unittest.TestCase):
                          ("acme/shop", 7, "abc1234def", "low", [], "log"))
 
     def test_a_pr_touching_an_always_human_path_names_the_gate_whatever_the_verdicts(self):
-        _, out = self.rig.run("record", "acme/shop", "7", "--verdicts", CALM,
+        _, out = self.rig.run("record", "acme/shop", "7", "--verdicts", CALM, "--reason", "A two-file view change with tests.",
                               answer=pr_answer(["app/views.py", "deploy/main.tf"]))
         (row,) = self.rig.log()
         self.assertEqual(row["gates"], ["path deploy/main.tf matches ^deploy/"])
@@ -74,7 +75,7 @@ class ARecordedPr(unittest.TestCase):
         self.assertIn("always yours", out)
 
     def test_a_pr_over_the_line_cap_is_not_eligible(self):
-        self.rig.run("record", "acme/shop", "7", "--verdicts", CALM,
+        self.rig.run("record", "acme/shop", "7", "--verdicts", CALM, "--reason", "A two-file view change with tests.",
                      answer=pr_answer(["app/views.py"], additions=900, deletions=200))
         (row,) = self.rig.log()
         self.assertEqual(row["gates"], ["1100 lines changed, over 1000"])
@@ -82,26 +83,26 @@ class ARecordedPr(unittest.TestCase):
     def test_the_grade_uses_warps_weights_so_two_heavy_axes_at_decent_make_it_medium(self):
         # impact medium (2 x 2.0) and verification decent (2 x 2.0), the rest 1: 11.5 / 7.5 = 1.53.
         self.rig.run("record", "acme/shop", "7", "--verdicts",
-                     "alignment=good,impact=medium,verification=decent,rollback=low,errors=good",
+                     "alignment=good,impact=medium,verification=decent,rollback=low,errors=good", "--reason", "r",
                      answer=pr_answer(["app/views.py"]))
         (row,) = self.rig.log()
         self.assertEqual((row["grade"], row["score"]), ("medium", 1.53))
 
     def test_a_poor_verification_and_a_one_way_door_make_it_high(self):
         self.rig.run("record", "acme/shop", "7", "--verdicts",
-                     "alignment=good,impact=medium,verification=poor,rollback=high,errors=decent",
+                     "alignment=good,impact=medium,verification=poor,rollback=high,errors=decent", "--reason", "r",
                      answer=pr_answer(["app/views.py"]))
         self.assertEqual(self.rig.log()[0]["grade"], "high")
 
     def test_a_missing_or_unknown_verdict_is_refused_and_nothing_is_logged(self):
-        code, out = self.rig.run("record", "acme/shop", "7", "--verdicts", "alignment=good,impact=tiny",
+        code, out = self.rig.run("record", "acme/shop", "7", "--verdicts", "alignment=good,impact=tiny", "--reason", "r",
                                  answer=pr_answer(["app/views.py"]))
         self.assertEqual(code, 1)
         self.assertIn("verdicts", out)
         self.assertEqual(self.rig.log(), [])
 
     def test_a_repo_with_no_gate_entry_is_still_graded_and_says_it_has_no_rules(self):
-        _, out = self.rig.run("record", "acme/other", "3", "--verdicts", CALM, answer=pr_answer(["a.py"]))
+        _, out = self.rig.run("record", "acme/other", "3", "--verdicts", CALM, "--reason", "A two-file view change with tests.", answer=pr_answer(["a.py"]))
         self.assertEqual(self.rig.log()[0]["gates"], [])
         self.assertIn("no always-human rules", out)
 
@@ -113,10 +114,49 @@ def outcome_answer(merged_at="2026-11-01T10:00:00Z", reviews=(), later=()):
         "s0": {"nodes": [{"number": n, "title": t, "mergedAt": m} for n, t, m in later]}}}
 
 
+def load_module():
+    spec = importlib.util.spec_from_file_location("merge_risk", SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class ThePrDescription(unittest.TestCase):
+    def setUp(self):
+        self.rig = Rig()
+        self.mr = load_module()
+
+    def test_record_edits_the_pr_description_after_reading_it(self):
+        self.rig.run("record", "acme/shop", "7", "--verdicts", CALM, "--reason", "A view change with tests.",
+                     answer=pr_answer(["app/views.py"]))
+        self.assertEqual(self.rig.calls.read_text().splitlines(), ["api graphql", "api -X"])
+
+    def test_a_record_with_no_reason_is_refused_before_anything_is_read(self):
+        code, out = self.rig.run("record", "acme/shop", "7", "--verdicts", CALM, "--reason", " ",
+                                 answer=pr_answer(["app/views.py"]))
+        self.assertEqual(code, 1)
+        self.assertIn("--reason", out)
+        self.assertFalse(self.rig.calls.exists())
+
+    def test_the_section_carries_the_grade_the_reason_the_verdicts_the_rules_and_the_head(self):
+        block = self.mr.section("low", "A view change with tests.", self.mr.parse_verdicts(CALM),
+                                [], "abc1234def")
+        self.assertIn("### Merge risk: low (log only)", block)
+        self.assertIn("A view change with tests.", block)
+        self.assertIn("error detection n/a", block)
+        self.assertIn("Always-human rules: none fired.", block)
+        self.assertIn("`abc1234de`", block)
+
+    def test_a_second_run_replaces_the_section_and_keeps_the_rest_of_the_body(self):
+        first = self.mr.with_section("## What\nIt lists.", "<!-- merge-risk -->old<!-- /merge-risk -->")
+        second = self.mr.with_section(first, "<!-- merge-risk -->new<!-- /merge-risk -->")
+        self.assertEqual(second, "## What\nIt lists.\n\n<!-- merge-risk -->new<!-- /merge-risk -->\n")
+
+
 class TheOutcomeCheck(unittest.TestCase):
     def setUp(self):
         self.rig = Rig()
-        self.rig.run("record", "acme/shop", "7", "--verdicts", CALM, answer=pr_answer(["app/views.py"]))
+        self.rig.run("record", "acme/shop", "7", "--verdicts", CALM, "--reason", "A two-file view change with tests.", answer=pr_answer(["app/views.py"]))
 
     def test_a_low_pr_merged_long_ago_with_no_revert_counts_toward_the_bar(self):
         code, out = self.rig.run("outcomes", answer=outcome_answer())

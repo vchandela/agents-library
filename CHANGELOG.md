@@ -3,7 +3,7 @@
 ## [Unreleased]
 
 ### Changed
-- `merge-risk` gets a script that computes the grade from the five verdicts with Warp's weights, applies per-repo always-human path and size rules from `~/.claude/merge-risk-gates.json`, and logs each graded PR; an `outcomes` check counts reverts and change requests on low PRs 14 days after merge. It is log only until 100 low PRs settle with zero misses and the user agrees. `code-ship` records the grade at every PR hand-off (the user, 14 Dec 2026).
+- `merge-risk` gets a script that computes the grade from the five verdicts with Warp's weights, applies per-repo always-human path and size rules from `~/.claude/merge-risk-gates.json`, and logs each graded PR; an `outcomes` check counts reverts and change requests on low PRs 14 days after merge. It is log only until 100 low PRs settle with zero misses and the user agrees. `code-ship` records the grade at every PR hand-off, and the script writes the grade with a one-line reason into the PR description (the user, 14 Dec 2026).
 - The hand-off gate refuses instead of only logging: a not-ready send to the coordinator is refused, and a final reply that calls a PR ready, approved or ready to merge while CI is red, a change is requested or a review thread is open goes back to the agent once. A repo listed in `~/.claude/review-bots.json` also needs the hand-off to say when its review bot has not reviewed the head (the user, 14 Dec 2026).
 - `code-ship`'s review request starts from a skeleton that carries the Principles check the hook asks for (the user, 14 Dec 2026).
 - `review-pr` and `review-plan` re-run every claim the author makes before the verdict (the user, 14 Dec 2026).

@@ -11,6 +11,9 @@ on the model's judgement:
    turns the verdicts into a grade with Warp's weights, and appends one line to
    ~/.claude/logs/merge-risk.jsonl. A PR that trips a rule is not eligible, whatever its grade.
    The rules live on the laptop, not in the repo, because they serve our own workflow.
+   It also writes a "Merge risk" section into the PR description (between merge-risk markers,
+   replaced on every run), with the grade, the one-line `--reason`, the verdicts, the rules that
+   fired and the head, so the user can check the grade where they review the PR.
 
 2. `outcomes` reads the log and, in one GraphQL call, asks what happened to each merged PR in the
    14 days after it merged: a revert or a person's change request is a miss; a later PR that names
@@ -49,6 +52,9 @@ SCORES = {
 }
 LOG = Path.home() / ".claude" / "logs" / "merge-risk.jsonl"
 GATES = Path.home() / ".claude" / "merge-risk-gates.json"
+_START, _END = "<!-- merge-risk -->", "<!-- /merge-risk -->"
+_LABELS = {"alignment": "alignment", "impact": "impact", "verification": "verification",
+           "rollback": "rollback cost", "errors": "error detection"}
 _FIX = re.compile(r"\b(fix|fixes|hotfix|regression)\b", re.IGNORECASE)
 
 
@@ -90,16 +96,34 @@ def gates_for(repo: str, pr: dict, rules: dict | None) -> list[str]:
     return fired
 
 
-def record(repo: str, number: int, verdicts_text: str) -> int:
+def section(level: str, reason: str, verdicts: dict[str, str], fired: list[str], head: str) -> str:
+    axes = ", ".join(f"{_LABELS[k]} {'n/a' if v == 'na' else v}" for k, v in verdicts.items())
+    rules = "; ".join(fired) if fired else "none fired"
+    return (f"{_START}\n### Merge risk: {level} (log only)\n\n{reason}\n\n"
+            f"- Verdicts: {axes}.\n- Always-human rules: {rules}.\n"
+            f"- Graded at `{head[:9]}`. A new commit makes this grade stale.\n{_END}")
+
+
+def with_section(body: str, block: str) -> str:
+    body = body or ""
+    pattern = re.compile(re.escape(_START) + r".*?" + re.escape(_END), re.DOTALL)
+    if pattern.search(body):
+        return pattern.sub(lambda _: block, body, count=1)
+    return f"{body.rstrip()}\n\n{block}\n" if body.strip() else f"{block}\n"
+
+
+def record(repo: str, number: int, verdicts_text: str, reason: str) -> int:
     try:
         verdicts = parse_verdicts(verdicts_text)
+        if not reason.strip():
+            raise ValueError("--reason needs one line on why the grade is what it is")
     except ValueError as exc:
         print(f"merge-risk: {exc}", file=sys.stderr)
         return 1
     owner, name = repo.split("/", 1)
     pr = gh_graphql(
         f'{{repository(owner:"{owner}",name:"{name}"){{pullRequest(number:{number})'
-        "{headRefOid additions deletions changedFiles files(first:100){nodes{path}}}}}"
+        "{headRefOid body additions deletions changedFiles files(first:100){nodes{path}}}}}"
     )["repository"]["pullRequest"]
     all_rules = json.loads(GATES.read_text()) if GATES.exists() else {}
     rules = all_rules.get(repo)
@@ -107,11 +131,19 @@ def record(repo: str, number: int, verdicts_text: str) -> int:
     score, level = grade(verdicts)
     row = {"ts": datetime.now(timezone.utc).isoformat(timespec="seconds"), "repo": repo, "pr": number,
            "head": pr["headRefOid"], "verdicts": verdicts, "score": score, "grade": level,
-           "gates": fired, "eligible": not fired, "lines": pr["additions"] + pr["deletions"],
+           "reason": reason.strip(), "gates": fired, "eligible": not fired, "lines": pr["additions"] + pr["deletions"],
            "files": pr["changedFiles"], "mode": MODE}
     LOG.parent.mkdir(parents=True, exist_ok=True)
     with LOG.open("a") as log:
         log.write(json.dumps(row) + "\n")
+    block = section(level, reason.strip(), verdicts, fired, pr["headRefOid"])
+    edit = subprocess.run(["gh", "api", "-X", "PATCH", f"repos/{repo}/pulls/{number}",
+                           "-f", f"body={with_section(pr.get('body') or '', block)}"],
+                          capture_output=True, text=True, timeout=60)
+    if edit.returncode != 0:
+        print(f"merge-risk: logged, but the PR description was not updated: {edit.stderr.strip()}",
+              file=sys.stderr)
+        return 1
     print(f"merge risk: {level} on {pr['headRefOid'][:9]} (log only; the user still merges)")
     if fired:
         print("always yours: " + "; ".join(fired))
@@ -179,9 +211,10 @@ def main() -> int:
     rec.add_argument("repo")
     rec.add_argument("pr", type=int)
     rec.add_argument("--verdicts", required=True)
+    rec.add_argument("--reason", required=True)
     sub.add_parser("outcomes")
     args = parser.parse_args()
-    return record(args.repo, args.pr, args.verdicts) if args.cmd == "record" else outcomes()
+    return record(args.repo, args.pr, args.verdicts, args.reason) if args.cmd == "record" else outcomes()
 
 
 if __name__ == "__main__":
