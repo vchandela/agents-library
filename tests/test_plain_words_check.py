@@ -49,6 +49,13 @@ class PlainWordsInTheAsk(unittest.TestCase):
     def test_short_names_before_the_ask_or_in_code_are_not_checked(self):
         self.assertEqual(run("The OUs moved.\n\nWaiting on you: run `aws XYZ list` and tell me the count.")[0], 0)
 
+    def test_a_reply_that_only_names_the_list_passes(self):
+        """Seen on 14 Dec 2026: a reply describing the check quoted labels as examples."""
+        self.assertEqual(run('The check flags a "Waiting on you" list with labels like A5 or R3.')[0], 0)
+
+    def test_the_bold_label_form_counts_as_an_ask(self):
+        self.assertEqual(run("**Waiting on you:** pick A5.")[0], 2)
+
     def test_a_reply_with_no_ask_passes(self):
         self.assertEqual(run("Merged. The OUs are done.")[0], 0)
 

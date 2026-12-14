@@ -34,7 +34,9 @@ KNOWN = {"PR", "PRs", "CI", "API", "APIs", "AWS", "GCP", "IST", "UTC", "UI", "UR
 MIN_WORDS = 4  # "ARTM-1954 is raised" has 2 other words and says nothing; a line with 4 can describe the work
 _ACRONYM = re.compile(r"\b([A-Z][A-Z0-9]{1,4})(s?)\b")
 _TICKET = re.compile(r"\b[A-Z][A-Z0-9]+-\d+\b")
-_WAITING = re.compile(r"waiting on you", re.IGNORECASE)
+# The ask itself is a label: "Waiting on you:" or "**Waiting on you:**". A sentence that only names
+# the list ("the 'Waiting on you' list") is not an ask; the hook sent back its own changelog note once.
+_WAITING = re.compile(r"waiting on you\W{0,4}:", re.IGNORECASE)
 _CODE = re.compile(r"```.*?```|`[^`\n]*`|https?://\S+", re.DOTALL)
 
 
