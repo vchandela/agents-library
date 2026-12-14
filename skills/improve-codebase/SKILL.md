@@ -101,7 +101,7 @@ Agents write better code, read less and break less in a codebase where a typical
 
 Also list every **special case**: an `if` for one value, a parameter for one caller, a swallowed exception, a retry or a sleep, a disabled test. Each is a requirement the design never accounted for, and how many remain is the best measure of how far the untangling has got.
 
-1. **List, change nothing.** Run `scripts/co-change.py` for the pairs of files in different folders that keep changing in the same commit; "5 10 10 a <-> b" means half of each file's changes needed the other. Run `scripts/skeleton.py <area>` so the whole area fits in context without its bodies, and script the import graph. Write every problem with its `file:line`.
+1. **List, change nothing.** Run `references/codebase-tools/co-change.py` for the pairs of files in different folders that keep changing in the same commit; "5 10 10 a <-> b" means half of each file's changes needed the other. Run `references/codebase-tools/skeleton.py <area>` so the whole area fits in context without its bodies, and script the import graph. Write every problem with its `file:line`.
 2. **Redesign from today's requirements.** Look for the one fix behind several problems; it often looks nothing like them. Write each fix above the problems it solves, as a decision log, so a compaction loses nothing:
 
        - Make every user action one command with a name, a handler and an undo, so the toolbar, menu, shortcuts and undo history all read one list.

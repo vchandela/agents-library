@@ -12,10 +12,11 @@ The question is not what this code does. It is **what the authors decided, and w
 Do the cheap, exact pass before any reading. Grep and the language's own tooling are facts; your reading of them is an inference.
 
 1. **Find the hubs.** Count what references each module or type (imports, calls, uses). The most-referenced real entities are what everything flows through: read them first. Skip files that collect references mechanically, such as an index or a barrel export.
-2. **Find where the code moves.** `git log --format= --name-only | sort | uniq -c | sort -rn | head -20` lists the files that change most. The decisions that matter live there.
+2. **Find where the code moves.** `git log --format= --name-only | sort | uniq -c | sort -rn | head -20` lists the files that change most. The decisions that matter live there. `references/codebase-tools/co-change.py` lists the files in different folders that keep changing in the same commit: a link the layout hides, and often a decision nobody wrote down.
 3. **Find the surprising links.** References that cross a module or package boundary between real entities.
 4. **Harvest the recorded why.** Grep for `NOTE:`, `WHY:`, `HACK:`, `FIXME:`, ADR and RFC references, and docstrings that justify a choice. Each is a decision candidate with its author's reason attached.
-5. **Name the areas.** Group modules by how densely they reference each other, four to eight areas, each named in two to five plain words.
+5. **See an area whole.** `references/codebase-tools/skeleton.py <area>` prints every file's classes and function signatures without bodies, so a large area fits in context before you read any of it.
+6. **Name the areas.** Group modules by how densely they reference each other, four to eight areas, each named in two to five plain words.
 
 If the repo already has a knowledge graph (for example `graphify-out/graph.json`), query it first, and treat it as a claim from the repo: check the hubs it names against the code. A graph pays off on large repos; under a few dozen files, read directly.
 

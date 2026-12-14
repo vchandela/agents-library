@@ -1,13 +1,13 @@
 """The reference graph shared by the linter and the sync: which files in references/ a file points to.
 
-A file points to a reference by a path (`references/x.md`), a relative markdown link, or a backticked
+A file points to a reference by a path (`references/x.md`, `.sh` or `.py`), a relative markdown link, or a backticked
 file name that exists in references/.
 """
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-REF_LINK = re.compile(r"references/([\w./-]+\.(?:md|sh))")
+REF_LINK = re.compile(r"references/([\w./-]+\.(?:md|sh|py))")
 REF_DIR = re.compile(r"references/([\w-]+(?:/[\w-]+)*)/(?![\w.-])")
 MD_LINK = re.compile(r"\]\(([\w./-]+\.md)(?:#[\w-]*)?\)")
 BACKTICK = re.compile(r"`([\w-]+\.md)`")

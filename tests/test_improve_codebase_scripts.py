@@ -1,4 +1,4 @@
-"""The two untangle helpers in skills/improve-codebase/scripts, run on a small real git repo.
+"""The two untangle helpers in references/codebase-tools, run on a small real git repo.
 
 co-change.py must count pairs of files changed in the same commit across folders, skip sweeping
 commits, and leave out pairs that changed together only once. skeleton.py must print each source
@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SCRIPTS = ROOT / "skills" / "improve-codebase" / "scripts"
+SCRIPTS = ROOT / "references" / "codebase-tools"
 
 
 def git(repo, *args):
