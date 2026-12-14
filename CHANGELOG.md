@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Changed
+- Core rules 2 (check before you claim) and 4 (ask once, only what you cannot settle) are cut to their action, since they failed most while in view; their full texts and evidence move to docs/core-rules-in-full.md. The next transcript review compares their shares (23% and 18% of flagged moments) before and after (the user, 14 Dec 2026, after Anthropic's agent-memory article on keeping the always-loaded layer small).
 - A PostToolUse hook logs every Read of a memory file, and `scripts/memory-audit.py` lists near-duplicate memories, memories nobody opened in 30 days and backticked paths that exist nowhere; the coordinator runs it at the weekly review (the user, 14 Dec 2026, after Anthropic's agent-memory article and a count that found 29 of 199 memories ever opened).
 - A PreToolUse hook sends a new memory file back once when its name and description share most words with an existing memory, naming the closest, so the session updates that file instead of adding a copy (the user, 14 Dec 2026, after two copies of one rule were written a minute apart on 10 Dec).
 - A PreToolUse hook keeps the memory index loadable: it refuses an edit that leaves MEMORY.md over 24,000 bytes or 190 lines, or adds a line over 200 characters, and a shell write to it (the user, 14 Dec 2026, after the index reached 27,228 bytes and its last 11 lines stopped loading).
