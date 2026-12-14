@@ -71,7 +71,9 @@ _COS_LINE = re.compile(r"^\[cos\][^:\n]*\bround \S+: *(\w+)(.*)$", re.IGNORECASE
 _NEEDS_REVIEW = re.compile(r"needs user: *(?!none\b)[^\n]*\breview", re.IGNORECASE)
 # A final reply that tells the user a PR is ready, asks them to merge or queue it, or says it is approved.
 # "not ready" and "isn't ready" are status, not a claim.
-_CLAIM = re.compile(r"(?<!not )(?<!n't )\b(ready|merge|merged into the queue|queue it|enqueue|approved)\b", re.IGNORECASE)
+# "merge" alone is not a claim: on 14 Dec 2026 a reply that linked two PRs and, separately, said
+# "merge the 6 related pairs" (memory files) was sent back. Only a call to merge a PR counts.
+_CLAIM = re.compile(r"(?<!not )(?<!n't )\b(ready|(?:ready|safe|ok|okay|good) to merge|merge it|merge now|merged into the queue|queue it|enqueue|approved)\b", re.IGNORECASE)
 # The hand-off says the review bot has not reviewed the head yet ("bot last reviewed <sha>").
 _BOT_NAMED = re.compile(r"\bbot\b", re.IGNORECASE)
 _CHECK_STATES = {"SUCCESS": [], "FAILURE": ["CI FAILURE"], "ERROR": ["CI ERROR"],
