@@ -31,10 +31,18 @@
    A send is checked only when its `to` matches one of them. When the address has no live
    socket in CC_SOCKS_DIR the file is stale: the send is logged "unchecked" and not gated.
 
-   While MODE is "log" the gate only appends a line per PR to ~/.claude/logs/handoff-gate.jsonl.
-   After the log is read and every "not ready" line is checked by hand against its PR, one line
-   changes MODE to "refuse": then a not-ready or unchecked send to the coordinator exits 2.
-   The final-reply check stays a log, because Stop cannot undo a reply the user already reads.
+   A repo listed in ~/.claude/review-bots.json ({"owner/repo": ["bot-login"]}) has a review bot
+   that reviews once and reruns only when someone asks, so nobody waits for it. When the bot has
+   not reviewed the PR's head, the hand-off must say so (any mention of the bot), so the user
+   knows threads may still come; a hand-off that names the bot passes, one that does not is
+   not ready.
+
+   Every check appends a line per PR to ~/.claude/logs/handoff-gate.jsonl. MODE was "log" from
+   16 Nov; on 14 Dec 2026 a transcript review counted 60 hand-offs called clean while bot
+   threads were open, up from 4% to 10% of flagged moments after the written rule of 4 Dec, so
+   MODE is "refuse": a not-ready or unchecked send to the coordinator exits 2, and a final reply
+   that calls a not-ready PR ready, merged into the queue or approved exits 2 once, so the agent
+   corrects it in the same turn. A final reply that only mentions a PR is logged, not refused.
 """
 
 from __future__ import annotations
@@ -53,7 +61,7 @@ _SECTION = re.compile(r"principles check", re.IGNORECASE)
 _CITATION = re.compile(r"[\w./-]+\.\w+:\d+")
 
 
-MODE = "log"  # "log" until the log is read on 25 Nov, then "refuse": see the module docstring
+MODE = "refuse"  # read on 14 Dec 2026: of 4 coordinator sends logged since 30 Nov, the one "not ready" was right (CI PENDING)
 GH_TIMEOUT_S = 5  # 19 calls of this query on 16 Nov took 0.83 to 2.46 s, so 5 s is twice the slowest
 LOG_LINE_MAX = 4000  # one append under 4 KB is written whole, so sessions writing at once never mix lines
 
@@ -61,10 +69,16 @@ _PR_LINK = re.compile(r"github\.com/([\w.-]+)/([\w.-]+)/pull/(\d+)")
 _PR_HEADS = re.compile(r"(?<![\w./-])([\w.-]+)/([\w.-]+)#(\d+)")
 _COS_LINE = re.compile(r"^\[cos\][^:\n]*\bround \S+: *(\w+)(.*)$", re.IGNORECASE)
 _NEEDS_REVIEW = re.compile(r"needs user: *(?!none\b)[^\n]*\breview", re.IGNORECASE)
+# A final reply that tells the user a PR is ready, asks them to merge or queue it, or says it is approved.
+# "not ready" and "isn't ready" are status, not a claim.
+_CLAIM = re.compile(r"(?<!not )(?<!n't )\b(ready|merge|merged into the queue|queue it|enqueue|approved)\b", re.IGNORECASE)
+# The hand-off says the review bot has not reviewed the head yet ("bot last reviewed <sha>").
+_BOT_NAMED = re.compile(r"\bbot\b", re.IGNORECASE)
 _CHECK_STATES = {"SUCCESS": [], "FAILURE": ["CI FAILURE"], "ERROR": ["CI ERROR"],
                  "PENDING": ["CI PENDING"], "EXPECTED": ["CI EXPECTED"]}
 
-QUERY = """pullRequest(number: %d) { reviewDecision
+QUERY = """pullRequest(number: %d) { reviewDecision headRefOid
+  reviews(last: 100) { nodes { author { login } commit { oid } } }
   reviewThreads(first: 100) { pageInfo { hasNextPage } nodes { isResolved } }
   commits(last: 1) { nodes { commit { statusCheckRollup { state } } } } }"""
 
@@ -107,7 +121,19 @@ def fetch(prs: list[tuple[str, str, int]]) -> dict:
     return json.loads(done.stdout)["data"]
 
 
-def judge(answer: dict | None) -> tuple[str, list[str]]:
+def review_bots() -> dict[str, list[str]]:
+    """{"owner/repo": [bot login, ...]} from ~/.claude/review-bots.json, or {} when there is none.
+
+    A repo listed there has a review bot that must have reviewed the PR's head before the PR is
+    ready. The file is the user's own: this library names no repo and no bot.
+    """
+    try:
+        return json.loads((Path.home() / ".claude" / "review-bots.json").read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def judge(answer: dict | None, bots: list[str] | None = None) -> tuple[str, list[str]]:
     """("ready" | "not ready" | "unchecked", the reasons) for one PR's answer."""
     pull = (answer or {}).get("pullRequest")
     if not pull:
@@ -122,6 +148,12 @@ def judge(answer: dict | None) -> tuple[str, list[str]]:
     open_threads = sum(1 for n in threads["nodes"] if not n["isResolved"])
     if open_threads:
         reasons.append(f"{open_threads} unresolved review thread{'s' * (open_threads > 1)}")
+    head = pull.get("headRefOid") or ""
+    reviewed = {(n.get("author") or {}).get("login") for n in (pull.get("reviews") or {}).get("nodes", [])
+                if ((n.get("commit") or {}).get("oid") or "") == head}
+    for bot in bots or []:
+        if bot not in reviewed:
+            reasons.append(f"review bot {bot} has not reviewed head {head[:9]}")
     return ("not ready" if reasons else "ready"), reasons
 
 
@@ -162,7 +194,7 @@ def hand_off_gate(event: dict) -> int:
         entry |= {"event": "SendMessage", "to": to}
     elif event.get("hook_event_name") == "Stop":
         text = str(event.get("last_assistant_message") or "")
-        entry |= {"event": "Stop"}
+        entry |= {"event": "Stop", "claims_ready": bool(_CLAIM.search(text))}
     else:
         return 0
     prs = pull_requests(text)
@@ -170,7 +202,12 @@ def hand_off_gate(event: dict) -> int:
         return 0
     try:
         answers = fetch(prs)
-        results = [judge(answers.get(f"p{i}")) for i in range(len(prs))]
+        bots = review_bots()
+        results = [judge(answers.get(f"p{i}"), bots.get(f"{o}/{r}")) for i, (o, r, _) in enumerate(prs)]
+        if _BOT_NAMED.search(text):
+            results = [(v, r) for v, r in ((v, [x for x in reasons if not x.startswith("review bot ")])
+                                           for v, reasons in results)]
+            results = [("ready" if v == "not ready" and not r else v, r) for v, r in results]
     except (subprocess.TimeoutExpired, RuntimeError, OSError, ValueError, KeyError, IndexError, TypeError) as error:
         results = [("unchecked", [f"{type(error).__name__}: {error}"[:200]])] * len(prs)
     for (owner, repo, number), (verdict, reasons) in zip(prs, results):
@@ -179,6 +216,16 @@ def hand_off_gate(event: dict) -> int:
     if bad and MODE == "refuse" and entry["event"] == "SendMessage":
         print("Blocked: this hand-off names a PR that is not ready (" + "; ".join(bad) +
               "). Fix it, answer every review thread, then send again.", file=sys.stderr)
+        return 2
+    # A final reply that calls a PR ready while it is not goes back to the agent once, so it
+    # corrects the reply in the same turn. The user may have read it already; the correction
+    # follows at once. A PR that could not be checked passes: a gh outage must not trap the turn,
+    # and stop_hook_active means this is the turn the hook already sent back.
+    not_ready = [f"{o}/{r}#{n}: {', '.join(reasons)}" for (o, r, n), (verdict, reasons) in zip(prs, results)
+                 if verdict == "not ready"]
+    if not_ready and MODE == "refuse" and entry.get("claims_ready") and not event.get("stop_hook_active"):
+        print("This reply calls a PR ready, merged or approved, but it is not (" + "; ".join(not_ready) +
+              "). Tell the user plainly it is not ready yet and why, then fix it.", file=sys.stderr)
         return 2
     return 0
 

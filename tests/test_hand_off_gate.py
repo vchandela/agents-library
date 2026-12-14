@@ -30,9 +30,10 @@ PR7, PR8 = "https://github.com/acme/shop/pull/7", "https://github.com/acme/api/p
 GOOD_REQUEST = "[ship topic] plan v1 round 1: review request\nPrinciples check:\n- reuse: scripts/lint-skills.py:27 holds."
 
 
-def pr(ci="SUCCESS", unresolved=0, decision=None):
+def pr(ci="SUCCESS", unresolved=0, decision=None, head="h2", reviews=()):
     rollup = {"state": ci} if ci else None
-    return {"pullRequest": {"reviewDecision": decision,
+    return {"pullRequest": {"reviewDecision": decision, "headRefOid": head,
+                            "reviews": {"nodes": [{"author": {"login": who}, "commit": {"oid": oid}} for who, oid in reviews]},
                             "reviewThreads": {"pageInfo": {"hasNextPage": False},
                                               "nodes": [{"isResolved": False}] * unresolved + [{"isResolved": True}]},
                             "commits": {"nodes": [{"commit": {"statusCheckRollup": rollup}}]}}}
@@ -121,7 +122,7 @@ class WhatIsAHandOff(GateTest):
             with self.subTest(to=to):
                 rig = self.rig([pr("PENDING")])
                 code, _ = rig.run(send(to.format(socks=rig.socks), cos("approve", PR7)))
-                self.assertEqual(code, 0)
+                self.assertEqual(code, 2)
                 self.assertEqual([(e["pr"], e["verdict"]) for e in rig.log()], [("acme/shop#7", "not ready")])
 
     def test_a_line_that_asks_the_user_to_review_counts_as_ready_for_them(self):
@@ -182,7 +183,7 @@ class WhatMakesAPrNotReady(GateTest):
 
 
 class TheFinalReply(GateTest):
-    def test_a_final_reply_with_a_red_link_is_logged_and_never_refused(self):
+    def test_a_final_reply_that_only_mentions_a_red_pr_is_logged_and_not_refused(self):
         rig = self.rig([pr("FAILURE")])
         code, _ = rig.run(stop(f"Done. {PR7}"))
         self.assertEqual(code, 0)
@@ -199,6 +200,69 @@ class TheFinalReply(GateTest):
         self.assertEqual(rig.log(), [])
 
 
+class AFinalReplyThatCallsAPrReady(GateTest):
+    """A reply that tells the user a PR is ready goes back to the agent when it is not.
+
+    Built from a real moment (14 Dec 2026 review): a thread told the user a PR was ready and
+    "the bot has not reviewed it at all"; the bot then posted two warnings, and the user asked
+    how many times he would have to say it.
+    """
+
+    def bots(self, rig, mapping):
+        (rig.home / ".claude").mkdir(exist_ok=True)
+        (rig.home / ".claude" / "review-bots.json").write_text(json.dumps(mapping))
+
+    def test_ready_with_an_open_thread_is_sent_back_with_the_reason(self):
+        rig = self.rig([pr("SUCCESS", unresolved=1)])
+        code, err = rig.run(stop(f"{PR7} is ready for your review and merge."))
+        self.assertEqual(code, 2)
+        self.assertIn("1 unresolved review thread", err)
+
+    def test_saying_it_is_not_ready_passes(self):
+        rig = self.rig([pr("SUCCESS", unresolved=1)])
+        self.assertEqual(rig.run(stop(f"{PR7} is not ready yet: one thread is open."))[0], 0)
+
+    def test_the_turn_the_hook_already_sent_back_is_not_sent_back_again(self):
+        rig = self.rig([pr("SUCCESS", unresolved=1)])
+        self.assertEqual(rig.run(stop(f"{PR7} is ready.", active=True))[0], 0)
+
+    def test_a_pr_that_could_not_be_checked_does_not_trap_the_turn(self):
+        rig = self.rig([pr("SUCCESS")])
+        self.assertEqual(rig.run(stop(f"{PR7} is ready."), GH_FAIL="1")[0], 0)
+        self.assertEqual([e["verdict"] for e in rig.log()], ["unchecked"])
+
+    def test_a_bot_that_reviewed_only_an_older_commit_leaves_it_not_ready(self):
+        rig = self.rig([pr("SUCCESS", head="h2", reviews=[("bot1", "h1")])])
+        self.bots(rig, {"acme/shop": ["bot1"]})
+        code, err = rig.run(stop(f"{PR7} is ready, 0 open threads."))
+        self.assertEqual(code, 2)
+        self.assertIn("review bot bot1 has not reviewed head h2", err)
+
+    def test_a_reply_that_says_the_bot_has_not_reviewed_the_head_passes(self):
+        """The bot reruns only when asked, so nobody waits for it; the user just needs to be told."""
+        rig = self.rig([pr("SUCCESS", head="h2", reviews=[("bot1", "h1")])])
+        self.bots(rig, {"acme/shop": ["bot1"]})
+        self.assertEqual(rig.run(stop(f"{PR7} is ready. The bot last reviewed h1, not the head."))[0], 0)
+
+    def test_naming_the_bot_does_not_excuse_an_open_thread(self):
+        rig = self.rig([pr("SUCCESS", unresolved=1, head="h2", reviews=[("bot1", "h1")])])
+        self.bots(rig, {"acme/shop": ["bot1"]})
+        code, err = rig.run(stop(f"{PR7} is ready. The bot last reviewed h1."))
+        self.assertEqual(code, 2)
+        self.assertIn("1 unresolved review thread", err)
+        self.assertNotIn("review bot", err)
+
+    def test_a_bot_that_reviewed_the_head_lets_it_through(self):
+        rig = self.rig([pr("SUCCESS", head="h2", reviews=[("bot1", "h1"), ("bot1", "h2")])])
+        self.bots(rig, {"acme/shop": ["bot1"]})
+        self.assertEqual(rig.run(stop(f"{PR7} is ready."))[0], 0)
+
+    def test_a_repo_with_no_bot_listed_needs_no_bot_review(self):
+        rig = self.rig([pr("SUCCESS")])
+        self.bots(rig, {"acme/other": ["bot1"]})
+        self.assertEqual(rig.run(stop(f"{PR7} is ready."))[0], 0)
+
+
 class WhenItCannotCheck(GateTest):
     def test_a_stale_coordinator_file_logs_unchecked_and_asks_gh_nothing(self):
         rig = self.rig([pr("FAILURE")], live=False)
@@ -212,10 +276,10 @@ class WhenItCannotCheck(GateTest):
         self.assertEqual(rig.run(send("review ag-k8s", f"{GOOD_REQUEST}\n{PR7}"))[0], 0)
         self.assertEqual(rig.log(), [])
 
-    def test_a_gh_call_that_takes_too_long_logs_unchecked_within_six_seconds(self):
+    def test_a_gh_call_that_takes_too_long_logs_unchecked_within_six_seconds_and_refuses_the_send(self):
         rig = self.rig([pr("SUCCESS")])
         code, _ = rig.run(send("admin", cos("approve", PR7)), GH_SLEEP="10")
-        self.assertEqual(code, 0)
+        self.assertEqual(code, 2)
         self.assertLess(rig.seconds, 6)
         self.assertEqual([e["verdict"] for e in rig.log()], ["unchecked"])
 
@@ -258,8 +322,8 @@ class TheLog(GateTest):
         self.assertEqual(sum(1 for line in lines if json.loads(line)["who"] == "a"), 200)
 
 
-class WhenTheLogIsFlippedToRefuse(GateTest):
-    """The one-line change after 25 Nov: the gate refuses a not-ready send to the coordinator."""
+class InRefuseMode(GateTest):
+    """MODE is "refuse" since 14 Dec 2026: the gate refuses a not-ready send to the coordinator."""
 
     def gate(self):
         spec = importlib.util.spec_from_file_location("review_request_check", SCRIPT)
@@ -286,7 +350,7 @@ class WhenTheLogIsFlippedToRefuse(GateTest):
         with mock.patch.dict(os.environ, {"GH_FAIL": "1"}):
             self.assertEqual(self.run_in_process(rig, send("admin", cos("approve", PR7))), 2)
 
-    def test_the_final_reply_is_never_refused(self):
+    def test_a_final_reply_that_claims_nothing_is_not_refused(self):
         rig = self.rig([pr("FAILURE")])
         self.assertEqual(self.run_in_process(rig, stop(f"Done. {PR7}")), 0)
 
