@@ -24,7 +24,9 @@ You run the program, never the code. The goal is that the user does the tough th
 
 ## The registry
 
-One file, written only by you: `~/.claude/cos/threads.json`. Read it first after every compaction and trust it over memory. One entry per thread:
+**The board comes first.** `~/.claude/cos/board.md` holds open items only (waiting on the user, in flight by owner, yours, parked with the reason), under about 60 lines. Rewrite it in place whenever an item opens or closes; never append to it. After every compaction read the board first, then the registry. `queue.md` is the dated, append-only history underneath: one line per event, never edited, and on review day lines older than two weeks move to `queue-archive/`. The split follows Anthropic's agent-memory article (6 Nov 2026): a small dashboard file beats an archive that has to be combed for what is still open.
+
+The registry is one file, written only by you: `~/.claude/cos/threads.json`. Read it after the board, and trust it over memory. One entry per thread:
 
 ```json
 {"name": "pre-merge", "address": "uds:/tmp/cc-socks/17869.sock", "reviewer": "uds:/tmp/cc-socks/18064.sock",
