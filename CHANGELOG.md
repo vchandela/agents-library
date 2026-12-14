@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Changed
+- `scripts/suite-slot.py` runs a broad test suite in one of a few shared slots with a capped worker count (4 slots of 4 workers, 2 cores kept free, in `~/.claude/suite-slots.json`), and a PreToolUse hook refuses a broad pytest run that skips it (the user, 14 Dec 2026, after three parallel suites pushed the load average to 27.5 on 18 cores).
 - Core rules 2 (check before you claim) and 4 (ask once, only what you cannot settle) are cut to their action, since they failed most while in view; their full texts and evidence move to docs/core-rules-in-full.md. The next transcript review compares their shares (23% and 18% of flagged moments) before and after (the user, 14 Dec 2026, after Anthropic's agent-memory article on keeping the always-loaded layer small).
 - A PostToolUse hook logs every Read of a memory file, and `scripts/memory-audit.py` lists near-duplicate memories, memories nobody opened in 30 days and backticked paths that exist nowhere; the coordinator runs it at the weekly review (the user, 14 Dec 2026, after Anthropic's agent-memory article and a count that found 29 of 199 memories ever opened).
 - A PreToolUse hook sends a new memory file back once when its name and description share most words with an existing memory, naming the closest, so the session updates that file instead of adding a copy (the user, 14 Dec 2026, after two copies of one rule were written a minute apart on 10 Dec).
