@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Changed
+- Kept from five articles (Ramp/Arcanist, Warp, Addy Osmani, Anthropic's AI-native SDLC playbook) on 14 Dec 2026: core rule 6 restarts from a fresh brief after the same correction fails twice; optional review findings go in one comment of at most five, never as inline threads; `write-spec`'s first round asks who asked, how we will know it worked and what would make us stop, and the coordinator records who asked before assigning a task; `implement-plan` writes five answers before any unattended run, including a spend or turn limit; `merge-risk` gains "Lower the risk before the hand-off"; recordings are trimmed of dead time (the user).
 - `scripts/setup` adds read-deny rules so Claude's file tools never open `~/.aws/credentials`, `~/.ssh/**` or `.env` files; they only add limits (the user, 14 Dec 2026, from Anthropic's AI-native SDLC playbook).
 - `chief-of-staff` keeps a small board (`~/.claude/cos/board.md`, open items only, rewritten in place) read first after a compaction, with `queue.md` as the append-only history archived after two weeks (the user, 14 Dec 2026).
 - `memory-audit.py` gains a fourth list: project and reference memories (facts that drift) with no "Checked: YYYY-MM-DD" line or one older than 30 days; the coordinator re-checks or deletes them at the weekly review (the user, 14 Dec 2026).

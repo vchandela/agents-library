@@ -35,7 +35,7 @@ Follow the plan's reasoning, not just its instructions. The reasoning is what te
 
 ## When the user said not to check in
 
-Only for an unattended run the user explicitly asked for. A question becomes a ruling instead of a stall. Stop only for four things: something irreversible or destructive, something security sensitive, a side effect outside the working copy (a merge, a push to a shared branch, a publish), or a plan so broken that every path is a guess. Everything else: decide with the spec as the authority, and record `Ruling: what you decided, why, what it costs if wrong`. The final message lists every ruling, and every finding you chose not to fix.
+Only for an unattended run the user explicitly asked for. Before it starts, write five answers in the state file: what done looks like, how it checks itself, its boundaries (worktree, branch, tools), its spend or turn limit (for a cron or loop, a stop date and a usage line it never crosses), and who approves the output. Pilot on a few items before the rest. A question becomes a ruling instead of a stall. Stop only for four things: something irreversible or destructive, something security sensitive, a side effect outside the working copy (a merge, a push to a shared branch, a publish), or a plan so broken that every path is a guess. Everything else: decide with the spec as the authority, and record `Ruling: what you decided, why, what it costs if wrong`. The final message lists every ruling, and every finding you chose not to fix.
 
 ## After each major step
 

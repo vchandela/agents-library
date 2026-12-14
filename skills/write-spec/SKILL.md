@@ -5,7 +5,7 @@ description: Use when someone wants to build something and the requirements are 
 
 # Write a spec
 
-Interview until the shape is agreed. Only then write.
+Interview until the shape is agreed. Only then write. The first round always asks three things: who asked for this, how we will know it worked (a number or an observable), and what would make us stop.
 
 ## Size the work first
 

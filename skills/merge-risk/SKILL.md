@@ -74,6 +74,10 @@ The grade is a decision aid, not a guarantee. A high grade with all evidence pre
 
 A category with no evidence is a gap, not a pass. A sentence that says only "looks fine" is not evidence.
 
+## 5. Lower the risk before the hand-off
+
+A grade of medium or high is a to-do list for the author, not only a label. Before handing off, try the fixes the gaps point at, then grade again: drop edits the description does not cover (alignment), add error reporting on new paths (error detection), split a high-impact change into stacked PRs (impact), and add the missing screenshot, recording or test (verification). Say in the hand-off which gaps you closed and which remain, and why (Warp, "Addressing the code review bottleneck", 5 Nov 2026).
+
 ## Rationalisations to refuse
 
 | The excuse | What to do |
