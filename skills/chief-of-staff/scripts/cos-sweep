@@ -149,6 +149,33 @@ def load_suite_ends():
     return ends
 
 
+def load_stop_failures():
+    """{session_id: (epoch seconds, error type)} of each session's latest stop on an API error,
+    from the StopFailure hook (scripts/stop-failure-log.py)."""
+    last = {}
+    try:
+        with open(os.path.expanduser("~/.claude/logs/stop-failures.jsonl")) as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except Exception:
+                    continue
+                if r.get("session_id"):
+                    last[r["session_id"]] = (r.get("ts") or 0, r.get("error_type") or "unknown")
+    except OSError:
+        pass
+    return last
+
+
+def limit_resets_at():
+    """Epoch seconds when the five-hour usage window resets, from the status line's meter, or 0."""
+    try:
+        meter = json.load(open(os.path.expanduser("~/.claude/state/usage.json")))
+        return int(((meter.get("rate_limits") or {}).get("five_hour") or {}).get("resets_at") or 0)
+    except (OSError, ValueError, TypeError):
+        return 0
+
+
 def load_live():
     live = {}
     for f in glob.glob(os.path.expanduser("~/.claude/sessions/*.json")):
@@ -184,6 +211,7 @@ def main():
 
     live = load_live()
     ends = load_suite_ends()
+    stops = load_stop_failures()
     acts, needs, oks = [], [], []
     fingerprint, quiet = {}, True
     for t in threads:
@@ -232,6 +260,22 @@ def main():
                         % (name, line.get("who"), (line.get("tree") or "")[:12],
                            line.get("key"), line.get("seconds")))
                 break
+
+        # A turn that ended on an API error (a usage limit, a server error) waits for someone to
+        # type "continue": the user did 98 times in three weeks (14 Dec 2026 transcript review).
+        # The StopFailure hook cannot continue a session, so the coordinator sends it. A stop
+        # counts while it is the session's last write (60 s of slack for the error line itself).
+        stop_ts, stop_kind = stops.get(rec.get("sessionId"), (0, ""))
+        if stop_ts and status == "idle" and age is not None and stop_ts >= time.time() - age - 60:
+            target = (rec.get("tmux") or "").split(":")[0]
+            resets = limit_resets_at()
+            if "rate" in stop_kind and resets > time.time():
+                bits.append("stopped on %s, continue after %s" % (
+                    stop_kind, time.strftime("%H:%M %Z", time.localtime(resets))))
+            else:
+                acts.append("ACT %s stopped on %s at %s; send it on: tmux send-keys -t %s continue Enter"
+                            % (name, stop_kind, time.strftime("%H:%M %Z", time.localtime(stop_ts)), target or "?"))
+                continue
 
         reg_addr = t.get("address") or ""
         live_addr = rec.get("messagingSocketPath") or ""

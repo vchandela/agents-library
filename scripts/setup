@@ -45,6 +45,7 @@ HOOKS = [
     ("SessionStart", "compact", "session-rules.py", None),
     ("SessionStart", "startup|resume|compact", "access-map-start.py", 5),
     ("UserPromptSubmit", None, "rules-changed.py", 5),
+    ("StopFailure", "rate_limit|server_error|unknown", "stop-failure-log.py", 5),
 ]
 MEMORY_DIR = "~/.claude/memory"  # references/adherence.md:39: one memory folder for every session
 CLAUDE = Path(os.path.expanduser("~")) / ".claude"
