@@ -218,6 +218,14 @@ class AFinalReplyThatCallsAPrReady(GateTest):
         self.assertEqual(code, 2)
         self.assertIn("1 unresolved review thread", err)
 
+    def test_merge_about_something_other_than_the_pr_is_not_a_claim(self):
+        rig = self.rig([pr("SUCCESS", unresolved=1)])
+        self.assertEqual(rig.run(stop(f"Tag Thomas on {PR7}. Separately, merge the 6 related memory pairs."))[0], 0)
+
+    def test_calling_it_safe_to_merge_is_a_claim(self):
+        rig = self.rig([pr("SUCCESS", unresolved=1)])
+        self.assertEqual(rig.run(stop(f"{PR7} is safe to merge."))[0], 2)
+
     def test_saying_it_is_not_ready_passes(self):
         rig = self.rig([pr("SUCCESS", unresolved=1)])
         self.assertEqual(rig.run(stop(f"{PR7} is not ready yet: one thread is open."))[0], 0)
