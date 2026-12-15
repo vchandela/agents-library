@@ -108,6 +108,15 @@ Every screen and control answers each of these, or says why it cannot happen: de
 - Drag and swipe surfaces work under real touch, not only at a narrow viewport.
 - Reduced motion keeps the state change and drops the movement. Fades of opacity and colour are not motion and may stay. A global zero-duration kill that removes feedback is a finding.
 
+## Prove it in the browser
+
+Reading the code is not a check; each rule gets one measurement in a real browser, before and after the change. Playwright drives the installed Chrome (`references/preview.md`); Claude in Chrome cannot switch media preferences.
+- **Layout shift:** load the page fresh, wait for the load event plus 3 s, and read `PerformanceObserver` `layout-shift` entries without recent input. Sum them for CLS (pass at 0.1 or less and below the baseline), and match each entry's `startTime` to the code that ran then. Example: one shift at 509 ms, from an image with no `width` and `height`, gave 0.23; with them it gave 0.
+- **Reduced motion and colour scheme:** `page.emulateMedia({ reducedMotion: 'reduce' })` and `{ colorScheme: 'dark' }`, check `matchMedia(...)` is true, then read the computed property the rule changes (`transitionDuration`, `animationName`, `backgroundColor`, `colorScheme`) under each setting. The same value under both means the stylesheet ignores the preference. Record a video of the motion under each setting for a person to compare.
+- **Modal dialog:** with it open, the accessibility snapshot lists only the dialog's controls (the page behind is inert), `document.activeElement` is inside the dialog, a click on the page behind fails, and after Esc focus returns to the trigger.
+
+Method from Vercel's agent-browser `modern-web-guidance` skill (Apache-2.0, read 15 Dec 2026).
+
 ## Stress inputs
 
 Very long and very short text, emoji and right-to-left text, numbers in the millions, a thousand items, no items, offline, 4xx and 5xx responses, rate limits, two actions at once, text 30% longer for translation, 200% zoom.

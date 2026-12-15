@@ -43,6 +43,7 @@ Check: no blank cells. A cell that cannot happen says why.
 ## 4. Build
 
 - Semantic HTML that works before any script runs. Script adds to it.
+- Look up the current platform way before writing a component: `npx modern-web-guidance@latest search "<task>"`, then `retrieve <id>` (Chrome's guides, with browser-support data). Read the whole guide, write the code yourself, and cite the guide id in the PR. `legacy-scan ./src` lists old patterns a guide would replace, but a scan with no findings proves nothing, since it covers only part of the guidance.
 - Third-party UI (tours, popovers, menus) runs with the real library, checked on an element taller than the screen and on a phone.
 - When one element breaks, find the rule that reaches it, and narrow that rule. A one-off override fights the system: a global `.copy { position:absolute }` pulled a Copy button out of its row, and the fix was scoping the rule, not adding a third.
 
@@ -80,6 +81,7 @@ The user's standard for a page that turns visitors into calls or messages (5 Dec
 - Screenshot at 390px, 768px and 1280px, light and dark, and 200% zoom. Every screenshot passes the Evidence rules in `references/ui-quality.md`.
 - Judge the screenshots and write down what is wrong first. Then run the probes: the Taste table from computed styles, contrast, hit areas by `elementFromPoint`, axe-core on every state, console errors, a throttled Lighthouse run.
 - Work every overlay and form by keyboard alone, as `references/ui-quality.md` Input says.
+- Prove each rule you applied with a browser check, from `references/ui-quality.md` "Prove it in the browser", run before the change for a baseline and after it. A rule with no check stays unverified.
 - Walk the one task as two or three of the readers from step 1.
 - Rounds follow the Order section of `references/ui-quality.md`.
 - Then hand the screenshots, the three lines from step 1 and the state grid to a subagent with no build history. It returns ship or fix with at most 8 findings, and you fix only from that list.
@@ -88,7 +90,7 @@ Check: every width and theme has a screenshot you looked at.
 
 ## Report
 
-Before and after screenshots for each change, the probe numbers, and what stayed untested.
+Before and after screenshots for each change, the probe numbers, and what stayed untested. Then one row per rule applied: guide or rule, check, result, evidence (the command output quoted, recordings and screenshots by path). Example: `performance` | images reserve space | CLS before and after | Pass | 0.23 → 0, no shift entries. Never mark a rule as passing because the code follows the guide.
 
 ## Done when
 
