@@ -97,6 +97,7 @@ A worker running in parallel can't ask the user anything. So when its work must 
 - Keep the tool set small and non-overlapping. If an engineer cannot say which tool fits, the model cannot either.
 - Refer to MCP tools by their full name, `Server:tool`.
 - Tool and script output is short and high-signal: readable ids, a short and a detailed mode, a hint when output was cut, and errors that say how to fix the call. A script prints a few lines, logs the rest to a file, and puts ERROR and the reason on one line.
+- Put the status and any truncation flag first in a structured result, before the data, because a client may cut the tail. Claude Code saves a result over about 25k tokens to a file (code.claude.com/docs/en/mcp), and other MCP clients cut long output too, so a flag at the end can be the part that is lost. Python dicts keep insertion order, so it costs nothing. Example: `{"status": "found", "truncated": {"returned": 50, "limit": 50, "next_call": "..."}, "events": [...]}` (user, 15 Dec 2026: "maybe it can be part of our skill somewhere, so we don't repeat this").
 - Per-tool guidance lives in the tool's description. Policy that cuts across tools lives in the system prompt.
 
 ## Output shape

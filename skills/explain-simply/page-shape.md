@@ -21,6 +21,14 @@ A reader should know where to look on any page we publish: a spec, a plan, a rev
 
 Never ask a question with only one real option, and never offer an option nobody would pick (`references/respect-human-attention.md`).
 
+**The default look, with no prompt needed.** Build every artifact this way unless the reader asks otherwise. The reader should never have to ask for "more visuals, fewer words" (user, 15 Dec 2026, on a page he called "how it should be written": "so artifacts are generated in this easy to grasp manner without specific prompts").
+1. **A decision box comes first:** before and after side by side, with your pick on it.
+2. **One numbered section per idea.** Each section is one picture with at most two short lines of caption. Detail lives in captions, never in body text, and body text stays short; the checker below caps any block at three sentences.
+3. **Every picture uses a real example from the work:** a real ticket's call drawn as before and after flows, or the real JSON for each kind of result.
+4. **One colour per state, the same everywhere on the page:** for example green found, amber empty, red failed, grey not covered.
+5. **Pick the picture by the question** (`references/visuals.md`): a dot matrix for "which items hit which case", a card grid for a set of peers such as servers, a track for a PR sequence with sizes and deploy gates, a small bar chart for a number that changes.
+6. **Industry ideas are cards,** each with a badge counting the organisations that use it and their names in small text.
+
 **Less text, never terse.** Cut a sentence when the picture already says it. Keep every sentence that stays a full, plain sentence under the length cap.
 
 **Run the checker before every publish.** `python3 ~/oss/agents-library/scripts/check_page_prose.py <page.html>` fails on:
