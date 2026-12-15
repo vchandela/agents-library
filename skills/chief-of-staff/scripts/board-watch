@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Layer 1 of the board watch: report what moved on the PRs and tickets the board waits on.
+
+Reads ~/.claude/cos/watch.json ({"prs": ["owner/repo#n", ...], "jira": ["KEY-1", ...], "slack": [...]})
+and keeps a fingerprint per item in ~/.claude/cos/watch-state.json. Each run prints one line per item
+whose fingerprint moved since the last run, and nothing when nothing moved, so it costs no model
+tokens. The first sight of an item only records it. cos-watch calls it every round and wakes the
+coordinator when it prints anything (skills/chief-of-staff/SKILL.md, "Always running").
+
+A PR's fingerprint is its state, head commit, review decision, comment and review counts, unresolved
+thread count, CI rollup and merge-queue state, from one `gh api graphql` call. A ticket's is its status
+and comment count, from `acli jira workitem view --json`. The Slack list is read by the watcher
+session (layer 2), because only a Claude session can reach the Slack connector.
+
+Usage: board-watch [--watch PATH] [--state PATH]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+COS = Path.home() / ".claude" / "cos"
+TIMEOUT_S = 30  # one gh or acli call; both answered in 1-3 s on 15 Dec 2026
+
+QUERY = """{repository(owner:"%s",name:"%s"){pullRequest(number:%d){state headRefOid reviewDecision
+  comments{totalCount} reviews{totalCount} reviewThreads(first:100){nodes{isResolved}}
+  mergeQueueEntry{state} commits(last:1){nodes{commit{statusCheckRollup{state}}}}}}}"""
+
+
+def pr_print(ref: str) -> dict:
+    repo, num = ref.split("#")
+    owner, name = repo.split("/")
+    out = subprocess.run(["gh", "api", "graphql", "-f", "query=" + QUERY % (owner, name, int(num))],
+                         capture_output=True, text=True, timeout=TIMEOUT_S, check=True).stdout
+    p = json.loads(out)["data"]["repository"]["pullRequest"]
+    rollup = (p["commits"]["nodes"] or [{}])[0].get("commit", {}).get("statusCheckRollup") or {}
+    return {"state": p["state"], "head": (p["headRefOid"] or "")[:9], "decision": p["reviewDecision"],
+            "comments": p["comments"]["totalCount"] + p["reviews"]["totalCount"],
+            "unresolved": sum(1 for t in p["reviewThreads"]["nodes"] if not t["isResolved"]),
+            "ci": rollup.get("state"), "queue": (p["mergeQueueEntry"] or {}).get("state")}
+
+
+def ticket_print(key: str) -> dict:
+    out = subprocess.run(["acli", "jira", "workitem", "view", key, "--fields", "status,comment", "--json"],
+                         capture_output=True, text=True, timeout=TIMEOUT_S, check=True).stdout
+    f = json.loads(out).get("fields", {})
+    return {"status": (f.get("status") or {}).get("name"), "comments": (f.get("comment") or {}).get("total")}
+
+
+def diff(old: dict, new: dict) -> list[str]:
+    return [f"{k} {old.get(k)} -> {v}" for k, v in new.items() if old.get(k) != v]
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--watch", default=str(COS / "watch.json"))
+    ap.add_argument("--state", default=str(COS / "watch-state.json"))
+    args = ap.parse_args(argv)
+    try:
+        watch = json.loads(Path(args.watch).read_text())
+    except (OSError, ValueError):
+        return 0
+    state_path = Path(args.state)
+    try:
+        state = json.loads(state_path.read_text())
+    except (OSError, ValueError):
+        state = {}
+    lines = []
+    items = [(r, pr_print) for r in watch.get("prs", [])] + [(k, ticket_print) for k in watch.get("jira", [])]
+    for ref, read in items:
+        try:
+            new = read(ref)
+        except (subprocess.SubprocessError, ValueError, KeyError, TypeError) as e:
+            lines.append(f"{ref}: unreadable ({type(e).__name__})") if ref in state else None
+            continue
+        if ref in state and (moved := diff(state[ref], new)):
+            lines.append(f"{ref}: " + "; ".join(moved))
+        state[ref] = new
+    state_path.write_text(json.dumps(state, indent=1))
+    if lines:
+        print("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

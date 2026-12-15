@@ -24,6 +24,8 @@ import time
 
 PIDFILE = os.path.expanduser("~/.claude/cos/watch.pid")
 SWEEP = os.path.join(os.path.dirname(os.path.realpath(__file__)), "cos-sweep")
+BOARD = os.path.join(os.path.dirname(os.path.realpath(__file__)), "board-watch")
+BOARD_CAP = 30  # minutes: layer 1 checks the board PRs and tickets at least every 30 min (user, 15 Dec 2026)
 
 
 def sweep(registry):
@@ -32,6 +34,23 @@ def sweep(registry):
         cmd += ["--registry", registry]
     out = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
     return json.loads(out.stdout.strip().splitlines()[-1])
+
+
+def board():
+    """Lines from board-watch (layer 1): PRs and tickets on the board that moved. Empty when none."""
+    try:
+        out = subprocess.run([sys.executable, BOARD], capture_output=True, text=True, timeout=300)
+    except subprocess.SubprocessError:
+        return ""
+    return out.stdout.strip()
+
+
+def watching_board():
+    try:
+        w = json.load(open(os.path.expanduser("~/.claude/cos/watch.json")))
+    except (OSError, ValueError):
+        return False
+    return bool(w.get("prs") or w.get("jira"))
 
 
 def take_pidfile():
@@ -67,13 +86,17 @@ def main():
                 if state["fingerprint"].get(n) != baseline.get(n))
             print("cos-watch: changed: %s" % ", ".join(changed))
             return 0
-        if state["quiet"]:
+        moved = board()
+        if moved:
+            print("cos-watch: board moved\n" + moved)
+            return 0
+        if state["quiet"] and not watching_board():
             print("cos-watch: quiet: every thread waits on a person or event; "
                   "stopped until the next message")
             return 0
         baseline, first = state["fingerprint"], None
         time.sleep(gap * 60)
-        gap = min(gap * 2, args.cap)
+        gap = min(gap * 2, args.cap, BOARD_CAP if watching_board() else args.cap)
 
 
 if __name__ == "__main__":
