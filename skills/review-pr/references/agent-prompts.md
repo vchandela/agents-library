@@ -52,6 +52,7 @@ Current models follow the system prompt closely, and aggressive wording makes th
 
 ## Evidence and missing evidence
 
+- **Ask for it empirically, in those words.** "Be empirical" and "prove it empirically" in a brief turn a plausible answer into a run, a query or a test whose output is quoted (poteto, X, 30 Nov 2026). Put them where the agent decides something it could check, such as a root cause, a speedup or a claim that a fix works.
 - **Absence of evidence is not a "no".** Say how the agent should behave when evidence is missing: report it as unknown, name the smallest missing piece, or ask. An empty query result is a finding about the query until the query is shown to measure the claim.
 - **No claims about anything the agent has not opened.** Not code, not a dashboard, not a ticket. Anthropic's line: "Never speculate about code you have not opened."
 - **Look across sources the task did not name.** Opus 5.5 starts acting quickly. A triage that read only the alert misses the engineer's message in the thread.
