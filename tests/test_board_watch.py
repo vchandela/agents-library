@@ -30,9 +30,11 @@ FAKE_ACLI = textwrap.dedent("""\
 """)
 
 
-def pr(state="OPEN", comments=1, unresolved=0, ci="SUCCESS"):
+def pr(state="OPEN", comments=1, unresolved=0, ci="SUCCESS", bot_comments=0):
+    nodes = ([{"author": {"login": "pat"}, "createdAt": f"2026-12-15T0{i}:00:00Z"} for i in range(comments)]
+             + [{"author": {"login": "stategraph[bot]"}, "createdAt": "2026-12-15T09:00:00Z"}] * bot_comments)
     return {"state": state, "headRefOid": "abc1234567", "reviewDecision": None,
-            "comments": {"totalCount": comments}, "reviews": {"totalCount": 0},
+            "comments": {"nodes": nodes}, "reviews": {"nodes": []},
             "reviewThreads": {"nodes": [{"isResolved": False}] * unresolved},
             "mergeQueueEntry": None,
             "commits": {"nodes": [{"commit": {"statusCheckRollup": {"state": ci}}}]}}
@@ -89,7 +91,7 @@ class BoardWatch(unittest.TestCase):
         code, out = rig.run()
         self.assertEqual(code, 0)
         self.assertIn("acme/shop#7", out)
-        self.assertIn("comments 1 -> 2", out)
+        self.assertIn("last_comment 2026-12-15T00:00:00Z -> 2026-12-15T01:00:00Z", out)
 
     def test_a_merge_and_a_ticket_status_change_are_both_reported(self):
         rig = Rig()
@@ -99,6 +101,12 @@ class BoardWatch(unittest.TestCase):
         self.assertIn("state OPEN -> MERGED", out)
         self.assertIn("SHOP-1", out)
         self.assertIn("status Submitted -> In Progress", out)
+
+    def test_bot_comments_are_not_news(self):
+        rig = Rig()
+        rig.run()
+        rig.set(pr(bot_comments=8), ticket())
+        self.assertEqual(rig.run(), (0, ""))
 
     def test_a_change_is_reported_once(self):
         rig = Rig()
