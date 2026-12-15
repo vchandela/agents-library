@@ -58,6 +58,7 @@ Write them all before testing any; one alone anchors on the first plausible idea
 
 Before the first edit of the fix, run agents-library's `scripts/fix-mode.py on` in the checkout, and `off` once the fix is in. While it is on, a hook refuses edits that change or delete lines of an existing test: fix the code, not the test. New tests are always fine. If the plan shows a test itself is wrong, `fix-mode.py allow <path>` and say why in the PR.
 
+- When the bug has the shape of a rule (a round trip, an invariant, doing it twice equals once, two paths that must agree), write the regression test as a property test that would have caught the whole family, not only this input (`references/testing.md`, "Property"). The ambitious version of this skill turns every fixed bug into one.
 - Write the regression test first. If the only seam is too shallow to show the bug, write that down: it is a finding about the design, not a reason for a weak test.
 - Grep every caller of the function you are about to change, and fix the shared function once. Then search for the same kind of mistake elsewhere: `references/engineering-principles.md`, "When it is a bug fix".
 - One change, no "while I'm here" refactoring.
