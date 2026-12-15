@@ -45,7 +45,7 @@ Ask the agent: "Look at the recent CI runs and find the tests that fail intermit
 
 ## 3. Remove dead and unused code
 
-Name the area and the validation criterion before searching, and aim big: "could half of this area go without breaking anything?" finds more than "is anything unused?". The proof rules below still decide each deletion. "Payments module, nothing in the last release calls it" is a criterion; "find dead code" is not.
+Name the area and the validation criterion before searching, and aim big: could half this area go without breaking anything? The proof rules below still decide. "Payments module, nothing in the last release calls it" is a criterion; "find dead code" is not.
 
 - Sweep every kind of reference: imports and calls, templates, routes, config strings, reflection and dynamic names, schemas, cross-service consumers. A reference reached only by a string is still a reference; grep the string too.
 - Read the sources that record use: past pull requests, team chat, the project tracker, production telemetry and profiles. A path behind a feature flag is not dead; it is lane 4.
@@ -76,7 +76,7 @@ A whole-repository audit is the same work at a larger scope: group the verified 
 
 Ask the agent: "What ideas do you have to relieve CI load in this repository? List the ideas in a table, ranked by estimated CI minutes saved per day based on this repository's own CI run history."
 
-- Aim for an order of magnitude first ("10x less CI time"), then report what you reached and what blocked the rest; a 10% target finds only 10% fixes.
+- Aim for 10x less CI time first; report what you reached and what blocked the rest.
 - Measure the before: the median and the 90th percentile CI time, the slowest jobs, the number of runs. The same command produces the after.
 - A slow suite often has a missing mock, a real network call or a shared setup done per test. Fix the cause and keep every test; a deleted test is a quality change, not a speed change.
 - The coverage floor stays. Do not widen timeouts, skip a job or cache a result that can go stale to make the number move.
