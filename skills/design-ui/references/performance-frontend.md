@@ -44,4 +44,4 @@ Load time is not on the list. It is when the browser finishes fetching everythin
 
 ## Where to start
 
-Measure the page with the method above, name the metric that is over and the cause its row names, fix one thing, and re-measure. A spinner or a skeleton changes how a wait feels, not how long it is: fix the wait first, then decide whether feedback is still needed.
+Ask first what would make the page 10 times faster (ship half the bytes, render on the server, drop a dependency), and keep that option until the measurement rules it out. Then measure the page with the method above, name the metric that is over and the cause its row names, fix one thing, and re-measure. A spinner or a skeleton changes how a wait feels, not how long it is: fix the wait first, then decide whether feedback is still needed.

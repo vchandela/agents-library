@@ -1,6 +1,6 @@
 # Backend performance
 
-Find the slow thing with numbers, fix the bottleneck, and prove the fix with the same numbers. The measure, keep or revert loop is in the engineering principles, "Performance: measure, keep or revert"; this guide holds the targets and the database rules.
+Find the slow thing with numbers, fix the bottleneck, and prove the fix with the same numbers. The measure, keep or revert loop is in the engineering principles, "Performance: measure, keep or revert"; this guide holds the targets and the database rules. Before tuning, ask what would make the path 100 times faster: not doing the work, doing it once, or moving it off the request. Keep that option until the profile rules it out, and report the speedup reached and what capped it.
 
 ## The numbers that matter
 

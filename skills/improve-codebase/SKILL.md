@@ -33,7 +33,7 @@ The job is to get the signal back, not to make the red go away.
 
 ## 2. Clear flaky tests
 
-Ask the agent: "Look at the recent CI runs and find the tests that fail intermittently. For each, find the smallest clear cause and open one small pull request. Stop at clear fixes for simple causes; leave the rest named."
+Ask the agent: "Look at the recent CI runs and find the tests that fail intermittently. For each, find the smallest clear cause and open one small pull request. Aim to clear half of them; ship clear fixes and name the rest."
 
 - Measure the rate before touching the test: failures over runs, with the seed, the time and the runner where it failed. A test that failed once is a data point, not a flake.
 - Look for the usual causes first: shared state between tests, a missing mock, a real clock, a port, an order dependency, a fixed sleep. `references/testing.md` has the list; fix the cause, not the timeout.

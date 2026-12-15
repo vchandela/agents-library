@@ -39,7 +39,7 @@ Read the source, quote the line, and give it a date. An undated doc is a claim a
 
 ## Find the decisions
 
-Every system makes a set of choices its authors could have made differently. Name them, and name the alternative that was rejected.
+Every system makes a set of choices its authors could have made differently. Name them, and name the alternative that was rejected. Include the implicit ones no comment records, such as an ordering callers rely on or a value that is never null: for each, show it holds or find the counterexample.
 
 For an agent or ML system, the usual set:
 
