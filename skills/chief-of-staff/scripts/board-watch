@@ -27,8 +27,14 @@ COS = Path.home() / ".claude" / "cos"
 TIMEOUT_S = 30  # one gh or acli call; both answered in 1-3 s on 15 Dec 2026
 
 QUERY = """{repository(owner:"%s",name:"%s"){pullRequest(number:%d){state headRefOid reviewDecision
-  comments(last:100){nodes{author{login} createdAt}} reviews(last:100){nodes{author{login} submittedAt}} reviewThreads(first:100){nodes{isResolved}}
+  comments(last:100){nodes{author{__typename login} createdAt}} reviews(last:100){nodes{author{__typename login} submittedAt}} reviewThreads(first:100){nodes{isResolved}}
   mergeQueueEntry{state} commits(last:1){nodes{commit{statusCheckRollup{state}}}}}}}"""
+
+
+def is_bot(author: dict) -> bool:
+    # GraphQL names a bot account type "Bot" and drops the "[bot]" suffix from its login
+    # (stategraph[bot] arrives as "stategraph"), so the type is the test; the suffix check stays for REST shapes.
+    return author.get("__typename") == "Bot" or author.get("login", "").endswith("[bot]")
 
 
 def newest_person(conn: dict, field: str) -> str:
@@ -36,7 +42,7 @@ def newest_person(conn: dict, field: str) -> str:
     review bot) is not news. A count over the last 100 would move when bot comments push older ones out
     of the window: on 15 Dec 2026 stategraph added 8 plan comments to one PR in 8 minutes."""
     times = [n.get(field) or "" for n in conn.get("nodes", [])
-             if not ((n.get("author") or {}).get("login", "")).endswith("[bot]")]
+             if not is_bot(n.get("author") or {})]
     return max(times, default="")
 
 

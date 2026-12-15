@@ -32,7 +32,7 @@ FAKE_ACLI = textwrap.dedent("""\
 
 def pr(state="OPEN", comments=1, unresolved=0, ci="SUCCESS", bot_comments=0):
     nodes = ([{"author": {"login": "pat"}, "createdAt": f"2026-12-15T0{i}:00:00Z"} for i in range(comments)]
-             + [{"author": {"login": "stategraph[bot]"}, "createdAt": "2026-12-15T09:00:00Z"}] * bot_comments)
+             + [{"author": {"__typename": "Bot", "login": "stategraph"}, "createdAt": "2026-12-15T09:00:00Z"}] * bot_comments)
     return {"state": state, "headRefOid": "abc1234567", "reviewDecision": None,
             "comments": {"nodes": nodes}, "reviews": {"nodes": []},
             "reviewThreads": {"nodes": [{"isResolved": False}] * unresolved},
