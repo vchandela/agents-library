@@ -117,3 +117,4 @@ Not found in any of the repos read.
 
 - **Authority badges counted by organisation.** No research skill or deep-research tool read scores how widely an idea is adopted; GPT Researcher only de-duplicates URLs.
 - **Separation of proposer and critic.** All five assume one agent plans, implements and reviews. The pipeline here hands off instead, with review rounds that continue while they find real defects, and a gate before implementation.
+| [TigerStyle in redis-rust](https://github.com/nerdsane/redis-rust) (Sesh Nalla, X, 30 Nov 2026) and [Datadog, "Closing the verification loop"](https://www.datadoghq.com/blog/ai/harness-first-agents/) (Mar 2026) | Shadow model and seed rule in `references/testing.md`; state-owning code asserts its rules in `references/engineering-principles.md`. Dropped: checked arithmetic (language detail). Later: mirrored live traffic. |
