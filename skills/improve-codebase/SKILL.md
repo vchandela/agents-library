@@ -80,6 +80,10 @@ Ask the agent: "What ideas do you have to relieve CI load in this repository? Li
 - A slow suite often has a missing mock, a real network call or a shared setup done per test. Fix the cause and keep every test; a deleted test is a quality change, not a speed change.
 - The coverage floor stays. Do not widen timeouts, skip a job or cache a result that can go stale to make the number move.
 - Apply `references/performance-backend.md` and `references/performance-frontend.md` when the cost is in the product, not the pipeline.
+- Split the last 150 runs into waiting, setup and running at p50 and p95, and fix the biggest bucket first; it is rarely the tests. CI time is pushes × runs per push × minutes per run, so count catch-up runs too: they grow with the square of the merge rate, and with a merge queue the "require up to date" setting only adds them.
+- Common wins, each checked on this repo before and after: cancel a branch's replaced run (never on main), select PR tests by what the diff can reach and prove it by breaking a file on purpose, use every core before adding shards, shard by recorded test time, cache keyed by job and tool version and saved from main, blobless clones, and a short admission delay on main so superseded pushes never start.
+- A flake is a bug with an owner; 1,000 tests that each flake once in 1,000 runs make 63% of runs red. Give agents a cap on CI rounds per task, and enforce a pre-push check with a hook, because agents skipped a slow one on 69 of 104 pushes.
+- Three playbooks to start from, each with a prompt to hand an agent: [Pontus Abrahamsson's under-2-minutes prompt](https://x.com/pontusab/status/2121990184816484483), [Matt Gapp on CI and PR velocity](https://x.com/mattgapp/status/2122457922601198074) and [OpenClaw's 86.5% runner-hour cut](https://vincent.build/openclaw-ci-cost-reduction/) (all November 2026). Take their tools only where a side-by-side run on this repo says so.
 
 **Done when** the before and after are measured the same way, and no test or check was removed.
 
