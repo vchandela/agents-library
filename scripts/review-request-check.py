@@ -7,7 +7,9 @@
    A review request is a message whose first line starts with "[ship" and says
    "review request". It passes only when it has a "Principles check" section that
    cites at least one file:line, the rule in references/tech-index.md ("A review
-   request -> carries a Principles check"). Every other message passes untouched.
+   request -> carries a Principles check"). A spec, plan or design request also needs an
+   "Industry:" line with a link to an outside source (references/core.md rule 10). Every other
+   message passes untouched.
 
    Exit 2 blocks the send and shows the reason to the agent, as the Claude Code
    hooks docs describe for PreToolUse.
@@ -59,6 +61,11 @@ _REQUEST = re.compile(r"^\[ship [^\]]*\].*review request", re.IGNORECASE)
 _SECTION = re.compile(r"principles check", re.IGNORECASE)
 # A file:line citation such as repos.py:13502 or postgres.py:1462, 1499.
 _CITATION = re.compile(r"[\w./-]+\.\w+:\d+")
+# A spec, plan or design request also names what the industry does, with a link to the outside
+# source (core rule 10). On 15 Dec 2026 a design built from a codebase grep alone was approved by
+# its reviewer; a research pass run afterwards showed two vendors' own servers did the opposite.
+_DESIGN_REQUEST = re.compile(r"\b(spec|plan|design)\b", re.IGNORECASE)
+_INDUSTRY = re.compile(r"^\s*[-*]?\s*industry\b[^\n]*https?://", re.IGNORECASE | re.MULTILINE)
 
 
 MODE = "refuse"  # read on 14 Dec 2026: of 4 coordinator sends logged since 30 Nov, the one "not ready" was right (CI PENDING)
@@ -92,7 +99,15 @@ def review_request_check(event: dict) -> int:
         return 0
     found = _SECTION.search(message)
     if found and _CITATION.search(message[found.end():]):
-        return 0
+        if not _DESIGN_REQUEST.search(first_line) or _INDUSTRY.search(message):
+            return 0
+        print(
+            "Blocked: a spec, plan or design review request needs an 'Industry:' line saying what "
+            "other companies or projects do for this problem, with at least one link to the source "
+            "(core rule 10; run research-prior-art). Add it and send again.",
+            file=sys.stderr,
+        )
+        return 2
     print(
         "Blocked: a ship review request needs a 'Principles check' section with one "
         "line per rule from references/tech-index.md that the change touches, each "

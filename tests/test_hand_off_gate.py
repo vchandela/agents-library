@@ -27,7 +27,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "scripts" / "review-request-check.py"
 FAKE_GH = ROOT / "tests" / "fixtures" / "bin"
 PR7, PR8 = "https://github.com/acme/shop/pull/7", "https://github.com/acme/api/pull/8"
-GOOD_REQUEST = "[ship topic] plan v1 round 1: review request\nPrinciples check:\n- reuse: scripts/lint-skills.py:27 holds."
+GOOD_REQUEST = ("[ship topic] plan v1 round 1: review request\nPrinciples check:\n- reuse: scripts/lint-skills.py:27 holds.\n"
+                "Industry: two vendors require the target on every call (https://example.com/mcp-server-docs).")
 
 
 def pr(ci="SUCCESS", unresolved=0, decision=None, head="h2", reviews=()):
@@ -312,6 +313,29 @@ class TodaysReviewRequestCheck(GateTest):
 
     def test_any_other_message_passes(self):
         self.assertEqual(self.rig([]).run(send("anyone", "hello"))[0], 0)
+
+
+class IndustryLine(GateTest):
+    """A spec, plan or design review request carries an Industry line with an outside link (core rule 10)."""
+
+    NO_INDUSTRY = "[ship topic] spec v1 round 1: review request\nPrinciples check:\n- reuse: scripts/lint-skills.py:27 holds."
+
+    def test_a_spec_request_with_no_industry_line_is_refused(self):
+        code, err = self.rig([]).run(send("review ag-k8s", self.NO_INDUSTRY))
+        self.assertEqual(code, 2)
+        self.assertIn("Industry", err)
+
+    def test_an_industry_line_with_no_link_is_refused(self):
+        code, _ = self.rig([]).run(send("review ag-k8s", self.NO_INDUSTRY + "\nIndustry: most vendors do this."))
+        self.assertEqual(code, 2)
+
+    def test_an_industry_line_with_a_link_passes(self):
+        msg = self.NO_INDUSTRY + "\nIndustry: two vendors require it (https://example.com/docs)."
+        self.assertEqual(self.rig([]).run(send("review ag-k8s", msg))[0], 0)
+
+    def test_a_pr_review_request_needs_no_industry_line(self):
+        msg = "[ship topic] PR round 2: review request\nPrinciples check:\n- reuse: scripts/lint-skills.py:27 holds."
+        self.assertEqual(self.rig([]).run(send("review ag-k8s", msg))[0], 0)
 
 
 class TheLog(GateTest):
