@@ -1,6 +1,6 @@
 ---
 name: improve-codebase
-description: "Use when the work is the repository's health rather than a feature: a red CI run that needs triage, flaky tests across the suite, dead or unused code, a flag or experiment platform full of stale entries, CI cost or a slow suite, a dependency or migration chore, or a tangled area to restructure so a typical change lands in one place (hidden links, special cases, shallow modules). Not for finding the cause of one failure; that is diagnose-bug. Not for reviewing a diff; that is review-pr. Not for a planned feature; that is implement-plan."
+description: "Use when the work is the repository's health rather than a feature: a red CI run that needs triage, flaky tests across the suite, dead or unused code, a flag or experiment platform full of stale entries, CI cost or a slow suite, a dependency or migration chore, a tangled area to restructure so a typical change lands in one place (hidden links, special cases, shallow modules), or tests to prune because they guard no behaviour (/prune-tests: tests of removed code, tests that can never fail, tests tied to the implementation, duplicates). Not for finding the cause of one failure; that is diagnose-bug. Not for reviewing a diff; that is review-pr. Not for a planned feature; that is implement-plan."
 ---
 
 # Improve a codebase
@@ -110,9 +110,26 @@ Also list every **special case**: an `if` for one value, a parameter for one cal
          - `history/undo.ts:30` has a special case for every undoable action.
 
 3. **Get the user's pick, then ship one fix per small PR.** The log is the diagnosis page. Each fix the user picks ships as its own small, reviewed PR, stacked when they depend on each other; never one sweeping refactor of the whole area, which nobody can review and which collides with everyone else's work.
-4. **Comments and tests, only if the user asks.** Remove comments that restate the code; keep the ones about something outside it (`// the proxy drops websockets, so we poll`). Last, because tests are the safety net: remove tests that repeat the implementation or cannot fail, and rewrite tests tied to internals to test behaviour.
+4. **Comments and tests, only if the user asks.** Remove comments that restate the code; keep the ones about something outside it (`// the proxy drops websockets, so we poll`). Last, because tests are the safety net: prune them with lane 8.
 
 **Done when** the decision log lists every problem under its fix, each shipped fix leaves fewer special cases than before and no import of something more volatile, and behaviour is unchanged apart from bugs the fix removed, shown by the suite before and after. Adapted from caldoai's untangle-codebase skill, with the whole-codebase single pass replaced by one reviewed PR per fix.
+
+## 8. Prune tests that guard no behaviour
+
+Ask the agent: "/prune-tests <path>", or "sweep <path> for tests that guard no behaviour". Keep a test only if it changes when the intended behaviour changes and fails only when that behaviour regresses. Prune a test that depends on one of these:
+
+- **The past.** It asserts removed code stays gone: a test that a removed feature is absent, or that a moved module is missing from its old path. Bringing the code back would be a decision, not a regression.
+- **Nothing.** No change to the code can make it fail. It tests the framework (a `<button>` renders, a click event fires), mocks the unit under test and asserts what the mock returns, or asserts what the type checker already guarantees.
+- **The implementation.** It changes whenever the code does, even when behaviour didn't. Its expected value is computed with the code's own logic (`expect(applyDiscount(100, 0.2)).toBe(100 - 100 * 0.2)`, where `toBe(80)` is the test), or it asserts private state, internal call order or which helper ran.
+- **Another test.** A second test already guards the same behaviour; keep one.
+
+How:
+1. **Prove each "can never fail" claim with a mutation.** Break the code the test names (`references/testing.md`, "Mutation check before done"). The test stays green, so the claim holds. If it goes red, keep it.
+2. **Rewrite where the test also covers behaviour someone relies on.** `expect(cart._items.length).toBe(1)` becomes `expect(cart.total()).toBe(book.price)`.
+3. **Delete production code that existed only for the pruned tests,** such as a `_resetCacheForTests()` export.
+4. **One PR per area.** Each deletion gets a one-line reason naming its kind (past, nothing, implementation or duplicate), and the suite runs green before and after. This lane is the one place a test may be deleted. "The check stays" still holds everywhere else: never delete a test to make a lane pass, and while fix mode is on (`scripts/fix-mode.py`), its hook refuses the edit.
+
+**Done when** every test left would fail on a regression and only on one, no test asserts code that no longer exists, no two tests guard the same behaviour, and no production code exists only for tests. Adapted from caldoai's prune-tests skill (MIT, https://github.com/caldoai/skills), with the mutation proof, one PR per area and the fix-mode boundary added.
 
 ## What to hand off
 
