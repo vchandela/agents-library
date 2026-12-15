@@ -55,7 +55,7 @@ Always loaded (`~/.claude/rules/tech-index.md`), so every rule below is in view 
 - Before a PR link reaches the user -> every comment thread on it, from a person, a bot or another agent, is fixed or declined, replied to and resolved on the exact head, checked by a thread count and reviews listing run in the same command as the hand-off (a review bot's review on that head included; if it has not reviewed yet, say so and recount when it does), and the title and description are reread against the final diff with nothing stale [handoff-protocol: gates]
 - Stacked PRs -> a native GitHub stack (POST /stacks, bottom first) before hand-off, never chained branches alone; each upper branch sits on the exact commits below; a merge commit carries nothing; run stack-merge-check.sh before every merge; lease only for a stack rebuilt onto a moved main [stacked-prs]
 - Before a deploy -> a rollback plan with a trigger, steps and time; define "working" as the two to four questions on-call will ask [shipping: before deploying]
-- After anyone else lands on main -> rebase and rerun the whole suite before pushing [shipping: several sessions]
+- After anyone else lands on main -> with a merge queue, nothing: the queue tests the combination, and you rebase only on a conflict; without one, rebase and rerun the whole suite before pushing [shipping: several sessions]
 - A change to connections, caching or concurrency -> burst production with tens of uncached requests and count status codes [shipping]
 - The first hour after a deploy -> health 200, no new error types, latency at baseline, main flow by hand, logs readable, rollback ready [shipping: first hour]
 
