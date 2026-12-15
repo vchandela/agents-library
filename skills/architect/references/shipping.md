@@ -35,6 +35,8 @@ Every query against a production datastore carries a strict time limit. Producti
 
 Failure this prevents: on 13 Nov an over-cap analysis ran about 30 minutes on the master login through the tunnel. Its open transaction held AccessShare locks on `sessions`, and the new orchestrator failed its startup `ALTER TABLE` four times, leaving production on mixed versions until the user ended the connections by hand. The user's words: "every production query especially for testing should have strict time limits ... we can't hang prod".
 
+- **Every PR checks its docs for staleness.** Before pushing, grep the repo's docs (README, AGENTS.md, CLAUDE.md, docs/, runbooks, prompt and skill files) for every name the change removes or changes: a function, an argument, a default, a flag, an env var. Fix each stale line in the same PR. `scripts/stale-docs-check.py` refuses a push that drops a name a doc still uses, unless a commit carries `Docs: <why it stays>` (user, 15 Dec 2026: "every PR we merge, should check if any docs are stale corresponding to the change"; k8s-mcp-server #81 made `grafana=` required while a parallel PR still gave it a default).
+
 ## Several sessions, one main branch
 
 - **Claim main before a push-bound full test run, and release it after the push,** in a repo without a merge queue. The others hold until "released". Two full runs were lost in one day to a session landing first and forcing a rebase and rerun.
