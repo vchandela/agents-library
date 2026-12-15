@@ -62,6 +62,28 @@ def transcript_path(rec):
 
 
 def transcript_age(rec):
+    """Seconds since the session's last assistant turn.
+
+    The file's mtime is not that: a compaction while idle, a recap and the harness's own
+    bookkeeping rows all rewrite the file with no turn, and on 15 Dec 2026 that flagged four
+    idle threads as stale six times in one evening. Only the tail is read, so a large
+    transcript costs the same as a small one."""
+    import datetime
+    try:
+        with open(transcript_path(rec), "rb") as f:
+            f.seek(0, os.SEEK_END)
+            f.seek(max(0, f.tell() - 2_000_000))  # 2 MB of tail holds hundreds of turns
+            lines = f.read().decode("utf-8", "replace").splitlines()
+    except OSError:
+        return None
+    for line in reversed(lines):
+        try:
+            r = json.loads(line)
+        except ValueError:
+            continue
+        if r.get("type") == "assistant" and r.get("timestamp"):
+            at = datetime.datetime.fromisoformat(r["timestamp"].replace("Z", "+00:00"))
+            return time.time() - at.timestamp()
     try:
         return time.time() - os.path.getmtime(transcript_path(rec))
     except OSError:
