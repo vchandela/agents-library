@@ -71,6 +71,7 @@ General rules (measure first, optimistic over pessimistic, errors never go silen
 | A process waits on people, webhooks or timers for days. | [Durable execution](long-running-work.md#durable-execution) |
 | An operation spans services and must finish or be undone. | [Saga](long-running-work.md#saga) |
 | Something must run at a set future time. | [Scheduled and delayed jobs](long-running-work.md#scheduled-and-delayed-jobs) |
+| A trigger starts work with nobody watching (a bot, a poller, a fix-on-failure run). | [Design questions for an automated task](long-running-work.md#design-questions-for-an-automated-task) |
 | Traffic spikes and the work can finish after the response. | [Queue as a buffer](queues-and-streams.md#queue-as-a-buffer) |
 
 ## Events and data flow

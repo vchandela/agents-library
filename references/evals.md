@@ -32,6 +32,7 @@ The same shape for other agents: a code review item is a merged PR, its answer k
 - The graded output goes inside clear delimiters, and any delimiter inside it is neutralised, so the output can't instruct the judge.
 - Parse the judge's last verdict line, not the first match.
 - A judge call that errors, times out or returns no verdict is unscored, never a pass.
+- No credit for what was not said. A vague or partly right answer to one question scores as not correct. The judge credits only what the output states, never an insight it could be read as implying. Example: "something in the network changed" earns no credit for naming the deleted security-group rule (Jane Street's `socratic-tutor`).
 - In a side-by-side comparison, randomise which output comes first, and grade each pair in both orders when the result is close.
 - A panel of several judges with a majority vote is worth it only when one judge's rates miss the bar; log every vote.
 

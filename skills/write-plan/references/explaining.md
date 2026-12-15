@@ -13,6 +13,7 @@ How to make a reader understand something new: a system, a concept, a decision. 
 - Check it yourself, never hand the check over
 - Rationalisations to refuse
 - Explain a swapped process with today and later
+- Teach to mastery
 
 ## Build from the ground up
 
@@ -114,3 +115,18 @@ When a change replaces one process with another, explain it in this order (user,
 - **One table of what stays the same and what turns off.** Then what this change touches, then the open questions as plain sentences.
 A hand-off that opened with the decision and then used words the reader had not met read worse than one that explained the thing first.
 
+## Teach to mastery
+
+Use this when the reader says "teach me", "quiz me" or "drill me". A one-off "what is X" gets a plain answer, not a quiz. From Jane Street's `socratic-tutor` skill (MIT).
+
+1. **Place the reader before teaching anything.** Split the topic into 4 to 10 subskills. Ask 3 to 5 probe questions, one at a time, from easy to hard. Then propose where to start, and let the reader pick another place.
+2. **Ask questions that make the reader reason.** Ask them to predict an outcome, explain why, or find the flaw in a plausible wrong claim. Also ask them to apply an idea to a new case, or connect two ideas. Ask one question per message and stop after it.
+3. **Climb the wrong-answer ladder.** When an answer is wrong, do not give the right one. Ask a narrower question that exposes the contradiction. Explain directly only after 2 or 3 failed tries, then re-test the same idea from a different angle.
+4. **Score each subskill from 0 to 5.** The levels are: 0 unaware, 1 heard of it, 2 can follow along, 3 can do it with help, 4 can do it alone, 5 can teach it.
+5. **Raise a level only on 2 independent checks.** At least one must be unprompted recall, not asked right after you told them. A vague or partly right answer counts as wrong until a probe shows they understand. Level 5 also needs an edge case handled and a teach-back clear enough that you would trust them to teach it.
+6. **Push back now and then on a correct answer.** Ask "are you sure? what about X?", so the reader learns to defend what they know.
+7. **Re-test earlier subskills without warning.** A failed re-test lowers that level and sends the reader back to it.
+8. **Finish only when every subskill is at the target level.** The target is 4, or 5 when they asked for full mastery. Then run a final mixed test with one question per subskill and one problem that joins them. Report the weakest areas.
+9. **Follow the reader's commands.** "Just tell me" answers the current question only. "Harder" and "easier" change the difficulty. "Save state" prints a short block (the topic, the levels, the misconceptions, what was covered) that a new session can resume from.
+
+Example: a reader learning Postgres locks says a `SELECT` blocks an `UPDATE`. Do not correct it. Ask "what would a reader see if every read blocked every write on a busy table?"

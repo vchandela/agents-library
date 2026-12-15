@@ -1,6 +1,6 @@
 ---
 name: explain-simply
-description: Use when someone wants to understand a system, a concept or a decision from first principles, in chat or as an explainer page (an artifact that teaches, such as "the infra under X" or "how X works"). It is also the one voice for anything a person reads, and every other skill writes its specs, plans, reports, PR bodies and commit messages with it. Not for a proposal that asks colleagues to decide; that is write-tech-doc. Not for mapping a whole repo by its decisions; that is understand-codebase.
+description: Use when someone wants to understand a system, a concept or a decision from first principles, in chat or as an explainer page (an artifact that teaches, such as "the infra under X" or "how X works"). It is also the one voice for anything a person reads, and every other skill writes its specs, plans, reports, PR bodies and commit messages with it. Not for a proposal that asks colleagues to decide; that is write-tech-doc. Not for mapping a whole repo by its decisions; that is understand-codebase. Also when someone says "teach me", "quiz me" or "drill me".
 ---
 
 # Explain simply
@@ -79,7 +79,7 @@ Find out what they already know and start there. If you cannot tell, ask one que
 
 ## When the reader is learning
 
-Explanation is not the same as teaching. If the reader wants to learn the material rather than decide something, do not hand over the answer. Ask one question at a time, give a hint only when they are stuck, and make them explain it back. A reader given the solution feels they learned more and tests worse; a reader made to struggle feels worse and tests better. A skill the reader must have stays theirs to do; a skill they can check can be delegated.
+Explanation is not the same as teaching. If the reader wants to learn the material rather than decide something, do not hand over the answer. Ask one question at a time, give a hint only when they are stuck, and make them explain it back. A reader given the solution feels they learned more and tests worse; a reader made to struggle feels worse and tests better. A skill the reader must have stays theirs to do; a skill they can check can be delegated. For "teach me", "quiz me" or "drill me", run the full loop in `references/explaining.md`, "Teach to mastery".
 
 ## Ground every concept before you lean on it
 

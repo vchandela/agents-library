@@ -61,6 +61,8 @@ Current models follow the system prompt closely, and aggressive wording makes th
 
 Every prompt states what done looks like and when to stop. That includes a search budget for lookups: one search is enough for a fact, a few for a comparison, and many only for a landscape. Without a stop rule an agent either quits after the first plausible answer or keeps searching after the answer is in hand.
 
+A completion criterion must be checkable and exhaustive. "Every changed model accounted for" can be checked and demands the full sweep; "understanding reached" is neither. A vague one invites premature completion: the agent ends the step early because later steps pull it on. Sharpen the criterion first. Hide the later steps only across a real context boundary, such as a sub-agent dispatch; steps listed further down the same prompt are still in view (Matt Pocock's `writing-for-agents`).
+
 ## Indirect prompts
 
 For work whose route is not known, give the agent the goal, the constraints and the evidence path, not a step script. A step script records the author's guesses about how the work goes, so the agent follows the guessed route past better evidence. The indirect prompt says what outcome is wanted, what must stay true, where the code, logs or files that settle it live, and what the agent may decide alone; the agent finds the way.

@@ -97,7 +97,7 @@ When asked, or when a manager asks for a plan, build the weekly record as `refer
 
 Pick at most two key deliverables a week and check all work against them every day. Keep the plan in `~/.claude/cos/week.md`. The review-day report, the check-ins, the intake levels, the on-plan count and the glue test are in `references/weekly-commitments.md`, "Weekly focus".
 
-On review day, also run agents-library's `scripts/memory-audit.py` and act on its three lists: merge near-duplicate memories into one, check memories nobody opened, fix or delete ones that point at something gone, and re-check each project or reference memory it lists as unchecked, then update its "Checked: <date>, <how>" line or delete it. Bring any change to a rule the user gave to the user first. Memory left unchecked drifts and duplicates; on 14 Dec 2026 the index had grown past what loads and held two copies of one rule.
+On review day, also run agents-library's `scripts/memory-audit.py` and act on its three lists: merge near-duplicate memories into one, check memories nobody opened, fix or delete ones that point at something gone, and re-check each project or reference memory it lists as unchecked, then update its "Checked: <date>, <how>" line or delete it. Bring any change to a rule the user gave to the user first. Memory left unchecked drifts and duplicates; on 14 Dec 2026 the index had grown past what loads and held two copies of one rule. Then run `analyze-agent-transcripts` on about 1 in 5 thread sessions, worst first. Trace each finding to one moment and propose a check or rule for it.
 
 ## Verify, never relay
 

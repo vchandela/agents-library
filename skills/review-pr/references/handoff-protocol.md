@@ -131,6 +131,8 @@ Decide at the end of a phase, never in the middle of one. Take the first that fi
 
 A handoff file goes in the OS temp directory, not the repo. It points at the spec, plan, commits and issues by path rather than restating them, names the skills the next session should load, and holds no secrets.
 
+A handoff file opens with the date and time it was written. Every claim in it was true then and may have moved since. The next session re-checks branches and PRs before acting on a claim, for example that a PR is "still open" (Matt Pocock's `handoff`).
+
 ## Several agents, one branch
 
 - **Claiming the branch before a push-bound run**, and the other rules for sharing one main branch: `references/shipping.md`, "Several sessions, one main branch".

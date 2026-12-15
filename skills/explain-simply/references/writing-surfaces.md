@@ -2,10 +2,11 @@
 
 Most rules are the same everywhere: plain words, one idea per sentence, the reason in the same sentence, a real example, no em dashes. What changes is the shape. Before you write, name the surface, then use its section below, so the first draft is the one the user sends (user, 1 Dec 2026: "it should be one shot").
 
-Two rules hold on every surface:
+Three rules hold on every surface:
 
 - **A colon starts a list, on new lines.** When a sentence ends with a colon, put what follows on new lines as bullets or numbers. Never run the items on inline after the colon. Example: "one thing so we're on the same page:" then three bullets, each on its own line.
 - **Each bullet is a full, short sentence.** Never a label, never a fragment.
+- **A summary of what someone said quotes them or paraphrases them closely.** Never credit them with an inference they did not state. Example: if Ankur wrote "the pool ran dry twice", do not write "Ankur thinks the pool is too small" (Jane Street's `socratic-tutor`).
 
 ## Chat with the user
 

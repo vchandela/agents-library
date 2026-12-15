@@ -105,6 +105,7 @@ Always loaded (`~/.claude/rules/tech-index.md`), so every rule below is in view 
 - A new raise or exit inside a loop a scheduler reruns from a cursor that moves only on success -> trace it to the top: the bad item fails the run only after the good ones are done, and a stuck run re-does only unfinished work, so neither what waits nor the cost per run grows while stuck [engineering-principles: errors never go silent]
 - Retries -> make the operation idempotent first, back off with jitter, fail permanent errors fast, never retry an undiagnosed failure [system-design/long-running-work]
 - Waits on people, webhooks or timers for days -> a durable workflow engine; activities need idempotency [system-design/long-running-work]
+- A trigger that starts work with nobody watching -> answer the five design questions (trigger, reads and writes, what it triggers, where a person comes back, what stops a double run); add triggers one at a time, throttled; cap loops before a person; a fix never triggers a fix [system-design/long-running-work: automated task]
 - An irreversible outside call -> write "in progress" first, "done" after; on retry ask the provider; pass an idempotency key [system-design/long-running-work: side effects]
 - A job queue -> managed queue (SQS) by default; Postgres SKIP LOCKED for modest volume; not Kafka [system-design/queues-and-streams]
 - Consuming messages -> commit after the durable effect, handler safe to run twice, dead-letter after a few tries and watch it [system-design/queues-and-streams]

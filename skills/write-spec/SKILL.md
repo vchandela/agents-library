@@ -102,7 +102,7 @@ Up to 3 pages for the working spec, tight and complete. The short page the team 
 
 - Open with the core flow in a diagram, not a compressed summary of unexplained terms.
 - Cluster related material: options, tradeoffs and recommendation in one table.
-- Define a term in a parenthetical where first used. No shorthand. When two words compete for one concept, pick one and list the losers: `Order` (avoid: purchase, transaction). When the user's word contradicts the code, say so and ask which is right.
+- Define a term in a parenthetical where first used. No shorthand. When two words compete for one concept, pick one and list the losers: `Order` (avoid: purchase, transaction). When the user's word contradicts the code, say so and ask which is right. When the repo keeps a glossary, add the term the moment it settles, not at the end (`setup-repo`, "Keep one glossary").
 - Collapse supporting detail.
 - Diagrams over prose in every section, not just the opening: lifecycle as a state diagram, error cases as a flow, open items as left-versus-right cards.
 - No dense paragraphs, including in table cells. Use bullets, lists or small tables, as "Bullets, not walls" in `references/respect-human-attention.md` says. Before publishing, find every paragraph over three sentences and split it.
@@ -110,6 +110,7 @@ Up to 3 pages for the working spec, tight and complete. The short page the team 
 - Every number (limit, timeout, cap, wait, rate) carries its source or reason beside it, or goes ("No magic numbers" in `references/engineering-principles.md`).
 - Every new field, function or setting name reads right the first time, with nothing a newcomer must decode ("Names a newcomer reads right the first time" in the same file).
 - Before publishing, run a verification pass over every claim, and read it once for placeholders, sections that contradict each other, and any requirement that could be read two ways. Cut anything not needed.
+- **Before hand-off, map every interview answer to its spec line.** List each answer the user gave beside the spec line that holds it. An answer with no line is a gap. Watch three kinds that drafting softens: ordering guarantees, negative requirements ("never post twice") and numeric defaults. Example: "retry at most 3 times" became "retries a few times". From Matt Pocock's `grill-with-docs` notes.
 - **Every section earns its place.** Keep a section only if the reader decides something from it or builds from it. Cut one that restates the request, a pick already made, or another section. Example: an "Ambition" section that repeated the agreed cost, the chosen design and the real-world test, all stated elsewhere, drew "useless section".
 - **Simplicity pass, before publishing and after every review round.** For each mechanism, name the simplest alternative and why it loses. If it doesn't lose, switch. When fixes keep stacking on one mechanism, replace it ("Question the mechanism" in `references/engineering-principles.md`). Then run the "Self-review before anyone sees a design" sweep in the same file.
 - Real diagrams (Mermaid) and real tables, not monospace text blocks.
