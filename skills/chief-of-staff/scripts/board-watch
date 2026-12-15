@@ -90,8 +90,15 @@ def main(argv: list[str] | None = None) -> int:
         try:
             new = read(ref)
         except (subprocess.SubprocessError, ValueError, KeyError, TypeError) as e:
-            lines.append(f"{ref}: unreadable ({type(e).__name__})") if ref in state else None
+            # One failed read is usually a slow API (acli timed out on three tickets in a row on
+            # 15 Dec while the next read took 2 s), so it waits a round; a second failure in a
+            # row is reported, which still surfaces a real outage within one round.
+            fails = state.setdefault("_unreadable", {})
+            fails[ref] = fails.get(ref, 0) + 1
+            if ref in state and fails[ref] >= 2:
+                lines.append(f"{ref}: unreadable twice in a row ({type(e).__name__})")
             continue
+        state.setdefault("_unreadable", {}).pop(ref, None)
         if ref in state and (moved := diff(state[ref], new)):
             lines.append(f"{ref}: " + "; ".join(moved))
         state[ref] = new

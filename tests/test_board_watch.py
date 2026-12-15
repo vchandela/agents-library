@@ -115,6 +115,18 @@ class BoardWatch(unittest.TestCase):
         rig.run()
         self.assertEqual(rig.run(), (0, ""))
 
+    def test_one_failed_read_waits_a_round_and_a_second_is_reported(self):
+        rig = Rig()
+        rig.run()
+        rig.ticket_file.write_text("not json")
+        self.assertEqual(rig.run(), (0, ""))
+        code, out = rig.run()
+        self.assertIn("unreadable twice in a row", out)
+        rig.set(pr(), ticket())
+        self.assertEqual(rig.run(), (0, ""))
+        rig.ticket_file.write_text("not json")
+        self.assertEqual(rig.run(), (0, ""))
+
 
 if __name__ == "__main__":
     unittest.main()
