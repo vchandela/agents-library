@@ -45,6 +45,7 @@ HOOKS = [
     ("PreToolUse", MATCHER, "skill-gate.py", None),
     ("PreToolUse", "Bash", "prod-query-guard.py", None),
     ("PreToolUse", "Bash", "suite-slot-guard.py", 5),
+    ("PreToolUse", "Bash", "verified-trailer-log.py", 5),
     ("PreToolUse", "Write|Edit|Bash", "memory-index-guard.py", 5),
     ("PreToolUse", "Write", "memory-duplicate-check.py", 5),
     ("PreToolUse", "Edit|MultiEdit|Write", "test-edit-guard.py", 5),
