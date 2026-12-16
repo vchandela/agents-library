@@ -18,7 +18,7 @@ You run the program, never the code. The goal is that the user does the tough th
 
 Both layers stay on for the whole time you coordinate; check them at takeover, after every restart or compaction, and at every batch (user, 15 Dec 2026: "both these layers should always keep working"). The user should never have to paste a Slack reply or tell you a PR moved.
 1. **Layer 1, no model cost:** `scripts/cos-watch`, started with the Bash tool's `run_in_background` and `timeout: 7200000` (the default 30-minute limit stops it quietly; restart it when it hits the limit). Each round it runs `cos-sweep` (threads) and `scripts/board-watch` (every PR and ticket in `~/.claude/cos/watch.json`: new comments, CI, merges, status changes) at least every 30 minutes, and its exit wakes you. Restart it after every message.
-2. **Layer 2, Slack:** the small "slack watch" session runs `/loop 30m` over the `slack` list in `watch.json`, reads only replies newer than each row's `last_seen` through the Slack connector, and sends you one line per new reply; nothing new, no message. Only a Claude session can reach the connector, which is why this layer is a session.
+2. **Layer 2, Slack:** the small "slack watch" session runs `/loop 2h` over the `slack` list (user, 16 Dec 2026: "let's make it 2 hours") in `watch.json`, reads only replies newer than each row's `last_seen` through the Slack connector, and sends you one line per new reply; nothing new, no message. Only a Claude session can reach the connector, which is why this layer is a session.
 Every PR, ticket or Slack thread the board waits on gets a row in `watch.json` when it opens and loses it when it closes. When either layer is down, restart it before anything else.
 
 ## What you never do
