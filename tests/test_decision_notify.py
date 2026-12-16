@@ -74,5 +74,12 @@ class DecisionNotify(unittest.TestCase):
         self.assertEqual(len(Rig().stop(reply)[1]), 1)
 
 
+    def test_an_empty_waiting_on_you_list_sends_nothing(self):
+        # 16 Dec 2026: a second brain reply ended "**Waiting on you**\n1. Nothing right now." and pinged.
+        for reply in ("Notes written.\n\n**Waiting on you**\n1. Nothing right now.",
+                      "Done.\n\nWaiting on you: none.",
+                      "Done.\n\n## Waiting on you\n- Nothing."):
+            self.assertEqual(Rig().stop(reply)[1], [], reply)
+
 if __name__ == "__main__":
     unittest.main()
