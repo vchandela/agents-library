@@ -39,6 +39,8 @@ Several agent sessions on one machine share its cores and test database. A lock 
 - **Give an end-of-response hook the same runner and log.** Some agents run the suite from a hook after every response. That hook must use the same test runner and log as every other run. Otherwise its cost is invisible to the cache and the log, and repeated work looks free. Cancel the run still going when a newer push supersedes it. CI calls this cancel-in-progress.
 - **No fallbacks.** The selection is a pure function of the changed paths. A pure function's answer depends only on its inputs, so the same paths always choose the same tests. An unclassified file fails a test, so someone adds its row. A fallback that quietly runs everything burns the machine. A fallback that quietly runs nothing ships the bug.
 
+**In hosted CI** (many machines, not one laptop), two moves come before buying hardware. Fill shards by each test's recorded time, not by file count, so every shard ends together (Ramp's playbook: 10 shards at about 150 s each). And profile the suite like product code: per-process setup built once (one app's route table was 18% of test CPU), one DELETE to reset the test database instead of TRUNCATE (2 ms against 45 ms), tracing exporters switched off in tests (one held each process open about 10 s). Measure before and after the same way. Catalog of company CI playbooks: https://starsling.dev/ci-playbooks (Glass, "How we made our CI 3x faster", 7 Dec 2026, via Yonas Beshawred).
+
 ## A gate run is a gate of eligibility
 
 The one full run on a final head is only as useful as the head's eligibility. Before it starts, confirm three things.
