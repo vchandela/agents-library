@@ -51,6 +51,8 @@ Current models follow the system prompt closely, and aggressive wording makes th
 - It is already terse, so "be concise" can cut what the reader needs. Say what the short version must keep.
 - Contradictions hurt it more than older models. It takes words literally and echoes the conflict back.
 
+**The codebase teaches first.** An agent copies the patterns it reads, so when you correct an agent's change, find the code it imitated (a suppressed lint, an old helper, a bad example) and fix that before writing a new instruction. For an anti-pattern, write the lint rule, run it across the whole repo, let agents fix every existing violation, then enforce it in CI; old code left under suppressions keeps teaching the pattern (Grok Build, "Reinvent the SDLC around superintelligence", 14 Dec 2026).
+
 ## Evidence and missing evidence
 
 - **Ask for it empirically, in those words.** "Be empirical" and "prove it empirically" in a brief turn a plausible answer into a run, a query or a test whose output is quoted (poteto, X, 30 Nov 2026). Put them where the agent decides something it could check, such as a root cause, a speedup or a claim that a fix works.
