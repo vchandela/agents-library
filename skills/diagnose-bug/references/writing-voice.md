@@ -26,6 +26,8 @@
 - Tables and diagrams instead of paragraphs, wherever they carry the same content.
 - For a doc or post longer than a page, propose three or four structures before any prose (inverted pyramid, narrative, problem then solution), each a one-line outline per section plus what the reader should know by its end, and let the author pick (Felix Rieseberg, "The slop machine is a great editor", 4 Dec 2026).
 - Each section answers a question the title raises. Before drafting, read only the section titles in order; if they do not tell the story on their own, restructure first (Boundary, AI That Works episode 20, "Using AI for Writing", 10 Nov 2026).
+- State one claim near the top that someone could argue with. A subject lets the piece drift; a claim makes it persuade (Addy Osmani, "Good writing, with or without an agent", 8 Dec 2026).
+- End when the thought is complete: return to one concrete point and stop, with no closing list of things to remember (same source).
 
 ## Machine tells
 
@@ -45,6 +47,8 @@ Detectors and readers catch the shape of a page before its words.
 ## Before sending
 
 Cut the second draft to the first minus about 10%: every hedge that adds nothing, every "very", every sentence that only announces the next one. Then give it to a fresh session that did not help write it, as a first reader: where did it get lost, what does it think the piece claims, which paragraph would it skip. Fix those, then send (same source).
+
+Two tests for every paragraph and pair of sentences (Addy Osmani, same essay). The copy-paste test: could this paragraph sit in someone else's piece on the same topic? Then it is fluff; keep the number, the story or the counter-argument only this author has. The wedge test: two short sentences side by side read like an argument; put "because", "although" or "so" between them, and if no word fits honestly, there is no argument to make. Rewriting is reorganising, not smoothing: after a cut, put back the example or the picture that gave the text its life.
 
 Delete a closing "anything else?". Delete any "by the way" aside. Delete any hedge that adds no information, but keep one that carries real uncertainty: deleting it fakes confidence. Replace any idiom ("circle back", "on the same page") with the literal action. Then read only the first and last lines. If they do not say what happened and what to do next, rewrite them.
 
