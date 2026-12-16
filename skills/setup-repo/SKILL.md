@@ -32,6 +32,7 @@ Only the layers that apply. A layer whose trigger is absent is skipped, not forc
 | 5 | more than one agent works in the repo | One source for every rule, read the same way by every agent (section 3). |
 | 6 | the repo holds text a model runs (workflow or system prompts, skills, tool descriptions) | A router row that sends anyone changing those files to a copy of `references/agent-prompts.md`, and its checklist in the review rules. |
 | 7 | a reviewer reads the repo's PRs | A `REVIEW.md` brief, and `review-evals/incidents/` and `review-evals/clean/` with a template case. |
+| 8 | the repo has a language a language server covers | A code intelligence plugin per language, installed at user level, so agents find symbols and types instead of grepping: `pyright-lsp` for Python (with `npm install -g pyright`), `gopls-lsp` for Go, `typescript-lsp` for TypeScript, all in the `claude-plugins-official` marketplace. The plugin needs its language server binary on PATH; check with `which`. Anthropic calls these among the highest-value additions for a multi-language codebase ("How Claude Code works in large codebases", 14 May 2026). |
 This skill also names `references/engineering-principles.md`, `references/respect-human-attention.md`, `references/testing.md`, `references/verification.md`, `references/visuals.md`, `references/review-evals.md`, `references/ci-baseline.md`, so every reference it needs is one level from this file.
 
 **Layer 7, in practice.** `REVIEW.md` at the root is the reviewer's brief: what failure looks like in this area, paths to skip, the evidence format, and pointers into the repo's own docs, never copies of them.
@@ -74,7 +75,7 @@ Every agent reads plain files with its own tools. That is the one mechanism they
 
 **A rule that must never slip is a hook or a check, not a line here.** Instruction files are guidance a model may skip, most often late in a long session or after a compaction. So a must-hold rule (a production query's time limit, a hand-off gate) becomes a blocking hook or a CI check, and the instruction file names it in one line. Keep the root file near 200 lines, each skill under 20,000 characters, and the must-hold lines near the top. `references/adherence.md` has the evidence and says which file each kind of rule belongs in. On a new laptop, run agents-library's `scripts/setup`, so the shared rules, the hooks and the single memory folder (`autoMemoryDirectory`) match on every machine.
 
-**The size test covers bytes, not only lines.** Codex stops reading once the instruction files from the root to its working folder total 32 KiB (`project_doc_max_bytes`) and drops the rest without a warning. Fail the test above about 28 KiB, and above the agreed line budget.
+**The size test covers bytes, not only lines.** Codex stops reading once the instruction files from the root to its working folder total 32 KiB (`project_doc_max_bytes`) and drops the rest without a warning. Fail the test above about 28 KiB, and above the agreed line budget. When the root file is over, split it by area: each area's rules move to a nested instruction file in that folder, and the root keeps the map and the gotchas that hold everywhere (same source).
 
 ## 4. The conventions themselves
 
