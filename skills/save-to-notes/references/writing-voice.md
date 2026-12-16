@@ -25,6 +25,7 @@
 - Facts with links. Numbers with their source and the window they cover.
 - Tables and diagrams instead of paragraphs, wherever they carry the same content.
 - For a doc or post longer than a page, propose three or four structures before any prose (inverted pyramid, narrative, problem then solution), each a one-line outline per section plus what the reader should know by its end, and let the author pick (Felix Rieseberg, "The slop machine is a great editor", 4 Dec 2026).
+- Each section answers a question the title raises. Before drafting, read only the section titles in order; if they do not tell the story on their own, restructure first (Boundary, AI That Works episode 20, "Using AI for Writing", 10 Nov 2026).
 
 ## Machine tells
 
