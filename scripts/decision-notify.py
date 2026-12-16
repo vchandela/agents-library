@@ -22,7 +22,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-TAG = re.compile(r"waiting on you|needs you|ready for your (review|merge|approval)", re.IGNORECASE)
+TAG = re.compile(r"waiting on you\b|needs you\b|ready for your (review|merge|approval)", re.IGNORECASE)
 SAFETY_NET = re.compile(
     r"waiting for you|your yes|waits? (on|for) your|do you want|want me to|should i\b|\bA or B\b"
     r"|please (hold|merge|review|run|approve|queue)",

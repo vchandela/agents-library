@@ -81,5 +81,10 @@ class DecisionNotify(unittest.TestCase):
                       "Done.\n\n## Waiting on you\n- Nothing."):
             self.assertEqual(Rig().stop(reply)[1], [], reply)
 
+    def test_a_reminder_of_an_earlier_ask_sends_nothing(self):
+        # 16 Dec 2026: a peer-woken turn ended "I'm waiting on your answers to questions 1 to 6 above."
+        # and pinged again for an ask already sent. A new ask carries the "Waiting on you" list.
+        self.assertEqual(Rig().stop("Nothing changes. I'm waiting on your answers to questions 1 to 6 above.")[1], [])
+
 if __name__ == "__main__":
     unittest.main()
