@@ -48,3 +48,5 @@ No runner script ships with this reference. A script can stage the worktree and 
 ## What an incident adds
 
 An incident review asks which layer should have caught the failure. The answer is a case here when a review should have caught it, a test when the suite should have, and a hook when a person or an agent should have been stopped before acting. One incident lands one of the three in the same flow, as the handoff protocol's "Every finding" says.
+
+A review rule written from an incident gets attacked before it is kept: a separate agent, given the rule, writes a change that has the incident's defect but tries to slip past it. Keep the rule when the reviewer still catches that change; rewrite it when it does not (Uber, "The Infinite Improbability of Factory Engineering", PortCon, Dec 2026).
