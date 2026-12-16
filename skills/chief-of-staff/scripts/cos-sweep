@@ -346,8 +346,10 @@ def main():
         # only when the registry entry is newer than the thread's last turn.
         # A "shell" status means a background command is still running, and
         # its completion notice wakes the thread, so only a plain idle counts.
+        # A "watch" thread (a /loop over a list, like the Slack watch) takes a turn
+        # on every tick by design, so its wait is always older than its last turn.
         if (status == "idle" and not reviewer and wait
-                and stage not in ("parked", "merged") and age is not None
+                and stage not in ("parked", "merged", "watch") and age is not None
                 and age > args.idle_minutes * 60
                 and registry_time(t) < time.time() - age):
             acts.append(

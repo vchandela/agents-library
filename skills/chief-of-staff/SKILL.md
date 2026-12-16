@@ -42,7 +42,7 @@ The registry is one file, written only by you: `~/.claude/cos/threads.json`. Rea
  "next": "fold round 3 findings", "updated": "2026-10-16T16:30"}
 ```
 
-Stages: `spec`, `plan`, `pr`, `merged`, `blocked`, `idle`, `parked`. A thread the user calls low priority, or one waiting on a discussion, is `parked`, with the reason.
+Stages: `spec`, `plan`, `pr`, `merged`, `blocked`, `idle`, `parked`, and `watch` for a session that runs a `/loop` over a list (the sweep skips its stale-wait check). A thread the user calls low priority, or one waiting on a discussion, is `parked`, with the reason.
 
 ## Taking over (first run)
 1. Write your own address (from ListAgents or `/status`) on the first line of `~/.claude/cos/coordinator` and your name, as ListAgents shows it, on the second. Every `/code-ship` flow messages you there only when something is actionable (code-ship's "With a coordinator"); remove the file when you stop coordinating. Start the motion-sweep watcher (`references/motion-sweep.md`).
