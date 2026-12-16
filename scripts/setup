@@ -54,7 +54,6 @@ HOOKS = [
     ("PreToolUse", "SendMessage", "review-request-check.py", 10),
     ("Stop", None, "review-request-check.py", 10),
     ("Stop", None, "quiet-turn-log.py", 5),
-    ("Stop", None, "decision-notify.py", 10),
     ("Stop", None, "plain-words-check.py", 5),
     ("Stop", None, "pr-links-check.py", 5),
     ("SessionStart", "compact", "session-rules.py", None),
