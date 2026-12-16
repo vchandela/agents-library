@@ -28,6 +28,9 @@ SAFETY_NET = re.compile(
     r"|please (hold|merge|review|run|approve|queue)",
     re.IGNORECASE,
 )
+# "Nothing needs you right now" is a status line, not an ask; it pinged the user twice on 16 Dec 2026.
+# A tag counts only when no negating word sits earlier in its own clause.
+NEGATION = re.compile(r"\b(nothing|no one|nobody|not|never|no longer)\b|n't\b", re.IGNORECASE)
 LOG = Path.home() / ".claude" / "logs" / "decision-notify.jsonl"
 
 
@@ -42,11 +45,19 @@ def session_name(session_id: str) -> str:
     return ""
 
 
+def asked(pattern: re.Pattern[str], reply: str) -> bool:
+    for match in pattern.finditer(reply):
+        clause = re.split(r"[.;:!?\n]", reply[: match.start()])[-1]
+        if not NEGATION.search(clause):
+            return True
+    return False
+
+
 def classify(reply: str) -> str | None:
-    if TAG.search(reply):
+    if asked(TAG, reply):
         return "tag"
     last = reply.strip().splitlines()[-1] if reply.strip() else ""
-    if SAFETY_NET.search(reply) or last.rstrip(" *_`").endswith("?"):
+    if asked(SAFETY_NET, reply) or last.rstrip(" *_`").endswith("?"):
         return "safety net"
     return None
 

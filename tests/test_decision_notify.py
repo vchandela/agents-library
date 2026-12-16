@@ -62,6 +62,17 @@ class DecisionNotify(unittest.TestCase):
     def test_a_question_inside_the_reply_but_not_at_the_end_sends_nothing(self):
         self.assertEqual(Rig().stop("Why did it fail? The cache key was stale. Fixed in abc123.")[1], [])
 
+    def test_a_negated_tag_sends_nothing(self):
+        # 16 Dec 2026: "Nothing needs you right now." pinged the user twice.
+        for reply in ("Nothing needs you right now. The check is green.",
+                      "No one is waiting on you; the thread fixes it.",
+                      "This does not need you."):
+            self.assertEqual(Rig().stop(reply)[1], [], reply)
+
+    def test_a_real_list_after_a_negated_line_still_notifies(self):
+        reply = "Nothing needs you for the deploy.\n\n**Waiting on you**\n1. Merge #12?"
+        self.assertEqual(len(Rig().stop(reply)[1]), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
