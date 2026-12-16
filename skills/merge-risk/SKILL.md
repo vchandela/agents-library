@@ -49,6 +49,10 @@ Weights: impact and verification double, rollback cost one and a half, alignment
 
 **Log only until the grade has earned trust.** The script's `MODE` is `log`: the grade is shown and recorded, and the user merges every PR as before. `scripts/merge-risk.py outcomes` checks each logged PR 14 days after it merged: a revert or a person's change request on a PR graded low is a miss, and a later fix PR naming it is listed to check. Auto-merge of low, eligible PRs is considered only after 100 have settled with zero misses (Intercom's pilot size; no public source gives a number), and only with the user's yes. Intercom ran a 100-PR pilot before trusting AI approval; Warp still merges every agent PR by hand.
 
+**Backtest before you wait.** Grade the last few months of merged PRs from their diffs alone, hold a share back, and compare with what happened to each: a revert, an incident, a fix-forward. That gives the miss rate in days instead of months of logging; the forward log then confirms it (Anthropic, "Our PRs doubled every 45 days", 8 Dec 2026, replayed last year's PRs before going live).
+
+**Some paths always go to a person, whatever the grade:** money and billing, user data, security, login and credentials, compliance. They are never eligible for auto-merge (same source).
+
 The grade is a decision aid, not a guarantee. A high grade with all evidence present can still merge after the person accepts the risk; a low grade never skips the review of the diff.
 
 ## 4. The output

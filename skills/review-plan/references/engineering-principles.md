@@ -134,6 +134,8 @@ The user said it plainly after catching two of these: "please think of things li
 
 **The deletion test.** Imagine deleting the module. If the complexity vanishes, it was a pass-through: inline it. If it reappears across its callers, it earns its place.
 
+- **Redesign a risky area instead of reviewing it harder.** When an area keeps needing careful review (a startup path, a payment path), cut it to the fewest pieces that can fail and contain the rest, so a change there is safe by shape. Anthropic cut the Claude Code CLI's startup path to its minimum so a crash there stays contained ("Our PRs doubled every 45 days", 8 Dec 2026).
+
 ## Prompt or deterministic check
 
 An agent's behaviour can be shaped two ways: an instruction in its prompt, or a deterministic check in code (a script, a validator, a schema, a test, a guard on the route) that runs every time and gives the same answer every time. Both are fine. Pick by what a miss costs.
