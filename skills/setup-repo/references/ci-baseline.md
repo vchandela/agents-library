@@ -49,6 +49,7 @@ Fix the errors to zero. Do not leave a baseline or a ratchet: a permanent count 
 
 - `uv sync --frozen`; then `ruff check`, `pyright`, `pytest`.
 - Cache the dependency installer and the browser binaries. A 5-second job that waits 10 minutes for a machine is a 10-minute job.
+- Measure what the cache itself costs: the restore and save steps against the job's own time. A whole cache downloaded at the start and uploaded at the end can take longer than the job; a toolchain that loads only what it needs (Bazel, a Turbo remote cache) avoids that. Keep the job's logic in a script the repo can run and test, not in workflow YAML (Hugo Santos, Namespace, on The Geek Narrator, Dec 2026).
 - Time each step, then ask an agent to split the last N runs into waiting, setup and running. Fix the largest slice first; the tests are often not the problem.
 - Pin actions by SHA. One required gate job, not a dozen status checks.
 - Every PR or on demand: see the section below.
