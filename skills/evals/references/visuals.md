@@ -192,6 +192,7 @@ A page is for scanning, and a long one puts the reader off before they start. Ke
 - Show the corrected path beside or directly after the failing path.
 - One example teaches one failure. Split unrelated failures.
 - A diagram is not a compressed list of unexplained labels.
+- **In a doc, the picture holds names and arrows, and the words go under it, once.** When text sits below the diagram (a numbered gap list, bullets, a decision table), the diagram keeps only what the eye needs: a box name plus at most a few words, short arrow labels, and numbered markers that point to the text. No sentences, figures or explanations inside the picture, and no caption repeating the legend. Failure this prevents: on 16 Dec 2026 an Arc doc's diagrams carried full sentences, goals and numbers that the bullets below repeated (user: "only what's most important should be in diagram and explanations or points can be below the diagram").
 - Arrows bend at right angles, never diagonally. Two arrows never share a line or a point on a box. An arrow does not pass behind a box that is not one of its ends.
 - An arrow's label sits beside the line with a visible gap, never on top of it.
 - The legend is a strip below the diagram, never inside it, and a caption says what each colour means.
