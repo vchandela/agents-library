@@ -73,6 +73,8 @@ Every prompt states what done looks like and when to stop. That includes a searc
 
 A completion criterion must be checkable and exhaustive. "Every changed model accounted for" can be checked and demands the full sweep; "understanding reached" is neither. A vague one invites premature completion: the agent ends the step early because later steps pull it on. Sharpen the criterion first. Hide the later steps only across a real context boundary, such as a sub-agent dispatch; steps listed further down the same prompt are still in view (Matt Pocock's `writing-for-agents`).
 
+Show the agent its real limits as it works: the elapsed time against the time limit, and a token or cost budget sized from past runs, never a guessed small one. Opus 5.5 paces itself and runs more work in parallel when it can see the clock; a budget of 6,000 tokens for 12 tickets resolved 41% of them, against 100% at 40,000 (Lance Martin, "Unhobbling agent harnesses", claude.dev, 8 Dec 2026). In an unattended run, give the agent a way to report a problem it cannot fix (a missing file, a broken credential, a tool that fails silently), so the run says it instead of guessing around it.
+
 ## Indirect prompts
 
 For work whose route is not known, give the agent the goal, the constraints and the evidence path, not a step script. A step script records the author's guesses about how the work goes, so the agent follows the guessed route past better evidence. The indirect prompt says what outcome is wanted, what must stay true, where the code, logs or files that settle it live, and what the agent may decide alone; the agent finds the way.
