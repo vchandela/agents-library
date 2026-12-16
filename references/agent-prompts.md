@@ -8,6 +8,7 @@ How to write text that a model runs as instructions: a workflow step's prompt, a
 - Firm words only for real limits
 - What each model needs
 - Evidence and missing evidence
+- Words that name a property
 - Outcome, success and when to stop
 - Indirect prompts
 - Scope and what the agent may do alone
@@ -57,6 +58,14 @@ Current models follow the system prompt closely, and aggressive wording makes th
 - **No claims about anything the agent has not opened.** Not code, not a dashboard, not a ticket. Anthropic's line: "Never speculate about code you have not opened."
 - **Look across sources the task did not name.** Opus 5.5 starts acting quickly. A triage that read only the alert misses the engineer's message in the thread.
 - **Every number counts what its sentence says.** Requests, queries and log lines are different counts. One triage reported one slow request when there were two, because one request ran two queries.
+
+## Words that name a property
+
+A precise word asks for a whole property in one phrase; you can only ask for what you can name (poteto, X, 3 Dec 2026). Use the word in the brief:
+- **graceful degradation:** when a helper fails, the main path still works, slower (engineering principles; Artemis's warm pool is "an optimisation, never a dependency").
+- **liveness, deadlock freedom, linearizability:** something good eventually happens; nothing waits forever; concurrent operations read as if they ran one at a time (system design, concurrency; state each as a property test).
+- **vacuously true:** a check that passes because nothing was checked, such as a grader whose file is missing.
+- **optimistic UI, perceived latency, progressive disclosure, information scent:** show the result before the server confirms it; make waiting feel short; detail on demand; links that say where they lead (the UI quality reference).
 
 ## Outcome, success and when to stop
 

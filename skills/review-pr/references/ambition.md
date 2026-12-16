@@ -47,6 +47,8 @@ The same work in less time: run independent parts in parallel, time-box an attem
 Specific, hard goals beat "do your best". So:
 
 - Start from "this is solvable, how?" Do not call a hard thing impossible before you have tried it.
+- **Divide an estimate by 30 before you accept it.** Three months becomes three days. Then list what blocks that date, and sort each item: a real constraint (start it today), an assumed one (a step that exists because building used to be slow; try without it) or a missing check (build it first). Example: a quarter-long SSO project became two weeks of security review plus tests against real IdP sandboxes (Addy Osmani, "Your Ambition is your Agent's Bottleneck", 2 Dec 2026).
+- **Log what failed in an impossible list.** When an agent fails at a task, write it in the repo's or the coordinator's impossible list (the coordinator's is `~/.claude/cos/impossible.md`) with the task, the prompt, the context and the check that failed. Rerun the list when a new model ships, with a better input and a better check; many "impossible" tasks were underspecified (same source).
 - Find an existence proof when one exists, and show it to the user: someone has done this, here is how.
 - Make failure cheap before you try. Call it an experiment, time-box it (one branch, one weekend), and decide first what a failed result is worth. Trying hard is not the same as trying well: aim at something concrete and neutral, watch what happened without judging it, and log it.
 - Believing is not claiming. Report what you tried, what happened and what you could not check. A failed attempt reported plainly is a valid result. Never present one as a success.
