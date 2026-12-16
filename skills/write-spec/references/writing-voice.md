@@ -24,6 +24,7 @@
 - One idea per section.
 - Facts with links. Numbers with their source and the window they cover.
 - Tables and diagrams instead of paragraphs, wherever they carry the same content.
+- For a doc or post longer than a page, propose three or four structures before any prose (inverted pyramid, narrative, problem then solution), each a one-line outline per section plus what the reader should know by its end, and let the author pick (Felix Rieseberg, "The slop machine is a great editor", 4 Dec 2026).
 
 ## Machine tells
 
@@ -41,6 +42,8 @@ Detectors and readers catch the shape of a page before its words.
 - **Check it.** Run the human-voice linter on the text (`python3 skills/human-voice/scripts/detect_ai_prose.py --register business --no-config <file>` from a clone of the repo), and fix every flagged shape. A clean score is only a floor. Statistical detectors such as Pangram still flag model-written text, so the overview, goals and asks of a doc the author sends must be in the author's own words (`references/respect-human-attention.md`).
 
 ## Before sending
+
+Cut the second draft to the first minus about 10%: every hedge that adds nothing, every "very", every sentence that only announces the next one. Then give it to a fresh session that did not help write it, as a first reader: where did it get lost, what does it think the piece claims, which paragraph would it skip. Fix those, then send (same source).
 
 Delete a closing "anything else?". Delete any "by the way" aside. Delete any hedge that adds no information, but keep one that carries real uncertainty: deleting it fakes confidence. Replace any idiom ("circle back", "on the same page") with the literal action. Then read only the first and last lines. If they do not say what happened and what to do next, rewrite them.
 
