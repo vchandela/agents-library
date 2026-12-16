@@ -124,6 +124,8 @@ Every line in a prompt and every step in a harness encodes an assumption about w
 
 To test one instruction, take the session prompt it misdirected and run it twice from the same repository snapshot and model, once with the instruction and once with only it removed or fixed; compare task quality, tool calls, tokens, runtime and cost, and keep it only if it helped. An instruction earns its place by moving a real run, not by reading well.
 
+To audit a whole body of agent-facing text (a CLAUDE.md, skills, rules, prompt files), sort every claim into one of three groups: it restates code (delete it), a lint, type, test or hook could enforce it (build that, then delete the prose), or it is a judgment call no check can catch (keep it, short). List first and change nothing; then move the enforceable rules into checks, and run the with-and-without test above only on the text the sort keeps and doubts. A failure that keeps coming back becomes a check, never more prose. The full method, with a blinded three-arm test, is poteto's prompt (https://x.com/poteto/status/2128595523787431957, 4 Dec 2026). A repo's workflow prompts get the same sort: a fact code can compute moves into the script at the step that holds it.
+
 ## Checklist for one prompt
 
 Copy it and tick it for each prompt you write or review. A yes is good.

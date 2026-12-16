@@ -4,3 +4,5 @@ On review day, also group `~/.claude/logs/papercuts.jsonl` by cause: a papercut 
 
 Count three meters for the week and put them in the review (Addy Osmani, "Your Ambition is your Agent's Bottleneck", 2 Dec 2026): the revert rate of the week's merged PRs (`gh search prs --author @me --merged` against reverts naming them), the time from a finding's evidence to the user's decision on it, and the share of experiments that missed their target and were stopped on time. A rising revert rate means checks are behind the work: build the missing check before taking more work. Then rerun `~/.claude/cos/impossible.md` after any new model release.
 
+Sort agents-library's agent-facing text (skills and references) by the audit in `references/agent-prompts.md`, "After a model upgrade": list and sort only, no paid runs, and bring the delete and enforce lists to the user. Two follow-ups wait on that sort (user, 16 Dec 2026): extend the memory read log to references and skills, so the sort can name files no session opens; and raise one ticket under the user to run the same sort on Artemis's workflow prompts.
+
