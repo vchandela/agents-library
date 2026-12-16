@@ -29,7 +29,7 @@ Check: the three lines exist and the user has seen them.
 - No system yet: write the tokens first, before any component, in one file the app already loads, with a one-line comment per role. One spacing scale, one type ratio in whole pixels, 3 or 4 neutral text colours, one accent, 2 or 3 radii, light and dark. Take the ranges from the Taste table in `references/ui-quality.md`.
 - A redesign lists the routes, nav labels, form field names, ids that scripts or analytics read, and legal copy before the first edit, and diffs them after. Any change to one needs the user's yes.
 - A redesign names its theme source in the brief: the product's own tokens or a named reference, with a screenshot of each. The user confirms it before the first edit; a theme flip after the build costs a full round.
-- Look at two or three products that do this same task well. Note what each does for the task, not for its brand.
+- Look at two or three products that do this same task well. Note what each does for the task, not for its brand. Measure a reference rather than eyeball it: its fonts, type scale, palette, spacing, radii and motion as four to twelve role-named values, plus a Feels / Rules / Avoid header; Ibelick's `extract-taste` skill (https://github.com/ibelick/skills, MIT) does this with a script. It is inspiration for an original design, never a copy of a proprietary interface or its fonts.
 - Sketch the first screen as a text wireframe, and ask whether the same request for a different product would produce it. Change the parts that would repeat.
 
 Check: every colour, size and radius in the diff is a token.
