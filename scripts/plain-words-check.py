@@ -37,6 +37,9 @@ _TICKET = re.compile(r"\b[A-Z][A-Z0-9]+-\d+\b")
 # The ask itself is a label: "Waiting on you:" or "**Waiting on you:**". A sentence that only names
 # the list ("the 'Waiting on you' list") is not an ask; the hook sent back its own changelog note once.
 _WAITING = re.compile(r"waiting on you\W{0,4}:", re.IGNORECASE)
+# An empty list ("Waiting on you:\n1. Nothing right now.") is noise: core rule 4 says no list when
+# nothing waits (user, 16 Dec 2026: "why are threads reply with these useless lines?").
+_EMPTY = re.compile(r"^[\s*#:_\-\d.)]*(nothing|none|n/a)\b", re.IGNORECASE)
 _CODE = re.compile(r"```.*?```|`[^`\n]*`|https?://\S+", re.DOTALL)
 
 
@@ -56,6 +59,8 @@ def problems(reply: str) -> list[str]:
     found = _WAITING.search(reply)
     if not found:
         return []
+    if _EMPTY.match(reply[found.end():]):
+        return ["the list is empty"]
     section = _CODE.sub(" ", reply[found.start():])
     known = known_terms()
     out: list[str] = []
@@ -83,6 +88,10 @@ def main() -> int:
     found = problems(str(event.get("last_assistant_message") or ""))
     if not found:
         return 0
+    if found == ["the list is empty"]:
+        print("Nothing waits on the user, so delete the whole 'Waiting on you' list and its \"all picks\" line "
+              "(core rule 4), then end the turn.", file=sys.stderr)
+        return 2
     print("Your 'Waiting on you' list leans on words the user may not know: " + "; ".join(found[:8]) +
           ". Rewrite those items in plain words (say what the thing is and does), then end the turn.",
           file=sys.stderr)

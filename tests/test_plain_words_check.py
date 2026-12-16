@@ -68,3 +68,13 @@ class PlainWordsInTheAsk(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_an_empty_waiting_list_is_sent_back():
+    from importlib import util
+    import pathlib
+    spec = util.spec_from_file_location("pwc", pathlib.Path(__file__).parents[1] / "scripts" / "plain-words-check.py")
+    mod = util.module_from_spec(spec); spec.loader.exec_module(mod)
+    reply = 'Done.\n\nWaiting on you:\n1. Nothing right now.\n\nOr reply "all picks" to take every pick above (there are none).'
+    assert mod.problems(reply) == ["the list is empty"]
+    assert mod.problems("Waiting on you:\n1. Merge the egress PR, because it unblocks the deploy.") == []
