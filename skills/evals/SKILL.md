@@ -34,6 +34,7 @@ No grader, metric or synthetic case before a person has read real outputs.
 
 One item is one input, its answer key, and everything frozen with it. The full format is in `references/evals.md`.
 
+- **For a reviewer or a checker, mine items from history**: changes that introduced a bug later fixed or reverted (the fix is the answer key), plus about as many healthy changes. Score recall on the first and noise on the second (comments per healthy change, and how many of those were important), count a bug caught only when most of three repeats flag it, and aim for at least 20 bug items before comparing versions. Claude Code's `/eval-builder` does exactly this for `/code-review` and its `REVIEW.md` rules, holding a third back once there are 20 (https://code.claude.com/docs/en/eval-builder).
 - **The answer key comes from the world, never from a model's output**: a confirmed root cause at ticket close, the commit that fixed the bug, a database state, a policy document. An answer key a model wrote grades the model against itself.
 - **Freeze the item as it was at time T**: the input as first seen, with everything written after T stripped (later replies, the fix, the close reason); the tool results the agent saw; the version of every context file (prompt, runbook page, repo commit). What can't be rebuilt is recorded as such.
 - **Three traps, each with its check:**

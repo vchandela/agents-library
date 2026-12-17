@@ -15,6 +15,10 @@ An unobserved production system cannot answer "what happened to this request". T
 - Put the outcome in a field, not in the severity. Emit one event per request at info, carrying status and error, on success and on failure. Error severity is for the process being unhealthy, not for one failed request, or every 4xx reads as an outage.
 - Never log secrets, tokens, passwords, full card numbers, or personal data the privacy policy does not allow. Log the identifier, not the content.
 
+## Legible to the agent that fixes it
+
+An agent hill-climbs only on a clean signal. Every number it reads should trace to code you own: each database query reports its name and rows scanned against rows returned, so a bad query shows itself, and memory sits in structures you defined rather than in a dependency's cache or a garbage collector's schedule. Let the agent add whatever telemetry it found missing on each pass, rather than only after an outage. In one launch, the first guess blamed the service's own cache, finer profiling found a copy of the document on every keystroke, and copy-on-write cut one document from about 3 GB to 180 MB (claude.dev, "Using a chaos loop to harden the Claude Docs launch", 17 Nov 2026). When choosing a stack or a library, weigh how easily its cost can be measured.
+
 ## Traces are complementary, not a substitute
 
 - OTel is transport. "OpenTelemetry is a delivery mechanism." It does not choose what to log, and it adds no business context.
