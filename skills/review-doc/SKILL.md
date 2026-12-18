@@ -62,7 +62,9 @@ Each round is a new session with this brief:
 
 Number the files in order (copy edit, flow, round 2, round 3...), so each round can read the ones before it.
 
-**Keep going until a round returns clean.** Later rounds find real errors, not just polish. In one run, round 4 found that a timing in the doc measured the wrong event. It also found that a fallback rule would have left issues with no owner, because the vendor's docs say an unassigned issue never returns to the round-robin queue. Both turned up only after three earlier rounds.
+**Set a word budget before round 2, and recount after every round.** Each fix answers a reviewer's question by adding a sentence, so the doc grows back past the cut. In one run, eleven rounds took a page from 3,815 words to 5,580 (up 46%), after round 1 had cut it 10.7%. Hold each round to net zero: when a fix adds a sentence, cut one elsewhere, or move build-level detail (test mechanics, rule internals, pass-bar definitions) into a collapsed toggle or a linked page. Stop and ask the owner when the counts stop falling for three rounds, because the reviewers are now writing the spec, not reviewing the doc.
+
+**Keep going until a round returns clean, or the budget rule above says stop.** Later rounds find real errors, not just polish. In one run, round 4 found that a timing in the doc measured the wrong event. It also found that a fallback rule would have left issues with no owner, because the vendor's docs say an unassigned issue never returns to the round-robin queue. Both turned up only after three earlier rounds.
 
 ## 4. When a finding changes the design
 
