@@ -58,6 +58,7 @@ Cowork on the desktop skips symlinked rules, so there use a copy and refresh it 
 |---|---|
 | `understand-codebase` | What a repo decided, and what it gave up |
 | `research-prior-art` | How others already solved it |
+| `socratic-tutor` | Teaches a topic to mastery by asking, not telling (Jane Street's skill, MIT) |
 | `extract-insights` | Mines a talk or article for what is worth keeping |
 | `save-to-notes` | Files it into a Zettelkasten vault, after you approve |
 
@@ -85,6 +86,7 @@ Cowork on the desktop skips symlinked rules, so there use a copy and refresh it 
 | Skill | Does |
 |---|---|
 | `write-tech-doc` | A proposal for colleagues who read critically |
+| `review-doc` | Final review of a doc: a copy edit that cuts about 10%, a flow check, then fresh cold readers round after round until one comes back clean |
 | `write-blog` | A shipped system becomes a published post |
 | `explain-simply` | First principles, no hand waving; also explainer pages |
 | `make-slides` | A deck whose titles alone tell the story, each slide a claim and its evidence, checked on every thumbnail |
