@@ -103,4 +103,4 @@ back to the loop.
 
 ## Provenance
 
-Copied verbatim from Jane Street's `agent_skills` repo, `socratic-tutor/SKILL.md` (https://github.com/janestreet/agent_skills/tree/master/socratic-tutor), on 18 Dec 2026, under the MIT License in `LICENSE.md` beside this file. Only change: the quotes around the `name` value were removed, for this repo's skill linter. A condensed version also lives in explain-simply's "Teach to mastery" section.
+Copied verbatim from Jane Street's `agent_skills` repo, `socratic-tutor/SKILL.md` (https://github.com/janestreet/agent_skills/tree/master/socratic-tutor), on 18 Dec 2026, under the MIT License in `LICENSE.md` beside this file. Only change: the quotes around the `name` value were removed, for this repo's skill linter. explain-simply sends "teach me", "quiz me" and "drill me" here.

@@ -32,7 +32,7 @@ Do not cluster artificially. If there are two, write two. If there are fourteen,
 
 **Portable models.** Frameworks that work outside this context. Two or three sentences each. Only if genuinely transferable.
 
-**Numbers.** Every concrete figure or named study. Terse. Note any number missing its context.
+**Numbers.** Every concrete figure or named study. One line each, with its unit, its source and its window. Note any number missing its context.
 
 **Action delta.** What would a rational person do differently? Concrete. "Think differently about X" does not count. If nothing, say nothing.
 

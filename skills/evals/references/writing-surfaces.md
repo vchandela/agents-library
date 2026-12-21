@@ -6,7 +6,7 @@ Three rules hold on every surface:
 
 - **A colon starts a list, on new lines.** When a sentence ends with a colon, put what follows on new lines as bullets or numbers. Never run the items on inline after the colon. Example: "one thing so we're on the same page:" then three bullets, each on its own line.
 - **Each bullet is a full, short sentence.** Never a label, never a fragment.
-- **A summary of what someone said quotes them or paraphrases them closely.** Never credit them with an inference they did not state. Example: if Ankur wrote "the pool ran dry twice", do not write "Ankur thinks the pool is too small" (Jane Street's `socratic-tutor`).
+- **A summary of what someone said quotes them or paraphrases them closely.** Never credit them with an inference they did not state. Example: if a teammate wrote "the pool ran dry twice", do not write "they think the pool is too small" (Jane Street's `socratic-tutor`).
 
 ## Chat with the user
 
@@ -23,7 +23,7 @@ The user reads this in a terminal, in between other work.
   3. **Risk and cost:** "what if I'm wrong?" in one or two lines, then the size in lines and which rule or callers it changes.
   4. **Pick:** your choice with one reason.
   5. **Question:** one yes/no question.
-  Merge and dedupe instead of cutting: every fact, check and picture stays, said once. With several decisions, send the first, end with "say next", and wait. When the user says they did not understand, never resend the list: go back to the first one in this shape. Example (ag-proxy, 2 Dec 2026): three questions in one message with "refresh ticket", "5xx" and "shared cause" got "I still didn't understand"; one question in this shape, with a library-card analogy for the login and a 03:00 case where OpenAI answers an error and the job pages, got "1. yes". The user asked for this shape in every personal chat ("always use this kind of explanations for personal chats with me"), then on 2 Dec asked to club the seven parts into four or five, "concise while not removing info or visualizations".
+  Merge and dedupe instead of cutting: every fact, check and picture stays, said once. With several decisions, send the first, end with "say next", and wait. When the user says they did not understand, never resend the list: go back to the first one in this shape. Example (one proxy design, 2 Dec 2026): three questions in one message with "refresh ticket", "5xx" and "shared cause" got "I still didn't understand"; one question in this shape, with a library-card analogy for the login and a 03:00 case where OpenAI answers an error and the job pages, got "1. yes". The user asked for this shape in every personal chat ("always use this kind of explanations for personal chats with me"), then on 2 Dec asked to club the seven parts into four or five, "concise while not removing info or visualizations".
 
 ## Slack drafts the user will send
 
@@ -38,7 +38,7 @@ The user's own Slack messages are the model. They read like a teammate talking, 
 - **Close with one plain line and a question or a clear ask.** "does this work for you?", "A follow-up ticket for both would be great."
 - **Warm, never stiff.** Own a change of mind plainly ("some context on the back and forth :sweat_smile:"). Credit the reader where it fits ("You know the token side much better than I do."). One emoji at most.
 - **Links inline, in brackets after the claim.** No link dumps at the end.
-- Hand it over in a plain code block, one line per paragraph or bullet, and end with "Rewrite this in your own words before sending." (`references/writing-voice.md`).
+- Hand it over in a plain code block, one line per paragraph or bullet, and end with "Rewrite this in your own words before sending."
 
 To copy the shape from a real one, read two or three of the user's own recent replies first.
 

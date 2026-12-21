@@ -17,7 +17,7 @@ Then pick the deck type, because every size and density rule below takes its val
 | | Speaking deck | Reading deck |
 |---|---|---|
 | Used for | You present it live | People read it alone, or it is sent ahead |
-| Per slide | One idea, one figure, labels of four words or fewer, no sentences | Self-contained, up to six lines, tables allowed |
+| Per slide | One idea, one figure, labels within the box-label cap in `references/visuals.md`, "Diagram quality", no sentences | Self-contained, up to six lines, tables allowed |
 | Title | 1 to 3 words naming the point; the claim is said aloud and opens the notes | A full-sentence claim, at most two lines |
 | Text size | Box text 14 pt, labels 12 pt, nothing smaller | 14 pt or more |
 | What you will say | Speaker notes | On the slide, in full sentences |
@@ -71,7 +71,7 @@ The reference is the user's house deck, linked in their notes or memory. Copy it
 
 ## 6. Slide tells
 
-No accent line under a title, no coloured bars or stripes along an edge or a card, no icon-plus-heading-plus-one-line cards repeated on every slide. The machine-tells pass in explain-simply applies on slides too, and "Brief leaking into the output" is the slide-specific one: no "Option A", template name or brief note left on a slide.
+No accent line under a title, no coloured bars or stripes along an edge or a card, no icon-plus-heading-plus-one-line cards repeated on every slide. The machine-tells pass in `references/machine-tells.md` applies on slides too, and "Brief leaking into the output" is the slide-specific one: no "Option A", template name or brief note left on a slide.
 
 ## 7. Build it in Google Slides
 
@@ -105,7 +105,7 @@ Run `references/preview.md` with the slide thumbnails as the render (`pages.getT
 |---|---|
 | "Shrink the font a little and it fits" | Split the slide. A slide that needs smaller text holds two points, and it fails the glance test at the back of the room. |
 | "Three equal boxes look tidy" | Size each item by its weight. Equal boxes tell the audience the items matter equally, and the grid is a known generated-slide tell. |
-| "It is only a short line at the bottom" | Short lines are where terse sentences hide (explain-simply, "Never write a terse sentence"). |
+| "It is only a short line at the bottom" | Short lines are where terse sentences hide (explain-simply, "First rule: simple sentences, never terse"). |
 | "I only changed one slide, so I only need to look at that one" | Look at every slide. One layout edit moves things nobody touched, and only the thumbnail shows it. |
 | "Every slide needs a picture" | Every content slide needs evidence. A picture that proves nothing lowers understanding. |
 

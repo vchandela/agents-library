@@ -13,7 +13,6 @@ How to make a reader understand something new: a system, a concept, a decision. 
 - Check it yourself, never hand the check over
 - Rationalisations to refuse
 - Explain a swapped process with today and later
-- Teach to mastery
 
 ## Build from the ground up
 
@@ -70,7 +69,7 @@ Each of these was tried on a real reader and worked where prose had not. Pick th
 - **Compare capabilities in one table.** Things side by side as columns, one row per capability, ✅ or ❌ with a short qualifier and the evidence (`file:line` or the config key) in the cell.
 - **For "what happens when...", use a named scenario and a row-by-row table.** Set one concrete scene with real-looking names ("you ask for branch X; the pool has p3e7a1 and p9c2d0, both on master"). Put the options as columns and the moments as rows ("building X", "X succeeds", "X fails", "only one left"), each cell a concrete outcome, then end with a two-line trade-off.
 - **Explain a job by its inputs, then give its laptop equivalent.** For anything that runs (a CI job, a script, a teardown), name the two or three things it needs and what each one decides, then say "it's the same as running `<command>` on your laptop", then say in one sentence what goes wrong today. Example that landed first time: "A teardown job needs two things: a copy of the app's code, because the delete script lives there (any recent copy works, and master is always there), and the name of the environment to delete, given separately as `BUILD_ID=a4c842`. It's the same as checking out master and running `BUILD_ID=a4c842 make teardown`. Today the job tries to get its copy from the run's branch, which is deleted once the PR merges, so it stops before it starts." Before that, "the id alone can't replace the branch because the job checks out code for the script" was marked as needing easier words.
-- **Pick the device per concept, pragmatically.** A bare table of rules (precedence orders, naming schemes, which values a runner forwards) often goes over a reader's head. No single fix is mandatory: choose whatever makes this concept land with the least translation. Options: facts in order followed by a timestamped run of the real system (a named branch, a build number, the id it gets, the URL it hits, what breaks); a short analogy when the reader knows the analogue well and it needs no vocabulary of its own; a diagram; an A vs B table. Reject an analogy that grows its own cast (hotel rooms, desks, couriers) the reader must map back. Failures this prevents: a build-id table the reader said "went over my head", then a hotel metaphor for it that he called "too convoluted".
+- **Pick the device per concept, pragmatically.** A bare table of rules (precedence orders, naming schemes, which values a runner forwards) often goes over a reader's head. No single fix is mandatory: choose whatever makes this concept land with the least translation. Options: facts in order followed by a timestamped run of the real system (a named branch, a build number, the id it gets, the URL it hits, what breaks); a short analogy within `references/core.md` rule 3; a diagram; an A vs B table. Reject an analogy that grows its own cast (hotel rooms, desks, couriers) the reader must map back. Failures this prevents: a build-id table the reader said "went over my head", then a hotel metaphor for it that he called "too convoluted".
 
 ## From research to the doc others read
 
@@ -99,7 +98,7 @@ Run every check the reader would want, in the same turn, before you write (user,
 | The excuse | What to do |
 |---|---|
 | "They said it was too verbose, so I cut it" | Explain it more simply. Too verbose means simplify, never drop. |
-| "The diagram speaks for itself" | Annotate every arrow and box. It does not. |
+| "The diagram speaks for itself" | It does not. Number every box and arrow and explain each in the key under the diagram. |
 | "These numbers read fine as a sentence" | Three or more numbers that compare or make a whole are a chart. Render two or three forms and keep the clearest. |
 | "One overview picture covers it faster than steps" | For a reader new to it, walk it step by step. Boxes joined by arrows are a recap, not the explanation. |
 | "A summary at the top helps them orient" | Only if every word in it is already defined. Otherwise it goes at the end. |
@@ -115,19 +114,3 @@ When a change replaces one process with another, explain it in this order (user,
 - **One real example, today next to later.** Walk two real open items through both processes as numbered steps, so the reader sees what changes.
 - **One table of what stays the same and what turns off.** Then what this change touches, then the open questions as plain sentences.
 A hand-off that opened with the decision and then used words the reader had not met read worse than one that explained the thing first.
-
-## Teach to mastery
-
-Use this when the reader says "teach me", "quiz me" or "drill me". A one-off "what is X" gets a plain answer, not a quiz. From Jane Street's `socratic-tutor` skill (MIT).
-
-1. **Place the reader before teaching anything.** Split the topic into 4 to 10 subskills. Ask 3 to 5 probe questions, one at a time, from easy to hard. Then propose where to start, and let the reader pick another place.
-2. **Ask questions that make the reader reason.** Ask them to predict an outcome, explain why, or find the flaw in a plausible wrong claim. Also ask them to apply an idea to a new case, or connect two ideas. Ask one question per message and stop after it.
-3. **Climb the wrong-answer ladder.** When an answer is wrong, do not give the right one. Ask a narrower question that exposes the contradiction. Explain directly only after 2 or 3 failed tries, then re-test the same idea from a different angle.
-4. **Score each subskill from 0 to 5.** The levels are: 0 unaware, 1 heard of it, 2 can follow along, 3 can do it with help, 4 can do it alone, 5 can teach it.
-5. **Raise a level only on 2 independent checks.** At least one must be unprompted recall, not asked right after you told them. A vague or partly right answer counts as wrong until a probe shows they understand. Level 5 also needs an edge case handled and a teach-back clear enough that you would trust them to teach it.
-6. **Push back now and then on a correct answer.** Ask "are you sure? what about X?", so the reader learns to defend what they know.
-7. **Re-test earlier subskills without warning.** A failed re-test lowers that level and sends the reader back to it.
-8. **Finish only when every subskill is at the target level.** The target is 4, or 5 when they asked for full mastery. Then run a final mixed test with one question per subskill and one problem that joins them. Report the weakest areas.
-9. **Follow the reader's commands.** "Just tell me" answers the current question only. "Harder" and "easier" change the difficulty. "Save state" prints a short block (the topic, the levels, the misconceptions, what was covered) that a new session can resume from.
-
-Example: a reader learning Postgres locks says a `SELECT` blocks an `UPDATE`. Do not correct it. Ask "what would a reader see if every read blocked every write on a busy table?"
