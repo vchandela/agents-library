@@ -47,11 +47,11 @@ The coordinator picks the model and effort for each session and helper by its ta
 | A search, a lookup, reading a file or a page | Haiku |
 | Building from an approved plan, a small fix | Sonnet 5.5 high |
 | A spec and its research, a review, hard debugging | Opus 5.5 medium |
-| The advisor session | Fable 5.2 medium |
+| A second opinion | a subagent with model `fable` (Fable 5.1) |
 
 Anthropic runs this split (an Opus lead with Sonnet helpers beat Opus alone by 90%). A session can't switch itself: the user runs `/model` and `/effort` in its tab, or the coordinator restarts it.
 
-**The advisor.** One session on Fable 5.2 medium advises; it never writes code, reviews or approves. Threads the coordinator names (mainly Sonnet and stuck ones) message it at three moments: before committing to an approach, when the same error comes back, and before calling work done. Send the goal, the state file path, the `Settled decisions:` line and one question. Advice is a hypothesis (core rule 6); a clash goes to the reviewer. From Anthropic's advisor strategy (9 Apr 2026); a session because Claude Code's `/advisor` ends 5 Jan 2027 (user, 21 Dec 2026).
+**A second opinion.** Any thread may launch a fresh subagent with model `fable` (Fable 5.1): before committing to an approach, when the same error comes back, or before calling work done. Its brief is blind: the question, the options stated neutrally, the `Settled decisions:` line and links to the evidence, never the thread's own pick, because a model leans toward the answer it is shown (Sharma et al., 2023). It answers with a verdict, its confidence, its evidence and the best case against itself (core rule 6). No shared advisor session (user, 21 Dec 2026).
 
 ## Starting
 
