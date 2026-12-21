@@ -52,6 +52,7 @@ HOOKS = [
     ("PreToolUse", "Edit|MultiEdit|Write", "test-edit-guard.py", 5),
     ("PostToolUse", "Read", "memory-read-log.py", 5),
     ("PreToolUse", "SendMessage", "review-request-check.py", 10),
+    ("PreToolUse", "Agent|SendMessage", "settled-decisions-check.py", 5),
     ("Stop", None, "review-request-check.py", 10),
     ("Stop", None, "quiet-turn-log.py", 5),
     ("Stop", None, "plain-words-check.py", 5),

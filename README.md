@@ -33,6 +33,8 @@ To see what actually loaded, count the launches in the transcripts:
 
 To make review requests carry a principles check, add a `PreToolUse` hook on `SendMessage` that runs `python3 <clone>/scripts/review-request-check.py`. It blocks a `[ship ...] review request` without a "Principles check" section that cites a `file:line`.
 
+To make every brief to a helper or a reviewer carry the user's settled decisions, add a `PreToolUse` hook on `Agent|SendMessage` that runs `python3 <clone>/scripts/settled-decisions-check.py`. It blocks a brief or a `[ship ...] review request` without a "Settled decisions:" line (`references/agent-prompts.md`).
+
 Cowork on the desktop skips symlinked rules, so there use a copy and refresh it whenever `core.md` changes. If the rule does not come back after a compaction, a `SessionStart` hook with the `compact` matcher that prints the file does the same job.
 
 ## What is in here

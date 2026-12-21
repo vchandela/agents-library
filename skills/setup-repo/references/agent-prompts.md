@@ -101,6 +101,8 @@ Each brief carries an objective, an output format, the tools and sources to use,
 
 A worker running in parallel can't ask the user anything. So when its work must be checked, the brief carries the check itself: the command, the request or the replay that proves the change, settled with the user before the fan-out. Make each worker's last line machine-readable, such as `PR: <url>` or `PR: none — <reason>`, so the coordinator can collect results without reading prose. Source: Claude Code's built-in `/batch`.
 
+**Settled decisions travel with every brief.** A brief to a fresh helper or a reviewer carries a "Settled decisions:" line, with every decision the user has already made for this work copied from the state file, or "Settled decisions: none". The helper designs within them. When a new need clashes with one, it looks for a design that keeps both, and asks the user only when none does. A helper that does not know a decision was made will re-pick it. On 21 Dec 2026 a thread overturned the user's settled choice twice in one afternoon, because its briefs to a research agent and to its reviewer did not name it. The hook `scripts/settled-decisions-check.py` refuses an Agent brief or a ship review request without the line; lookup agents (search, docs, a web page) and forks pass.
+
 ## Review and finder prompts
 
 - **Ask for every finding, then filter in a separate pass.** Opus 5 reads "report only high-severity issues" literally and reports less. Have it list everything with a severity, then a second pass (or the reader) filters.
