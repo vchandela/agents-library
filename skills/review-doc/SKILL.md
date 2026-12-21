@@ -56,7 +56,7 @@ Each round is a new session with this brief:
 - the diagram scripts and rendered images to check the doc against;
 - the earlier rounds' files, with "don't re-raise a point unless the page still has it";
 - the evidence folder, with "check a claim there before calling it unsupported";
-- severity: **blocker** (a broken cross-reference, a contradiction inside the doc or between the doc and a diagram, a design hole a reviewer would stop on, a claim with no visible basis) and **should fix** (a term used before it's explained, a sentence over about 30 words, an unclear "it", a fact said twice, an open question with no link to the body);
+- severity: **blocker** (a broken cross-reference, a contradiction inside the doc or between the doc and a diagram, a design hole a reviewer would stop on, a claim with no visible basis) and **should fix** (a term used before it's explained, a sentence over about 30 words, an unclear "it", a fact said twice, an open question with no link to the body, a diagram box over about 8 words, or a flow, comparison or who-does-what told in prose where a picture or table would carry it);
 - no taste-level nits;
 - output: a numbered review file with the same find-and-replace table, and a summary under 150 words that says "clean" when nothing is a blocker or should-fix.
 
