@@ -37,7 +37,7 @@ When the user wants it exhaustive, or a handful of companies matter most, run th
 ## 3. Merge by idea, count organisations
 
 - Merge by idea, not by URL. The same idea under two names is one idea. A repost, a summary site or a vendor quoting its customer counts once.
-- Give each idea an authority badge from the number of independent organisations using it, plus its strongest evidence tag. The rubric is in `references/research-sources.md`.
+- Give each idea an authority badge from the number of independent tier 1 organisations using it (frontier labs, market leaders, teams with strong research or engineering), plus its strongest evidence tag. A niche startup is context only and never carries a recommendation. The rubric is in `references/research-sources.md`.
 - Ask before writing: what did we find and not use? What did the slices disagree on?
 - Treat what you found as inspiration, not the answer. After the count, reason from the problem to your own conclusion and say where it differs from the field and why; the most common pattern is a candidate, never the verdict (a practitioner's post, Dec 2026: "assume everything is false ... get to your own conclusions").
 - Sort every idea and gap Now, Later or Drop per `references/judgement.md`. Send one follow-up round, only for gaps that block a Now decision, then stop; a second round needs the user's yes.

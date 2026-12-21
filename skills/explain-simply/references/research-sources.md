@@ -120,7 +120,14 @@ Write a table to <scratchpad>/research/factcheck-<files>.md and reply with only 
 
 ## Authority score
 
-Count the independent organisations, products or papers that use an idea. One organisation counts once, however many posts it wrote. Show the dots and the count as the badge, and put the names in a tooltip.
+**Weigh sources by standing before you count them** (user, 21 Dec 2026: "we should always look at the top players and the top market, or people whose research papers are very strong or the engineering team is very strong"). Sources come in two tiers:
+
+- **Tier 1:** the frontier labs (Anthropic, OpenAI, Google and DeepMind, Meta); companies with a sustainable share of the market in question (for a support agent, the support platforms most of that market runs on); and teams with strong peer-reviewed research or a strong published engineering record (for agents, for example Replit or Cursor).
+- **Context only:** a niche startup or a site with no market share. It can suggest an idea to test, but it never carries a recommendation, and it never counts toward the badge on its own.
+
+Search tier 1 first, for every question. Every recommendation names its tier 1 basis, and when there is none the report says so plainly. Failure this prevents: on 21 Dec a design finding about agent confidence rested on niche support vendors alone; the labs' and Replit's evidence came in only after the user asked.
+
+Then count the independent tier 1 organisations, products or papers that use an idea. One organisation counts once, however many posts it wrote. Show the dots and the count as the badge, and put the names in a tooltip.
 
 | Dots | Count | Reads as |
 |---|---|---|
