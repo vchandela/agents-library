@@ -80,3 +80,4 @@ Say which parts you could not work out. A confident account with silent gaps is 
 
 Each decision names the alternative rejected and the cost accepted, and names the source that records its why with a date, or says "no record". The diagram matches what the code does rather than what the docs claim, and the unknowns are listed. Every why source is dated, quoted and named, and the sources you could not get are listed. Every identifier and path you cite was grepped once more before you finished.
 
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

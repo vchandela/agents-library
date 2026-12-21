@@ -37,3 +37,5 @@ Write the message with the `explain-simply` skill and keep only the final text.
 Each commit does one thing, each leaves the repo working, and each message would still make sense to someone reading it in a year.
 
 Before handing it over, run the full suite once on the exact tree being pushed (the fast tier while building, `references/testing.md`); a green run earlier proves only that earlier tree. Confirm the base branch rather than assuming main. Never delete a branch, worktree or uncommitted file the user did not ask to delete.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

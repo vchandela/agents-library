@@ -47,3 +47,5 @@ Be Bayesian about what converts. A finding from the list above is a strong prior
 ## Check
 
 Show only the first screen to someone who has never seen the product. Can they say what it is, who it is for, and what to do next, in their own words? If not, the page has not been fixed yet.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

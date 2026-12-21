@@ -126,3 +126,5 @@ Every cell of the state grid was worked. Each of the five families ran or names
 why it was skipped, in the verdict's "Not covered" line. Every finding has its
 request or `file:line` and its evidence, in the fixed shape. The verdict block
 is filled, and "Ready" is backed by a rollback plan or a blocking list.
+
+The references above also point to these, so read them in full too: `references/preview.md`.

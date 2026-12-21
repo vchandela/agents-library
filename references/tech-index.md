@@ -87,7 +87,7 @@ Always loaded (`~/.claude/rules/tech-index.md`), so every rule below is in view 
 - Guarding data -> let the database do it with keys, NOT NULL, UNIQUE, CHECK, foreign keys; never key on names or emails; money as integer cents [system-design/storage: constraints]
 - Someone may need to prove what happened -> store each change as its own row [system-design/storage: keep the history]
 - Data grows forever, reads hit recent rows -> partition by time, drop whole partitions [system-design/storage: age out]
-- An index -> one per column a main endpoint filters or sorts on; read the query plan first [system-design/storage: indexes]
+- An index -> add one when the query plan of a main query shows a scan or sort that it removes (user, 21 Dec 2026) [system-design/storage: indexes, performance-backend]
 - Should I estimate? -> only at a real fork; one tuned Postgres node takes about 10k to 20k writes a second [system-design/numbers]
 
 ## Reads, caches and scale

@@ -112,3 +112,5 @@ Run `references/preview.md` with the slide thumbnails as the render (`pages.getT
 ## Done when
 
 The outline was agreed, the deck is as short as it can be with the strongest evidence first, every content slide has a title in its deck type's format and real evidence, the titles alone tell the story, every slide's thumbnail was looked at after the last change, the visuals checklist in `references/visuals.md` passes, and the user has the link plus a reminder to put the words in their own voice before presenting.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

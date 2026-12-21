@@ -43,3 +43,5 @@ This skill also names `references/engineering-principles.md`, `references/testin
 ## Verification
 
 Before presenting: the redundancy check actually ran, no section repeats an idea from earlier in the same note, every jargon term is defined on first use, and every permanent note has a source line.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

@@ -108,3 +108,5 @@ A model judge is a classifier, and an unchecked one makes every score fiction.
 ## Done when
 
 The three lines from step 0 exist and the user saw them. Real traces were read and the failure modes counted. Every item has an answer key from the world and a frozen input, with seed items and "nothing fits" items marked. The judge, if any, has both rates on a held-out test with intervals. The result compares two arms on the same items with repeats, states the noise, and reports what got worse. Regression and capability items are separated, and the holdout was never seen by whatever optimised.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

@@ -101,3 +101,5 @@ A grade of medium or high is a to-do list for the author, not only a label. Befo
 - [ ] The rollback is a door with a cost, not a hope.
 - [ ] The error path is monitored, or the swallowed path is named.
 - [ ] The action and the not-checked list are written.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

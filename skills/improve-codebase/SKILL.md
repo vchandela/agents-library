@@ -7,7 +7,7 @@ description: "Use when the work is the repository's health rather than a feature
 
 The work is a queue of small, provable changes. Every lane ends on evidence a person can check, and the change is one small commit or one draft pull request that a human merges. A maintenance change with no evidence is a guess with a green button.
 
-Apply `references/engineering-principles.md`, `references/testing.md`, `references/verification.md` and `references/untrusted-input.md`. The references this skill names rely on these, so read them in full too: `references/core.md`, `references/judgement.md`, `references/respect-human-attention.md`, `references/visuals.md`, `references/ambition.md`, `references/performance-backend.md`, `references/performance-frontend.md`.
+Apply `references/engineering-principles.md`, `references/testing.md`, `references/verification.md` and `references/untrusted-input.md`. Read these in full too, because the references above rely on them: `references/core.md`, `references/judgement.md`, `references/respect-human-attention.md`, `references/visuals.md`, `references/ambition.md`, `references/performance-backend.md`, `references/performance-frontend.md`, `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.
 
 ## The rules that hold every lane
 
@@ -38,8 +38,7 @@ Ask the agent: "Look at the recent CI runs and find the tests that fail intermit
 - Measure the rate before touching the test: failures over runs, with the seed, the time and the runner where it failed. A test that failed once is a data point, not a flake.
 - Look for the usual causes first: shared state between tests, a missing mock, a real clock, a port, an order dependency, a fixed sleep. `references/testing.md` has the list; fix the cause, not the timeout.
 - A clear fix ends in one small PR with the rate before and after, and the suite run that shows it.
-- No clear cause: quarantine the test with a row that names the test, the owner, the expiry date and the tracking issue, and keep the rate measured. Never a silent skip and never a retry plugin as the fix.
-- The rule from `references/testing.md` stands: fix or delete a flaky test; never retry it green.
+- No clear cause: quarantine the test with a row that names the test, the owner, the expiry date and the tracking issue, and keep the rate measured, as `references/testing.md` sets out. Never a silent skip and never a retry plugin as the fix.
 
 **Done when** the rate is measured, and the test has either a fix with a before and after or a quarantine row with an owner and an expiry.
 
@@ -117,7 +116,7 @@ Also list every **special case**: an `if` for one value, a parameter for one cal
 3. **Get the user's pick, then ship one fix per small PR.** The log is the diagnosis page. Each fix the user picks ships as its own small, reviewed PR, stacked when they depend on each other; never one sweeping refactor of the whole area, which nobody can review and which collides with everyone else's work.
 4. **Comments and tests, only if the user asks.** Remove comments that restate the code, even when phrased as a why (`// sort first so the binary search works`). Keep the ones about something outside the code (`// the proxy drops websockets, so we poll`). A comment explaining a workaround (`// wait 100ms because the cache isn't ready yet`) goes when the fix removes the problem behind it. Last, because tests are the safety net: prune them with lane 8.
 
-**Done when** the decision log lists every problem under its fix, each shipped fix leaves fewer special cases than before and no import of something more volatile, and behaviour is unchanged apart from bugs the fix removed, shown by the suite before and after. Before calling the area done, have a fresh subagent sweep it for hidden links, needless links, surplus and special cases; anything worth fixing goes back on the log. Adapted from caldoai's untangle-codebase skill, with the whole-codebase single pass replaced by one reviewed PR per fix.
+**Done when** the decision log lists every problem under its fix, each shipped fix leaves fewer special cases than before and no import of something more volatile, and behaviour is unchanged apart from bugs the fix removed, shown by the suite before and after. Before calling the area done, have a fresh subagent sweep it for hidden links, needless links, surplus and special cases; anything worth fixing goes back on the log. Adapted from caldoai's untangle-codebase skill (docs/references.md).
 
 ## 8. Prune tests that guard no behaviour
 
@@ -134,7 +133,7 @@ How:
 3. **Delete production code that existed only for the pruned tests,** such as a `_resetCacheForTests()` export.
 4. **One PR per area.** Each deletion gets a one-line reason naming its kind (past, nothing, implementation or duplicate), and the suite runs green before and after. This lane is the one place a test may be deleted. "The check stays" still holds everywhere else, and while fix mode is on (`scripts/fix-mode.py`), its hook refuses the edit.
 
-**Done when** every test left would fail on a regression and only on one, no test asserts code that no longer exists, no two tests guard the same behaviour, and no production code exists only for tests. Adapted from caldoai's prune-tests skill (MIT, https://github.com/caldoai/skills), with the mutation proof, one PR per area and the fix-mode boundary added.
+**Done when** every test left would fail on a regression and only on one, no test asserts code that no longer exists, no two tests guard the same behaviour, and no production code exists only for tests. Adapted from caldoai's prune-tests skill (MIT, https://github.com/caldoai/skills).
 
 ## What to hand off
 
@@ -166,3 +165,4 @@ The PR body states what was found, the evidence command and its output, what cha
 - [ ] The safeguard and killswitch list was checked.
 - [ ] A human with the project's context can review the change from its body.
 - [ ] What was not checked is written down.
+

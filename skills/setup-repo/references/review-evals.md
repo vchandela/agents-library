@@ -6,7 +6,7 @@ A reviewer that finds nothing looks the same every week. A set of frozen bugs, r
 
 ## The set
 
-`review-evals/incidents/`: 5 to 10 cases at a time, each a bug this repo shipped or nearly shipped. Fewer does not separate a reviewer from luck; more is expensive to replay and goes stale.
+`review-evals/incidents/`: at least 20 cases, each a bug this repo shipped or nearly shipped (the evals skill, step 2). Fewer cannot tell a reviewer from luck (user, 21 Dec 2026).
 
 - **A frozen patch, never a branch.** A branch moves; the patch is the exact change the reviewer will see.
 - **One line on the bug**, the `file:line` where it lived, and who confirmed it. A candidate is not a case until a person has seen the failure on a real run or a real sample.

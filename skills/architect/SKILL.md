@@ -111,3 +111,5 @@ Write it with the `explain-simply` skill. A reader who was not in the candidate 
 - [ ] The winner has a call-site sketch, exact signatures and one real call written out.
 - [ ] The implementation order starts with one real call site and names the scrap triggers.
 - [ ] The user has the record and the open items; no code is written in this turn.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/machine-tells.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

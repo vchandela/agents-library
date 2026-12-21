@@ -54,7 +54,7 @@ Delete a closing "anything else?". Delete any "by the way" aside. Delete any hed
 
 ## Length
 
-One or two pages. A third only if the material genuinely needs it. Being exhaustive and being long are different things: exhaustive means nothing important is missing, not that everything is included.
+There is no page count: diagrams carry the page and the visible text stays as short as it can be (`references/visuals.md`, "Length: diagrams carry the page") (user, 21 Dec 2026). Being exhaustive and being long are different things: exhaustive means nothing important is missing, not that everything is included.
 
 A page (an artifact or hosted explainer) keeps its visible text as short as it can be, with complete sentences and a coherent explanation, as `references/visuals.md` says under "Length: diagrams carry the page".
 

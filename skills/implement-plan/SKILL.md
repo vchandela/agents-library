@@ -83,3 +83,5 @@ Implementation rarely ends at the first push. Rounds of review feedback follow, 
 ## Done when
 
 Every step in the plan is done or explicitly deferred with a reason, each was verified by running something, the change was checked where it runs (`references/verifying-apps.md`, "Find the surface": the route called, the agent run, the CLI typed) with a verdict, not only by its tests, and every question you hit was asked rather than guessed. Any real-world test from `references/testing.md` has passed on the deployed system before you call it live.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/machine-tells.md`, `references/preview.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

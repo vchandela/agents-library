@@ -113,8 +113,7 @@ Merge the inventories, dedupe by URL, and group them by company from the domain 
 ```
 You are a skeptical fact-checker. Read only.
 Files: <two or three findings files>.
-Pick the claims decisions rest on: every number, quote, date, and "company X does Y" in the summaries
-and top-10 lists, 25 to 40 per file. Re-open each cited URL, and check the claim is on that page, not on a sibling post. Mark each CONFIRMED, WRONG (give the
+Check every claim in the files: every number, quote, date and "company X does Y" (user, 21 Dec 2026). Re-open each cited URL, and check the claim is on that page, not on a sibling post. Mark each CONFIRMED, WRONG (give the
 correct version), PARTLY, or UNREACHABLE. Flag dates in the future and IDs that do not resolve.
 Write a table to <scratchpad>/research/factcheck-<files>.md and reply with only the WRONG and PARTLY items.
 ```

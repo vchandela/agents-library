@@ -61,7 +61,9 @@ Read the response headers on the main pages and on an API response:
   nosniff`; `Referrer-Policy`; frame protection (`X-Frame-Options` or CSP
   `frame-ancestors`).
 - Cookies that carry a session: `HttpOnly`, `Secure`, `SameSite`, and a sensible
-  expiry. A session cookie readable from JavaScript is a finding.
+  expiry. A session cookie readable from JavaScript is a finding only when you can
+  show what a script on the page could do with it; otherwise it is a hardening
+  note (user, 21 Dec 2026).
 - CORS: an arbitrary `Origin` must not be reflected with credentials.
 - Error pages and 404s must not expose a stack trace, a framework version, an
   internal path or a SQL fragment.
@@ -71,8 +73,8 @@ Read the response headers on the main pages and on an API response:
 One request at a time against production: send the same sensitive request twice
 in a row and a few seconds apart, and note whether a limit exists at all
 (response 429, a backoff header, a lockout). Never prove a limit by loading the
-service. The limit's absence is a hardening note unless the endpoint is
-sensitive (sign in, reset, code entry), where it is a finding.
+service. The limit's absence is a finding only when you can show the shared
+impact and that no other bound applies; otherwise it is a hardening note (user, 21 Dec 2026).
 
 ## Leaked data
 

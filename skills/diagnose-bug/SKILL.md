@@ -100,3 +100,5 @@ State a cause only when the loop proves it. Otherwise write "cause not yet prove
 - [ ] The same kind of mistake was searched for, with what the search found.
 - [ ] Every probe or sub-agent got the goal, the constraints and the evidence path, not a step script.
 - [ ] The debug tag greps to nothing; throwaway harnesses are deleted.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

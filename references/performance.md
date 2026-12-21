@@ -1,6 +1,8 @@
 # Performance checks
 
-Production gets single measured requests, never load. Volume, concurrency and
+Production gets single measured requests, never load. The exception is a short
+burst against your own service after a change to connections, caching or
+concurrency, as `references/shipping.md` describes (user, 21 Dec 2026). Volume, concurrency and
 soak tests run against the local app and its test database, only if the target
 is yours.
 

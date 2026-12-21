@@ -73,3 +73,5 @@ Discuss in chat before rewriting a page the user is reading. Answer each questio
 ## Done when
 
 The brief and its question tree were confirmed. The report ends with the branches not explored, each with what it would change, so the user picks the next one instead of having to think of it. Every source type was searched, or skipped with a reason. Every claim has a link that the fact-check agent re-opened, and every correction is applied. Every idea has a badge and an evidence tag. The visuals checklist in `references/visuals.md` passes. The report opens with one picture, walks the steps with real examples, and ends with what was not found.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

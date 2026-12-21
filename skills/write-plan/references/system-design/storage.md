@@ -24,7 +24,7 @@ Use one for numeric samples per series, read by narrow time ranges. Timestamps a
 
 ## Indexes
 
-Add an index for each column a main endpoint filters or sorts on, and read the query plan first (see [engineering-principles](../engineering-principles.md)). A composite index helps only queries on its leading columns. Every write updates every index, so skip them on write-heavy tables that are rarely read.
+Add an index when the query plan of a main query shows a scan or sort that it removes; see `references/performance-backend.md` (user, 21 Dec 2026). A composite index helps only queries on its leading columns. Every write updates every index, so skip them on write-heavy tables that are rarely read.
 
 ## Normalise first
 

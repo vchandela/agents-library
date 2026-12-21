@@ -77,7 +77,7 @@ The same rule covers what a design asks of people once it runs, not only what a 
 
 ## Review docs versus working docs
 
-- A doc for reviewers is short (one to two pages), in the team's doc tool, and written or heavily edited by the user. A long spec or plan is the author's working document, not the review doc.
+- A doc for reviewers is short (no page count; see `references/visuals.md`, "Length: diagrams carry the page" (user, 21 Dec 2026)), in the team's doc tool, and written or heavily edited by the user. A long spec or plan is the author's working document, not the review doc.
 - Ask reviewers only about changes a user or stakeholder would see. Internal choices are the owner's call; state them, don't ask.
 - Never offer an option nobody would pick, and never place the answer below the question where a top-down reader meets the question first.
 - Give the migration and rollout real detail (what each mode produces, how it is compared, cutover, rollback); leave low-level architecture out, since it is configuration.

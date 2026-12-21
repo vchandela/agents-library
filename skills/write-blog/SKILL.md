@@ -47,3 +47,5 @@ Leak secrets, keys, project ids or signed URLs, in text or in screenshots. Flag 
 ## Done when
 
 Every number names its source and window, every mechanism matches the code rather than the notes, the tradeoffs section names a real limit, and nothing unsourced survived.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

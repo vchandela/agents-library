@@ -91,3 +91,5 @@ A full audit ends one of two ways: everything written, or the report stating exa
 ## Done when
 
 Every finding names all six parts with `file:line`, every confirmed one was verified by an agent that did not find it, needs validation items name one exact fact and carry no severity, and the report states what was not covered.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

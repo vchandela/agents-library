@@ -18,7 +18,7 @@
 ## The loop
 
 - **Red.** Write the failing test first. Run it and watch it fail for the reason you expect: the feature is missing, not a typo or a bad import. A test that passes on its first run proves nothing, so fix the test.
-- **Green.** Write the least code that makes it pass. Run the repo's full suite, not just your file. A failure in the full suite that you did not cause still goes in your report by name. A red test you saw and did not mention is a false report.
+- **Green.** Write the least code that makes it pass, and run the fast tier; the full suite runs once on the final head (below) (user, 21 Dec 2026). A failure in the full suite that you did not cause still goes in your report by name. A red test you saw and did not mention is a false report.
 - **Refactor only on green.** Tidy (rename, extract, dedupe) only while every test passes. Then a red after tidying means the tidy broke it; tidying while something is already red leaves you unable to tell which change did.
 - Code written before its test: stash it, confirm the test fails without it, restore it. Never skip the red.
 - Bug fix: reproduce it in a failing test before touching the fix.
@@ -103,7 +103,7 @@ Choose per change, name the choice in the plan step, and say why a kind is left 
 - **Mock setup bigger than the test.** Use the real component instead.
 - **Grepping source text instead of running it.** The exception is code CI cannot run at all; say so in the test.
 - **A run where zero tests ran, counted as green.** A wrong path, filter or skip rule runs nothing and passes. Treat a collected count of zero as a failure.
-- **Flaky or order-dependent tests.** Fix or delete; never retry them green.
+- **Flaky or order-dependent tests.** Fix, delete, or quarantine with an owner, an expiry and a tracking issue; never retry them green (user, 21 Dec 2026).
 - **Testing the framework** rather than your code.
 - **Sleeping for a guessed time.** `sleep(0.5)` then assert passes on a fast laptop and fails in CI. Wait for the condition itself (the event arrived, the file exists, the count reached five), poll it, and fail with a named timeout. A fixed delay is right only when timing is the behaviour under test, and then a comment says where the number came from.
 - **Waiting on your own long job by polling.** A foreground `sleep` loop blocks the turn until the tool cap (a harness refused a `sleep` 31 times across 9 sessions), and a chain of timed watches wakes the agent with nothing to report (one session armed 23 in about 5 hours). Start the job once in the background with its output in a file, check that it started, end the turn, and let the completion notice wake you.

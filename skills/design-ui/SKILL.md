@@ -95,3 +95,5 @@ Before and after screenshots for each change, the probe numbers, and what stayed
 ## Done when
 
 Every cell of the state grid was seen in a browser. Every Taste probe is in range or has a stated reason. axe-core shows nothing serious, and the fresh reviewer said ship. Nothing at P0 or P1 from `references/ui-quality.md` remains. Screenshots exist for every width and theme.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/preview.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

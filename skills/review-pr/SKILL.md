@@ -13,7 +13,7 @@ If you wrote this code, stop. See `references/handoff-protocol.md`. Apply `refer
 
 **Also read every `CLAUDE.md` and `AGENTS.md`** at the repo root and in each folder above a changed file; a folder's file applies only to files at or below it. Flag a broken rule only when you quote the rule and the line that breaks it. This is where a repo's known traps live, such as the three places a new data source must be added. Source: Claude Code's built-in `/code-review`.
 
-The references this skill names rely on these, so read them in full too: `references/respect-human-attention.md` (what a reader's time is worth), `references/visuals.md` (charts, diagrams and the visuals checklist), `references/ambition.md` (the ambitious option next to the obvious one), `references/shipping.md` (deploying and checking a change live), `references/core.md` (the core actions), `references/verification.md` (the six rules for generated answers).
+Read these in full too, because the references above rely on them: `references/respect-human-attention.md`, `references/visuals.md`, `references/ambition.md`, `references/shipping.md`, `references/core.md`, `references/verification.md`, `references/explaining.md`, `references/machine-tells.md`, `references/preview.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.
 
 Apply `references/judgement.md`: the checks below are a floor. Report what an expert reviewer would catch beyond them.
 
@@ -144,3 +144,4 @@ Say what you checked and found sound, as well as what you did not. A review list
 ## Done when
 
 Every claim in the hand-off has a line with the command that backs it or a finding. Design was considered before line level, every finding cites a line and a concrete failure, the trigger-scheduled security and adversarial passes ran with one line per family tried or their triggers were absent, and the summary starts with a count and says what was checked and found sound.
+

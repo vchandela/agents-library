@@ -108,3 +108,5 @@ For an existing repo, show the diff and wait. If the repo already has a conventi
 ## Done when
 
 Every proposed file is either new or explicitly agreed, each layer applied has its trigger present, and anything skipped was skipped out loud. With several agents, each one reaches every rule through the router, the size and pointer test passes, and the agent's own audit is clean. The repo has a lint command, a typecheck command and a test command, each reachable from its router, with the pre-commit, pre-push and CI split recorded.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

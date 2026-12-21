@@ -94,3 +94,5 @@ When the plan comes back after fixes, show what the revision did: `references/ha
 ## Done when
 
 Every claim in the hand-off has a line with the command that backs it or a finding. Every issue cites the plan line it is about, each has a fix or a question, and the verdict is one of the three above. The cold restatement is in the review, with every place the plan could not be followed named as a finding.
+
+The references above also point to these, so read them in full too: `references/explaining.md`, `references/machine-tells.md`, `references/performance-backend.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.

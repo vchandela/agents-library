@@ -2,7 +2,7 @@
 
 A page follows everything in the skill, plus:
 
-- **Stay inside the length budget** in `references/visuals.md`, "Length: diagrams carry the page". Where this file's layers would push a page past it, collapse the detail into `<details>` or cut it.
+- **Keep the visible text as short as `references/visuals.md`, "Length: diagrams carry the page", asks** (user, 21 Dec 2026). Where this file's layers would push a page past it, collapse the detail into `<details>` or cut it.
 - **Problem, big-box map, then layers** (`references/visuals.md`, "Steps first, or the map first"), for a design or system with a handful of parts. Each box links to its section. Each section shows a one-line summary, a small diagram and the running example; how it works, details, evidence and open questions sit in nested `<details>` layers the reader opens as deep as they want. Give the page "open every layer" and "close every layer" buttons.
 - **One real case through every section.** Find a real ticket, incident or PR and show what each part does with it. Mark anything that did not happen as illustrative (a dashed border, "would"). A real case also exposes real gaps: the chosen ticket could not be graded because the thread never recorded what fixed it.
 - **Steppers for anything that moves.** One small script holds the frames as data (who holds what, what the clock reads, the caption). Next, Back and Reset buttons move through them; the caption sits in an `aria-live` region; the page does not autoplay and shows each change instantly under `prefers-reduced-motion`. State is never carried by colour alone (add a word or an icon), and the stepper works at phone width and in dark mode. In the preview, step through every frame and look at each one.
