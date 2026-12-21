@@ -53,10 +53,10 @@ Then apply the accepted rows mechanically, in batches, and read the page back.
 Each round is a new session with this brief:
 
 - the readers and their date;
-- the diagram scripts and rendered images to check the doc against;
+- the diagram scripts and rendered images to check the doc against, plus an order to open every rendered image and read it cold as a first-time reader, not only against the text;
 - the earlier rounds' files, with "don't re-raise a point unless the page still has it";
 - the evidence folder, with "check a claim there before calling it unsupported";
-- severity: **blocker** (a broken cross-reference, a contradiction inside the doc or between the doc and a diagram, a design hole a reviewer would stop on, a claim with no visible basis) and **should fix** (a term used before it's explained, a sentence over 25 words (`references/core.md` rule 3), an unclear "it", a fact said twice, an open question with no link to the body, a diagram box over about 8 words, or a flow, comparison or who-does-what told in prose where a picture or table would carry it);
+- severity: **blocker** (a broken cross-reference, a contradiction inside the doc or between the doc and a diagram, a design hole a reviewer would stop on, a claim with no visible basis) and **should fix** (a term used before it's explained, a sentence over 25 words (`references/core.md` rule 3), an unclear "it", a fact said twice, an open question with no link to the body, a diagram box over about 8 words, a diagram whose step numbers don't read in order top to bottom and left to right, a person named who owns no decision or question on the page, or a flow, comparison or who-does-what told in prose where a picture or table would carry it);
 - no taste-level nits;
 - output: a numbered review file with the same find-and-replace table, and a summary under 150 words that says "clean" when nothing is a blocker or should-fix.
 

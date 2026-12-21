@@ -187,6 +187,7 @@ A page is for scanning, and a long one puts the reader off before they start. Ke
 
 - Every box is a real actor, store or state. The label names it, and the key under the diagram says what it is for.
 - **Stay true to the code.** Read the workflow or code before drawing: one box per real step, in the real order, with its real name. Label each box as a script or an agent step, and an agent step with its model and effort ("agent: Claude Opus 5.5, effort xhigh"); mark anything not built as proposed. Draw the real retry and loop-back paths. An overview may group steps only if each group names the steps it stands for. Failure this prevents: a reviewer asked which boxes were scripts and which model ran the agent steps, and a seven-step workflow drawn as four could not answer.
+- **Step numbers read in the order the eye moves**, top to bottom and left to right, and in the order things happen. When two diagrams show stages of one design and a step moves earlier in the later stage, renumber the later diagram; never keep the old numbers and add a line such as "step 2 now runs before step 1". Failure this prevents: on 21 Dec 2026 a V1 diagram read 2, 1, 3 to match the earlier stage's numbers, passed thirteen review rounds that checked only text against keys, and the user caught it.
 - Every arrow is a real call, write or state change. Its label names what moves in a few words, and the plain explanation goes in the numbered key under the diagram.
 - Show failure at the exact step where it happens.
 - Show the corrected path beside or directly after the failing path.
@@ -269,6 +270,7 @@ Visuals checklist
 - [ ] Every flow, boundary or ownership question is a diagram, chosen with "Pick the form".
 - [ ] Each diagram is within the budget, and every numbered box and arrow has its plain-words line in the key under it.
 - [ ] No box in any diagram holds more than about 8 words: a 2 to 5 word label plus a step number, with the explanations in a numbered key under the diagram. List any box over the cap and fix it.
+- [ ] Every diagram's step numbers read in order, top to bottom and left to right, and each rendered image was opened and read as a first-time reader, not only checked against the text.
 - [ ] A table is used only where the reader looks values up.
 - [ ] A page's visible text is as short as it can be, every sentence is complete, and each step follows from the last.
 - [ ] For a page or deck, the preview the skill names passed for this version.

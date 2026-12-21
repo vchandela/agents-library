@@ -24,7 +24,7 @@ Each idea rests on the one before it.
 - The first screen explains the idea. Evidence comes after.
 - **The opening sentence carries one or two concrete examples.** "Each reaches the data its own way" becomes clear only with "for example, the observability agent reads job system logs from one store while the triage agent reads another".
 - **One word per idea, all the way through.** Once a term is defined at the top ("workload"), never swap in a near-synonym ("job") for the same thing; use the narrower word only where the narrower thing is meant.
-- **Write for a colleague who opens the page from a link, with no chat behind it.** Name people by role or name, never write "as you asked", "we said on the call" or "the earlier version", and keep anything only the author can open (scratchpad paths, local files) off the page. Corrections become "what changed since the earlier doc".
+- **Write for a colleague who opens the page from a link, with no chat behind it.** Name people by role ("the support engineer on the ticket"), and use a name only for someone who owns a decision, an approval or an open question on the page; the reader of a widely shared doc needs the role, and a named colleague did not agree to be the example (user, 21 Dec 2026). Never write "as you asked", "we said on the call" or "the earlier version", and keep anything only the author can open (scratchpad paths, local files) off the page. Corrections become "what changed since the earlier doc".
 
 ## Show, do not characterise
 
