@@ -52,7 +52,7 @@ The user set these on 11 Nov 2026 from cost per task (Artificial Analysis index,
 
 **`/code-ship <number> <text>`**. The user opens a fresh session for the reviewer, runs `/status` there and gives the number in its **Peer address** (`uds:/tmp/cc-socks/62540.sock` → `/code-ship 62540 ...`). It is that session's process ID, unique among running sessions. Send to `uds:/tmp/cc-socks/<number>.sock`. A full address or a name ListAgents shows in place of the number works too. Session IDs and the `/status` session name do not: SendMessage refuses them. `<text>` plus this conversation is the brief. When the project's docs disagree, the newest one wins: check each source's date.
 
-- Send the reviewer a first message: `[ship <topic>] you are the reviewer`, the state file path, and "load the code-ship skill and follow As the reviewer, and launch `explain-simply` before you write anything a person reads, naming both skills in your first reply". It needs nothing typed by the user.
+- Send the reviewer a first message: `[ship <topic>] you are the reviewer`, the state file path, a `Settled decisions:` line (each decision the user settled, or "none"), and "load the code-ship skill and follow As the reviewer, and launch `explain-simply` before you write anything a person reads, naming both skills in your first reply". It needs nothing typed by the user.
 - If the send fails or the address is this session's own, tell the user and stop.
 - **`/code-ship`** alone: list the flows in `~/.claude/flows/` and resume the one the user picks.
 - Pick the first stage from the brief: spec, unless the user says an approved spec or plan already exists.
@@ -82,6 +82,9 @@ Every flow keeps one JSON state file in `~/.claude/flows/` that records the topi
    Range: <base_commit>..<HEAD>, PR <link>
    State file: <path>
    Standing rules: <the user's rules that apply>
+   Settled decisions: <each decision the user settled, copied from the state file, or "none">
+   Industry: <what other projects do, with a link> (spec and plan stages)
+   Self-review: <the seven-smell sweep, one verdict per instance> (PR stage)
    Principles check:
    - <rule from the technical index>: <holds | breaks, and why> (<file:line>)
    ```
@@ -96,7 +99,7 @@ Every flow keeps one JSON state file in `~/.claude/flows/` that records the topi
    Before the hand-off, bring the project's ToDos up to date (`references/project-todos.md`): every deferral in the PR description, spec, plan or findings, and every item a peer sent you.
 6. **The user's reply**, in this session only:
    - bugs or edits: fold them in, then back to step 2 (the reviewer reviews the change and rereads the whole artifact), then ask the user again. A change to the spec goes back to the reviewer with the plan too, since the plan must still meet it.
-   - "approved": record it, add the spec's and plan's links to the store (never a PR's), move to the next stage. At the plan stage this one approval covers both the spec and the plan. Approval of the PR means: land it through the repo's `scripts/land` (never a direct `gh pr merge`) as `references/stacked-prs.md` says (squash, bottom first, `references/stack-merge-check.sh` before every merge, the first one included), wait for green CI on each new head, set each fixed finding's `survived` after checking its fix is in the merged tree, set `stage: merged`, and tell the reviewer. Re-read `references/stacked-prs.md` from disk before the first merge of a flow and after every compaction.
+   - "approved": record it, add the spec's and plan's links to the store (never a PR's), move to the next stage. At the plan stage this one approval covers both the spec and the plan. Approval of the PR means the user merges it, bottom first, following the run sheet in the hand-off. After each merge, check that each fixed finding is in the merged tree and set its `survived` field. After the last merge, set `stage: merged` and tell the reviewer. Never merge a PR yourself.
    - **At the merge, book the first-hour check** on your own cron for an hour after the deploy (`references/shipping.md`, "The first hour after", plus the PR's "What to watch" line). A failed check gets a fix through normal review and one line to the user; a rollback is the user's call. If all pass, no message; the Done line reports them. If an incident follows, ask which layer should have caught it and land the answer in the same flow: a review eval case, a test or a hook (`references/review-evals.md`).
    - **A check due later is a scheduled wakeup with a named time**, not a held turn: a one-shot `CronCreate` (`recurring: false`). That job lives only in this session, so a check due after it ends is handed to the user. It reports by the rules above.
 

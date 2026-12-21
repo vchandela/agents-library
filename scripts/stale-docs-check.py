@@ -2,9 +2,9 @@
 """PreToolUse hook on Bash: refuse a `git push` that leaves a doc naming something the code dropped.
 
 Every PR checks whether a doc went stale with its change (user, 15 Dec 2026: "every PR we merge,
-should check if any docs are stale corresponding to the change"). The miss it prevents: k8s-mcp-server
-#81 made `grafana=` required, and a parallel PR (#82) still gave the same kind of argument a default,
-because nothing pointed either author at the docs that described the old behaviour.
+should check if any docs are stale corresponding to the change"). The miss it prevents: one PR made a tool
+argument required, and a parallel PR still gave the same kind of argument a default, because
+nothing pointed either author at the docs that described the old behaviour.
 
 How it decides. Over the pushed range (merge-base with the remote default branch to HEAD), it takes
 every name that a non-doc file's removed lines held and no added line or remaining code file still

@@ -19,10 +19,11 @@
 
    A hand-off is what reaches the user: a final reply that links a PR (Stop), or a message
    to the coordinator, the session that passes work on to the user, that says the work is
-   ready for them. The author sends the coordinator one [cos] line at every stage change
-   (code-ship SKILL.md, "With a coordinator"); only a line whose verdict is "approve", or whose
-   "needs user" asks for a review, is a hand-off. A "changes" or "blocked" line is a status
-   report, sent while CI is red on purpose, and passes untouched. A review request goes out
+   ready for them. A hand-off to the coordinator is a [cos] line that names a PR and asks the
+   user to review or merge it. The format is `[cos] <topic> <stage>: <the ask>; heads
+   <repo>#<n>@<sha>` (references/ship-flow.md). The older `round N: approve` line, and one whose
+   "needs user" asks for a review, still count. A line that asks nothing of the user, such as a
+   blocker or a GO request, passes untouched. A review request goes out
    before CI and threads are clear, by design, so it is never gated.
 
    A PR is not ready when CI is failing or still running, a person requested changes, or any
@@ -64,7 +65,9 @@ _CITATION = re.compile(r"[\w./-]+\.\w+:\d+")
 # A spec, plan or design request also names what the industry does, with a link to the outside
 # source (core rule 10). On 15 Dec 2026 a design built from a codebase grep alone was approved by
 # its reviewer; a research pass run afterwards showed two vendors' own servers did the opposite.
-_DESIGN_REQUEST = re.compile(r"\b(spec|plan|design)\b", re.IGNORECASE)
+# Only the stage word right after the bracket counts, so a topic such as "billing-plan" at the PR
+# stage is not taken for a plan request.
+_DESIGN_REQUEST = re.compile(r"^\[ship [^\]]*\]\s*(spec|plan|design)\b", re.IGNORECASE)
 _INDUSTRY = re.compile(r"^\s*[-*]?\s*industry\b[^\n]*https?://", re.IGNORECASE | re.MULTILINE)
 
 
@@ -76,6 +79,11 @@ _PR_LINK = re.compile(r"github\.com/([\w.-]+)/([\w.-]+)/pull/(\d+)")
 _PR_HEADS = re.compile(r"(?<![\w./-])([\w.-]+)/([\w.-]+)#(\d+)")
 _COS_LINE = re.compile(r"^\[cos\][^:\n]*\bround \S+: *(\w+)(.*)$", re.IGNORECASE)
 _NEEDS_REVIEW = re.compile(r"needs user: *(?!none\b)[^\n]*\breview", re.IGNORECASE)
+_COS_START = re.compile(r"^\[cos\]", re.IGNORECASE)
+# The ask in `[cos] <topic> <stage>: <the ask>; heads ...` asks the user to review or merge a PR.
+# "review bot" names a bot, not an ask, and "needs user: none" asks nothing.
+_ASKS_REVIEW_OR_MERGE = re.compile(r"\b(?:review(?!\s+bot\b)|merge)\b", re.IGNORECASE)
+_NEEDS_NONE = re.compile(r"needs user: *none\b", re.IGNORECASE)
 # A final reply that tells the user a PR is ready, asks them to merge or queue it, or says it is approved.
 # "not ready" and "isn't ready" are status, not a claim.
 # "merge" alone is not a claim: on 14 Dec 2026 a reply that linked two PRs and, separately, said
@@ -118,9 +126,14 @@ def review_request_check(event: dict) -> int:
 
 
 def is_ready_line(message: str) -> bool:
-    """True for a [cos] line that says the work is ready for the user."""
-    match = _COS_LINE.match(message.strip().splitlines()[0]) if message.strip() else None
-    return bool(match) and (match.group(1).lower() == "approve" or bool(_NEEDS_REVIEW.search(message)))
+    """True for a [cos] line that names a PR and asks the user to review or merge it."""
+    first = message.strip().splitlines()[0] if message.strip() else ""
+    if not _COS_START.match(first):
+        return False
+    match = _COS_LINE.match(first)
+    if match and match.group(1).lower() == "approve" or _NEEDS_REVIEW.search(message):
+        return True
+    return bool(pull_requests(message)) and bool(_ASKS_REVIEW_OR_MERGE.search(_NEEDS_NONE.sub("", message)))
 
 
 def pull_requests(text: str) -> list[tuple[str, str, int]]:

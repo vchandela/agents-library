@@ -31,7 +31,7 @@ To see what actually loaded, count the launches in the transcripts:
 
     python3 scripts/skill-audit.py   # one row per session, then the total
 
-To make review requests carry a principles check, add a `PreToolUse` hook on `SendMessage` that runs `python3 <clone>/scripts/review-request-check.py`. It blocks a `[ship ...] review request` without a "Principles check" section that cites a `file:line`.
+To make review requests carry a principles check, add a `PreToolUse` hook on `SendMessage` that runs `python3 <clone>/scripts/review-request-check.py`. It blocks a `[ship ...] review request` without a Principles check citing a file:line, or a spec or plan request without an Industry line, and it gates hand-offs whose PRs are not ready.
 
 To make every brief to a helper or a reviewer carry the user's settled decisions, add a `PreToolUse` hook on `Agent|SendMessage` that runs `python3 <clone>/scripts/settled-decisions-check.py`. It blocks a brief or a `[ship ...] review request` without a "Settled decisions:" line (`references/agent-prompts.md`).
 

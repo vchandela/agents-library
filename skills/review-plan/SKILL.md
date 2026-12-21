@@ -81,8 +81,8 @@ Before the verdict, list each factual claim in the spec or plan, hand-off and re
 
 End with one of:
 
-- **Approved.** Implementation may start.
-- **Approved with fixes.** List them. They are not optional.
+- **Approved.** The plan goes to the user. Implementation starts only after the user approves it.
+- **Changes required.** List them; the author fixes them and sends the work back for another round. In a ship flow, write this as `changes (k required)`.
 - **Not approved.** Say what has to change and why it blocks.
 
 **Never end without a verdict.** A review that lists concerns and stops leaves the author guessing whether they may proceed.

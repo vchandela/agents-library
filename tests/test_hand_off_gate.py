@@ -136,6 +136,30 @@ class WhatIsAHandOff(GateTest):
         rig.run(send("admin", cos("approve", "acme/shop#7@abc1234")))
         self.assertEqual([e["pr"] for e in rig.log()], ["acme/shop#7"])
 
+    def test_the_documented_line_that_asks_the_user_to_review_is_checked(self):
+        rig = self.rig([pr("PENDING")])
+        code, _ = rig.run(send("admin", "[cos] topic pr: please review and merge; heads acme/shop#7@abc1234"))
+        self.assertEqual(code, 2)
+        self.assertEqual([(e["pr"], e["verdict"]) for e in rig.log()], [("acme/shop#7", "not ready")])
+
+    def test_the_documented_line_that_asks_the_user_to_merge_a_ready_pr_passes(self):
+        rig = self.rig([pr()])
+        code, _ = rig.run(send("admin", f"[cos] topic pr: merge the stack, bottom first; heads {PR7}"))
+        self.assertEqual(code, 0)
+        self.assertEqual([e["verdict"] for e in rig.log()], ["ready"])
+
+    def test_a_documented_line_that_asks_no_review_or_merge_passes_untouched(self):
+        for ask in ("GO for one experiment run", "blocked: the review bot is down"):
+            with self.subTest(ask=ask):
+                rig = self.rig([pr("FAILURE")])
+                self.assertEqual(rig.run(send("admin", f"[cos] topic pr: {ask}; heads acme/shop#7@abc1234"))[0], 0)
+                self.assertEqual(rig.log(), [])
+
+    def test_a_documented_line_that_names_no_pr_passes_untouched(self):
+        rig = self.rig([])
+        self.assertEqual(rig.run(send("admin", "[cos] topic plan: please review the plan doc"))[0], 0)
+        self.assertEqual(rig.log(), [])
+
     def test_a_send_to_anyone_else_passes_untouched(self):
         rig = self.rig([pr("PENDING")])
         rig.run(send("someone-else", cos("approve", PR7)))
@@ -336,6 +360,15 @@ class IndustryLine(GateTest):
     def test_a_pr_review_request_needs_no_industry_line(self):
         msg = "[ship topic] PR round 2: review request\nPrinciples check:\n- reuse: scripts/lint-skills.py:27 holds."
         self.assertEqual(self.rig([]).run(send("review ag-k8s", msg))[0], 0)
+
+
+    def test_a_topic_that_contains_plan_at_the_pr_stage_needs_no_industry_line(self):
+        msg = "[ship billing-plan] PR v1 round 1: review request\nPrinciples check:\n- reuse: scripts/lint-skills.py:27 holds."
+        self.assertEqual(self.rig([]).run(send("review ag-k8s", msg))[0], 0)
+
+    def test_a_plan_stage_request_is_still_found_after_the_bracket(self):
+        msg = "[ship billing] Plan v2 round 1: review request\nPrinciples check:\n- reuse: scripts/lint-skills.py:27 holds."
+        self.assertEqual(self.rig([]).run(send("review ag-k8s", msg))[0], 2)
 
 
 class TheLog(GateTest):

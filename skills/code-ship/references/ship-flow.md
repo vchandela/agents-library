@@ -39,7 +39,7 @@ The failures this flow has hit, and the check that stops each.
 
 - **The agent-author and the agent-reviewer agree with each other.** Two agents can read the same reasoning, find it convincing, and call it review. Check: the reviewer is a separate session and receives the artifact and the contract, never your verdict (`references/handoff-protocol.md`).
 - **A held send is not a delivery.** A send refused or held leaves the loop stopped with nothing waking it. Check: carry the message into the next one and set something to wake you to send it (`references/shipping.md`).
-- **An approval on a head that moved.** An approval covers one commit, and the PR can move under it. Check: record `heads` at every push, and merge only the SHA the user approved, through `scripts/land`.
+- **An approval on a head that moved.** An approval covers one commit, and the PR can move under it. Check: record `heads` at every push, and hand over only the SHA the reviewer approved.
 - **Nits an agent author pays for.** An agent author fixes every style finding because it is cheap for it, and the round costs the user's time. Check: style, formatting and cleanup are not findings; the formatter and the linter own them.
 - **A fact written from memory.** A summary of an earlier round is not evidence that the fix is in. Check: read the pushed head and run the command that shows the fact in this turn (`references/core.md`, rule 2).
 

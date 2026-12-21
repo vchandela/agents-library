@@ -28,6 +28,8 @@ First line says what changed, in plain words, under about seventy characters. Th
 
 Explain the reasoning, not the diff. The diff is already there. What it cannot show is what you decided and what you rejected.
 
+End the message with `Verified: <command> (<result>)` or `Verified: none`. When the change removes a name a doc still uses and the doc stays as it is, add `Docs: <why>`.
+
 Write the message with the `explain-simply` skill and keep only the final text.
 
 ## Done when

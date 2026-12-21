@@ -64,7 +64,7 @@ Every step names the files it touches, with `file:line` for anything that alread
 
 Apply `references/respect-human-attention.md`: an "AI-assisted · human-reviewed" box at the top, steps collapsed to one line and a test, reference tables (spec coverage) collapsed. Anything that asks a reader to decide goes in the spec.
 
-Same discipline as the spec. The user reviews it, then a teammate, before any code is written.
+Same discipline as the spec. The reviewer session reviews it first, then the user approves it, before any code is written.
 
 - Open with the order of work in a diagram, not a dense phase summary.
 - Cluster by component, not by the order things came up in conversation.
