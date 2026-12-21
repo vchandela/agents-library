@@ -39,7 +39,7 @@ When the user wants it exhaustive, or a handful of companies matter most, run th
 - Merge by idea, not by URL. The same idea under two names is one idea. A repost, a summary site or a vendor quoting its customer counts once.
 - Give each idea an authority badge from the number of independent organisations using it, plus its strongest evidence tag. The rubric is in `references/research-sources.md`.
 - Ask before writing: what did we find and not use? What did the slices disagree on?
-- Treat what you found as inspiration, not the answer. After the count, reason from the problem to your own conclusion and say where it differs from the field and why; the most common pattern is a candidate, never the verdict (gabriel, X, Dec 2026: "assume everything is false ... get to your own conclusions").
+- Treat what you found as inspiration, not the answer. After the count, reason from the problem to your own conclusion and say where it differs from the field and why; the most common pattern is a candidate, never the verdict (a practitioner's post, Dec 2026: "assume everything is false ... get to your own conclusions").
 - Sort every idea and gap Now, Later or Drop per `references/judgement.md`. Send one follow-up round, only for gaps that block a Now decision, then stop; a second round needs the user's yes.
 
 ## 4. Fact-check, in a separate agent

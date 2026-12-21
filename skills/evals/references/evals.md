@@ -41,8 +41,8 @@ The same shape for other agents: a code review item is a merged PR, its answer k
 From Anthropic's "Demystifying evals for AI agents".
 
 - **Grade the outcome, not the path.** Agents find valid routes you did not plan for. A grader that checks for the expected tool sequence fails a correct answer reached another way.
-- **Partial credit for tasks with several parts.** A triage that finds the cause but misses the scope scores better than one that finds neither, and a pass/fail score hides the difference.
-- **Two suites.** A capability suite holds hard items with a low pass rate, where progress shows. A regression suite holds items that pass near 100% and guards against breaking them. Move a capability item to regression once it passes reliably.
+- **Several parts, several checks.** Give each part of a task its own yes/no check, so a triage that finds the cause but misses the scope scores one of two, not zero.
+- **Two suites.** A capability suite holds hard items with a low pass rate, where progress shows. A regression suite holds items that pass near 100% and guards against breaking them. Move a capability item to regression per the evals skill, step 6.
 - **A grader that rejects correct answers over format is a broken grader.** One public benchmark went from 42% to 95% after its graders were fixed, with no change to the agent.
 - **Make graders hard to game.** Check the result itself (the file, the reply, the database row), not the agent's statement that it is done.
 - **Track cost next to accuracy:** tokens, latency, tool calls and tool errors per item. A change that holds accuracy but doubles the tool calls is a regression.

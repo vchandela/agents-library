@@ -26,7 +26,7 @@ from refgraph import ROOT, links
 NAME = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 HIDDEN = re.compile("[​-‏‪-‮⁠-⁤﻿]")
 MAX_WORDS = 3500
-# "Keep each SKILL.md under 20,000 characters" (references/adherence.md:35): after a compaction Claude Code keeps only the start of each skill.
+# "Keep each SKILL.md under 20,000 characters" (references/adherence.md, "Keeping rules in view"): after a compaction Claude Code keeps only the start of each skill.
 MAX_CHARS = 20000
 
 errors = []

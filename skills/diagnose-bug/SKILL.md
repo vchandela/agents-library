@@ -1,6 +1,6 @@
 ---
 name: diagnose-bug
-description: Use when something is broken, throwing, failing, flaky or slow and the cause is not yet known, before proposing a fix. Not for a QA pass hunting new defects; that is qa-live-site. Not for reviewing someone else's diff; that is review-pr.
+description: Use when something is broken, throwing, failing, flaky or slow and the cause is not yet known, before proposing a fix. Not for a QA pass hunting new defects; that is qa-live-site. Not for reviewing someone else's diff; that is review-pr. Not for triaging a red CI run or flaky tests across the suite; that is improve-codebase.
 ---
 
 # Diagnose a bug
@@ -20,7 +20,7 @@ Brief every probe and sub-agent with the goal, the constraints and the evidence 
 Read the whole error and stack trace first, and check what changed: recent commits, dependencies, config, environment. Then take the first loop that reaches the bug:
 
 1. A failing test at the seam where the bug shows.
-2. A curl or HTTP script against a local or staging instance; against production, read-only requests only, and ask first.
+2. A curl or HTTP script against a local or staging instance; against production, send read-only requests only, bounded as `references/shipping.md`, "A query against production", says.
 3. A CLI call with a fixture input, diffed against a known good output.
 4. A headless browser script that asserts on the page, the console or the network.
 5. A captured real request, payload or log, replayed locally through the code path, with tokens, cookies and personal data removed first.
@@ -46,7 +46,7 @@ Confirm the loop shows the failure the user described, not one nearby. Then cut 
 
 ## 4. Rank three to five hypotheses
 
-Write them all before testing any; one alone anchors on the first plausible idea. Each states its prediction: "If X is the cause, changing Y makes the bug go away." Show the list to the user, who may know one is already ruled out.
+Write them all before testing any; one alone anchors on the first plausible idea. Each states its prediction: "If X is the cause, changing Y makes the bug go away." Ask the user only when a hypothesis rests on a fact only they hold, in the rule-4 list; otherwise test them.
 
 ## 5. Probe one variable at a time
 

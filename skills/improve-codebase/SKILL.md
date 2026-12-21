@@ -83,7 +83,7 @@ Ask the agent: "What ideas do you have to relieve CI load in this repository? Li
 - Apply `references/performance-backend.md` and `references/performance-frontend.md` when the cost is in the product, not the pipeline.
 - Split the last 150 runs into waiting, setup and running at p50 and p95, and fix the biggest bucket first; it is rarely the tests. CI time is pushes × runs per push × minutes per run, so count catch-up runs too: they grow with the square of the merge rate, and with a merge queue the "require up to date" setting only adds them.
 - Common wins, each checked on this repo before and after: cancel a branch's replaced run (never on main), select PR tests by what the diff can reach and prove it by breaking a file on purpose, use every core before adding shards, shard by recorded test time, cache keyed by job and tool version and saved from main, blobless clones, and a short admission delay on main so superseded pushes never start.
-- A flake is a bug with an owner; 1,000 tests that each flake once in 1,000 runs make 63% of runs red. Give agents a cap on CI rounds per task, and enforce a pre-push check with a hook, because agents skipped a slow one on 69 of 104 pushes.
+- A flake is a bug with an owner; 1,000 tests that each flake once in 1,000 runs make 63% of runs red (1 − 0.999^1000). Give agents a cap on CI rounds per task, and enforce a pre-push check with a hook, because agents skipped a slow one on 69 of 104 pushes.
 - Three playbooks to start from, each with a prompt to hand an agent: [Pontus Abrahamsson's under-2-minutes prompt](https://x.com/pontusab/status/2121990184816484483), [Matt Gapp on CI and PR velocity](https://x.com/mattgapp/status/2122457922601198074) and [OpenClaw's 86.5% runner-hour cut](https://vincent.build/openclaw-ci-cost-reduction/) (all November 2026). Take their tools only where a side-by-side run on this repo says so.
 
 **Done when** the before and after are measured the same way, and no test or check was removed.
@@ -132,7 +132,7 @@ How:
 1. **Prove each "can never fail" claim with a mutation.** Break the code the test names (`references/testing.md`, "Mutation check before done"). The test stays green, so the claim holds. If it goes red, keep it.
 2. **Rewrite where the test also covers behaviour someone relies on.** `expect(cart._items.length).toBe(1)` becomes `expect(cart.total()).toBe(book.price)`.
 3. **Delete production code that existed only for the pruned tests,** such as a `_resetCacheForTests()` export.
-4. **One PR per area.** Each deletion gets a one-line reason naming its kind (past, nothing, implementation or duplicate), and the suite runs green before and after. This lane is the one place a test may be deleted. "The check stays" still holds everywhere else: never delete a test to make a lane pass, and while fix mode is on (`scripts/fix-mode.py`), its hook refuses the edit.
+4. **One PR per area.** Each deletion gets a one-line reason naming its kind (past, nothing, implementation or duplicate), and the suite runs green before and after. This lane is the one place a test may be deleted. "The check stays" still holds everywhere else, and while fix mode is on (`scripts/fix-mode.py`), its hook refuses the edit.
 
 **Done when** every test left would fail on a regression and only on one, no test asserts code that no longer exists, no two tests guard the same behaviour, and no production code exists only for tests. Adapted from caldoai's prune-tests skill (MIT, https://github.com/caldoai/skills), with the mutation proof, one PR per area and the fix-mode boundary added.
 
@@ -162,7 +162,7 @@ The PR body states what was found, the evidence command and its output, what cha
 ## Done when
 
 - [ ] One lane, one small change, and the evidence command named with its output.
-- [ ] No check, test, timeout or job was skipped, loosened or deleted; no live configuration was changed.
+- [ ] No check, test, timeout or job was skipped, loosened or deleted to make a lane pass; a test pruned in lane 8 has its one-line reason. No live config changed.
 - [ ] The safeguard and killswitch list was checked.
 - [ ] A human with the project's context can review the change from its body.
 - [ ] What was not checked is written down.

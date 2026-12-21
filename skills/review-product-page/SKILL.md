@@ -1,6 +1,6 @@
 ---
 name: review-product-page
-description: Use when a page or a first-run flow has to make a stranger act (homepage, landing, pricing, signup, onboarding) and it needs a product and copy review, or rewriting. Not for visual polish or code review.
+description: Use when a page or a first-run flow has to make a stranger act (homepage, landing, pricing, signup, onboarding) and it needs a product and copy review, or rewriting. Not for visual polish; that is design-ui. Not for a code review; that is review-pr.
 ---
 
 # Review a product page

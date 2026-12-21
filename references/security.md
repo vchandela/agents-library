@@ -2,7 +2,8 @@
 
 For every candidate, before reporting it: is the input attacker controlled, is
 the sink reachable, what is the blast radius, and is every step feasible? Then
-assign confidence: confirmed, likely, or needs verification. A missing header
+give it a verdict: confirmed, needs validation (name the one fact you could not see) or
+rejected, as review-security defines them. A missing header
 with nothing reachable behind it is a hardening note, not a finding.
 
 ## Accounts and roles

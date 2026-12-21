@@ -1,6 +1,6 @@
 ---
 name: understand-codebase
-description: Use when an unfamiliar repository needs to be understood by the decisions it made rather than by its file layout. Not for reviewing a change; that is review-pr.
+description: Use when an unfamiliar repository needs to be understood by the decisions it made rather than by its file layout. Not for reviewing a change; that is review-pr. Not for choosing the shape of a change; that is architect. Not for settling an open design question by building; that is prototype.
 ---
 
 # Understand a codebase

@@ -1,6 +1,6 @@
 ---
 name: evals
-description: Use when you need to know whether an LLM agent, a prompt, a model swap, a judge or a skill is good, or whether a change made it better or worse, before trusting or shipping it. Covers building the test set, grading, checking the grader, comparing versions and gating changes. Not for ordinary code tests with exact outputs; that is the testing reference in implement-plan. Not for finding why one run failed; that is diagnose-bug.
+description: Use when you need to know whether an LLM agent, a prompt, a model swap, a judge or a skill is good, or whether a change made it better or worse, before trusting or shipping it. Covers building the test set, grading, checking the grader, comparing versions and gating changes. Not for ordinary code tests with exact outputs; that is the testing reference in implement-plan. Not for finding why one run failed; that is diagnose-bug. Not for finding what goes wrong across a batch of your own transcripts; that is analyze-agent-transcripts.
 ---
 
 # Evals
