@@ -127,6 +127,8 @@ Write a table to <scratchpad>/research/factcheck-<files>.md and reply with only 
 
 Search tier 1 first, for every question. Every recommendation names its tier 1 basis, and when there is none the report says so plainly. Failure this prevents: on 21 Dec a design finding about agent confidence rested on niche support vendors alone; the labs' and Replit's evidence came in only after the user asked.
 
+**The same test picks what to research, not only whom to cite** (user, 21 Dec 2026: "we go by industry acceptance like we choose top companies so we are not wasting time and token over non-adopted practices and companies"). It holds for every research or design choice: a standard, a framework, a tool, a practice or a pattern is a candidate only when tier 1 organisations are shown to adopt it. Write the adopters beside each candidate with a link. A practice with no tier 1 adopter is named in one line as skipped and is not researched further, because studying it costs time and tokens and cannot carry a recommendation anyway.
+
 Then count the independent tier 1 organisations, products or papers that use an idea. One organisation counts once, however many posts it wrote. Show the dots and the count as the badge, and put the names in a tooltip.
 
 | Dots | Count | Reads as |

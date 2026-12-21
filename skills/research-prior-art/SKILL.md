@@ -27,6 +27,7 @@ Fill in the sub-agent prompt from `references/research-sources.md` for each slic
 
 - Search the problem, not the product. "How X does Y" finds marketing. "Y at scale", "Y postmortem" and "Y failed" find engineering.
 - Pair every "best practices" search with an "anti-patterns" or "what went wrong" search.
+- Research a standard, framework or practice only when tier 1 organisations are shown to adopt it; name each skipped one in a line and move on (`references/research-sources.md`, "Authority score").
 - Stop a slice when the last two searches repeat what is already found.
 - **Say when you are blocked, at once.** A rate limit, a spent search budget, a sign-in wall or a bot block is reported to the user as soon as it happens, not worked around in silence: the user can raise a limit or retry. Every sub-agent records each page it could not open in its gaps section. After the fan-out, retry the ones that matter (a reader proxy, an archived copy), and only then ask the user to download the few that still matter most, each with its link and why it matters. Keep that list short.
 
