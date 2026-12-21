@@ -40,13 +40,18 @@ Read these in full too, because the references above rely on them: `references/s
 
 ## Models
 
-| Session, stage | Model and effort |
-|---|---|
-| Author: spec and its research | Opus 5.5 medium |
-| Author: plan and PRs | Sonnet 5.5 high. A session can't switch itself: once the reviewer approves the spec, ask the user in your tab to run `/model sonnet` and `/effort high` |
-| Reviewer: every stage | Opus 5.5 medium |
+The coordinator picks the model and effort for each session and helper by its task, and changes them as the work changes (user, 21 Dec 2026). Defaults:
 
-The user set these on 11 Nov 2026 from cost per task (Artificial Analysis index, CursorBench): the spec decides the most, and a sound spec plus review makes coding work for Sonnet. A coordinator may start a small, fully specified job on Sonnet 5.5 high from the start.
+| Work | Model and effort |
+|---|---|
+| A search, a lookup, reading a file or a page | Haiku |
+| Building from an approved plan, a small fix | Sonnet 5.5 high |
+| A spec and its research, a review, hard debugging | Opus 5.5 medium |
+| The advisor session | Fable 5.2 medium |
+
+Anthropic runs this split (an Opus lead with Sonnet helpers beat Opus alone by 90%). A session can't switch itself: the user runs `/model` and `/effort` in its tab, or the coordinator restarts it.
+
+**The advisor.** One session on Fable 5.2 medium advises; it never writes code, reviews or approves. Threads the coordinator names (mainly Sonnet and stuck ones) message it at three moments: before committing to an approach, when the same error comes back, and before calling work done. Send the goal, the state file path, the `Settled decisions:` line and one question. Advice is a hypothesis (core rule 6); a clash goes to the reviewer. From Anthropic's advisor strategy (9 Apr 2026); a session because Claude Code's `/advisor` ends 5 Jan 2027 (user, 21 Dec 2026).
 
 ## Starting
 
