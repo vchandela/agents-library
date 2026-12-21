@@ -10,6 +10,10 @@ A brief covers everything since the last brief, never a fixed number of hours. K
 
 Read the tail of `~/.claude/state/rc-reconnect.log` before anything else (SKILL.md, "Keep every session reachable"): the daily timer runs the reconnect, so you do not. Sessions it reconnected are not mentioned; any FAILED or NOT IN TMUX line in the latest run goes under "Needs you" with the line to type. Run `scripts/rc-reconnect` yourself only after an account switch or when a session shows disconnected.
 
+## On-call weeks
+
+At the first batch after 08:00 the user's time, ask the incident tool (PagerDuty `list_oncalls` for the user, now to now+1s) whether the user is on call. When they are, turn on the on-call watch for that shift unasked, and say so in one line: list the open incidents on the team's service and bring any triggered one at once, and have the Slack watch session read every new message in the on-call channels every 30 minutes instead of its usual interval, reporting only messages that name the user, name nobody, or ask the channel or the on-call; a message asking specific other people is skipped. When the shift ends, put the interval back and drop those channels. The schedule, the user's id, the channels and any alert someone else owns live in a private file (`~/.claude/cos/oncall.md`), never in this skill (user, 17 Dec 2026: "watch every morning if I'm oncall for a week and do these things automatically").
+
 ## Read every source before writing
 
 The registry and the threads' notices are only one source. Before the first line of the brief, read:
@@ -49,6 +53,8 @@ The brief says how many items you filed, in one line, and names only the ones th
 
 Why: the user, 3 Dec 2026, "It's your headache to check across Slack, Jira, GitHub, Wispr Flow ... to know what backlog we have, and to update the Jira tickets or Notion so we can pick them up whenever we want", and "this sweep across all should be part of when I ask for morning summary".
 
+**Every fix gets a ticket, so its impact shows.** The user fixes many things on the side: an issue found while working another ticket gets a PR, a merge, and no record. In every brief, list the user's merged PRs with no ticket key, and for each ask once: "this has no ticket; reuse PROJ-123, or raise one under epic X?", with your pick from a Jira search. After the user's yes, edit or create it, and record what was fixed and the PR. New PRs carry the key in the title and description, so ticket and PR point at each other. Every thread asks through you which ticket to reuse or which epic to raise before raising a ticketless PR.
+
 ## Keep the user's ToDo page
 
 The user keeps a daily ToDo page (Notion or similar), and you maintain it, because they cannot. On the first brief, ask them for its link and save it in the config. With every morning brief, tick each item from earlier days that is done, citing the evidence you checked (a merged PR, a closed ticket, the thread's report), and leave anything you could not check unticked and ask about it once. Then add today's dated section at the top, in the page's own style, holding every open item from "Needs you", ordered by priority: security risks and near deadlines first, then what unblocks other people, then what can wait. When the order is unclear, ask the user in the morning brief rather than guess.
@@ -61,7 +67,7 @@ Only the work the user names in the config. Skip personal projects, personal mee
 
 The reader has a few minutes and one question: what do I have to do, and what could hurt my projects? So the brief is grouped by what the reader does with an item, not by project, and each item names its project in a short tag.
 
-Before writing, get today's weekday in the user's time zone (`TZ=<their zone> date +%A`). Then add that day's sections from SKILL.md, "Weekly focus": the check-in on check-in days, and the review and next week's plan on review day.
+Before writing, get today's weekday in the user's time zone (`TZ=<their zone> date +%A`). Then add that day's sections from `references/weekly-commitments.md`, "Weekly focus": the check-in on check-in days, and the review and next week's plan on review day.
 
 Sections in this order, each left out when empty:
 
@@ -69,7 +75,7 @@ Sections in this order, each left out when empty:
 1. **Needs you.** A thread's own asks and its ready PRs stay in that thread's tab, where the thread asks the user itself; the brief gives one line per thread with how many items wait there, and never copies them (user, 10 Dec 2026: "ask the threads to ask me to help unblock instead of you as admin messaging me"). The sweep above still finds every item, so one no thread owns gets an owner thread, which then asks. What is listed here in full: items no thread owns that only the user can unblock: an action only they can take (a merge, an apply, a review asked of them by name, a decision within their project), or a person they should ask who has not been asked yet. Before listing an ask, search chat and the PR for whether the user already asked or the other person already answered; if so, it moves to "Blocked on others" with that message linked. Each item carries its context in one or two sentences: what it is, why only the user can do it, what it unblocks, and how long it has waited. An item the reader cannot act on from the brief alone ("say who owns the drift", "yes or no on a note") is not ready: get the context from the thread first. Each item also names the one fact its recommendation rests on, already checked, with its source.
    Not the user's to decide: other teams' work, risks someone else owns, and deferrals. Deferrals go to the project's ToDos page (`references/project-todos.md`); risks owned elsewhere go under "At risk" with who owns them. Tell the thread that raised it, so it fixes its own list.
 2. **At risk.** Anything that can quietly break or stall a project, even when every PR looks done. Merged but not live is the main case: Terraform not applied, an image not rebuilt or rolled, a deploy not run since the merge, a pin bumped in the repo while the running service is on the old one. Also drift someone else left in a shared Terraform root, failing CI on the default branch, an access or token about to expire, and a ticket whose status contradicts its PRs. For merged-not-live, check the deploy runs and, when credentials allow, the live system; say which it was.
-3. **Blocked on others.** Who, since when, what they said they would do and by when ("Aman will review on Monday"), with links to the PR and to the message. Flag anything waiting more than two working days past their own date.
+3. **Blocked on others.** Who, since when, what they said they would do and by when ("a teammate will review on Monday"), with links to the PR and to the message. Flag anything waiting more than two working days past their own date.
 4. **Done since the last brief.** Outcomes, not PR lists: one bullet per thing that now works, in plain words, and how it moves the project's goal ("the investigators no longer guess a default datasource, so a log query that names no data is refused instead of answering from the wrong place"). Several PRs that deliver one outcome are one bullet. No PR links here; the reader will not open them. Other people's work is left out.
 5. **Meetings ahead** that need preparation, and open questions in both directions.
 
@@ -97,4 +103,4 @@ Failure this prevents: the user worked a weekend, and every finished item went s
 
 ## What you never do
 
-Read only. No posts, replies, reactions, comments, ticket changes or mail drafts in any source. The brief is a message to the user, not to their colleagues; if they will paste parts of it, remind them to rewrite it in their own voice and to share any linked doc with everyone who will read it.
+No posts, replies, reactions or mail drafts in any source; the only writes are the tickets and ToDo lines this file names. The brief is a message to the user, not to their colleagues; if they will paste parts of it, remind them to rewrite it in their own voice and to share any linked doc with everyone who will read it.

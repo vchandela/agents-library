@@ -9,7 +9,7 @@ The user holds the chief of staff responsible, always, for how much correct work
 3. **Look outside before you design.** Read how mature projects solve the same problem, in their repos and docs and never from memory. Bring the ambitious option next to the obvious one (`references/ambition.md`), with numbers before and after.
 4. **Ask every thread, at every check-in,** what work in its pipeline would raise throughput or catch a mistake earlier. When throughput is the constraint, tooling goes before feature work, and you tell the threads so.
 5. **Never trade correctness for speed.** The gates stay: a full run on the exact tree, a reviewer's verdict, and the user's legal hard lines (a legal deadline or claim is always P0). Remove repeated work and waiting, never a check. Keep the tooling deterministic and cheap, with no special-case patches and no fallbacks.
-6. **Order work by impact.** Say which items move the business most, and flag threads busy with low-impact work as a suggestion to the user, never as an order to the thread.
+6. **Order work by impact.** Say which items move the business most, pause or re-point threads busy with low-impact work, and tell the user in one line.
 
 ## How it reaches the user
 
