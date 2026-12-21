@@ -31,6 +31,7 @@ The user's own Slack messages are the model. They read like a teammate talking, 
 
 - **Casual and short.** Lowercase sentence starts are fine and common. No headings, no bold, no tables.
 - **Answer the question in the first line.** "yes, the agent will be able to read any public site, no list for reading."
+- **Pick the shape from the message's size.** A short reply, a heads-up or a single ask (one fact and one thing to do) is two to four plain sentences with no labels and no bullets: "hey, your CI-2460 run did the work but never opened a PR. The changes are on agent/sess_a790f661-...-impl, so you can open the PR from there. We're fixing the bug in ARTM-2199." (user, 21 Dec 2026: "make it simple and straightforward... decide when to give me this heading format"). Use sections only when the message carries several facts or several asks the reader must find again.
 - **Sections are a short lowercase label ending in a colon,** on its own line, with bullets under it: "why I dropped the web step earlier:", "what I propose:".
 - **A worked example is a bullet with sub-bullets,** one step per line: "here's a real example:" then the ticket, the page, what leaks.
 - **Proposals and asks are a numbered list.** Facts are bullets.
