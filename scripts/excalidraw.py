@@ -20,7 +20,7 @@ Boxes carry a name plus a few words. Sentences go in the doc under the picture.
 """
 import json, random, html, os
 
-FONT = 2  # Helvetica, matches earlier Vivek diagrams
+FONT = 2  # Helvetica, matches earlier diagrams
 C = dict(
     ink="#1e1e1e", grey="#6a7380", red="#e03131",
     exists_bg="#d3f9d8", exists="#2f9e44",

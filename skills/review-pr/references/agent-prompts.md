@@ -64,7 +64,7 @@ Current models follow the system prompt closely, and aggressive wording makes th
 ## Words that name a property
 
 A precise word asks for a whole property in one phrase; you can only ask for what you can name (poteto, X, 3 Dec 2026). Use the word in the brief:
-- **graceful degradation:** when a helper fails, the main path still works, slower (engineering principles; Artemis's warm pool is "an optimisation, never a dependency").
+- **graceful degradation:** when a helper fails, the main path still works, slower (engineering principles; a warm pool is "an optimisation, never a dependency").
 - **liveness, deadlock freedom, linearizability:** something good eventually happens; nothing waits forever; concurrent operations read as if they ran one at a time (system design, concurrency; state each as a property test).
 - **vacuously true:** a check that passes because nothing was checked, such as a grader whose file is missing.
 - **optimistic UI, perceived latency, progressive disclosure, information scent:** show the result before the server confirms it; make waiting feel short; detail on demand; links that say where they lead (the UI quality reference).

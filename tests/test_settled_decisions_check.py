@@ -41,7 +41,7 @@ class SettledDecisionsCheck(unittest.TestCase):
             assert run(agent("find the file", kind)).returncode == 0
 
     def test_review_request_needs_the_line(self):
-        message = "[ship arc] round 2 review request: plan v3\nPrinciples check: x.py:1"
+        message = "[ship infra] round 2 review request: plan v3\nPrinciples check: x.py:1"
         event = {"tool_name": "SendMessage", "tool_input": {"to": "r", "message": message}}
         assert run(event).returncode == 2
         event["tool_input"]["message"] = message + "\nSettled decisions: none"

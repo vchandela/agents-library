@@ -20,13 +20,13 @@ class PrLinksCheck(unittest.TestCase):
         self.assertEqual(run("Runbook merges will ask you about #340 in its tab."), 2)
 
     def test_a_linked_pr_passes(self):
-        self.assertEqual(run("Merge [artemis #2616](https://github.com/acme/artemis/pull/2616) next."), 0)
+        self.assertEqual(run("Merge [widget #2616](https://github.com/acme/widget/pull/2616) next."), 0)
 
     def test_a_number_inside_a_url_or_code_passes(self):
         self.assertEqual(run("See https://github.com/acme/x/pull/84 and `git show #123`."), 0)
 
     def test_channel_names_and_single_digits_pass(self):
-        self.assertEqual(run("It posts to #artemis-alerts, and step #3 checks it."), 0)
+        self.assertEqual(run("It posts to #widget-alerts, and step #3 checks it."), 0)
 
     def test_the_rewrite_turn_passes(self):
         self.assertEqual(run("About #340.", active=True), 0)
