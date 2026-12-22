@@ -129,7 +129,7 @@ How tasks and pairs are managed is solely yours (user, 30 Nov 2026; `references/
 
 ## Reuse before you launch, and starting new sessions
 
-Every session costs memory, CPU and the user's attention, so reuse an idle or waiting session before you launch one, and match the crew to the task: a one-off task gets one author, a pair is for a spec, several PRs or real risk. Hard tasks run at most 5 pairs at once, and no more than 6 author-review pairs and 12 sessions are live in total (solo authors and watch sessions take seats too). The steps (read the load, match, hand over, launch only when nothing fits, the split, the ceiling, the provider, the wiring) are in `references/priorities.md`, "Reuse before you launch" and "Starting new sessions".
+Every session costs memory, CPU and the user's attention, so reuse an idle or waiting session before you launch one, and match the crew to the task: a one-off task gets one author, a pair is for a spec, several PRs or real risk. Hard tasks run at most 5 pairs at once, and no more than 6 author-review pairs and 3 standalone authors are live in total, split by project as `references/priorities.md` says. The steps (read the load, match, hand over, launch only when nothing fits, the split, the ceiling, the provider, the wiring) are in `references/priorities.md`, "Reuse before you launch" and "Starting new sessions".
 
 ## Keep every session reachable
 Remote Control drops every session when the CLI's login changes, and only `/remote-control` typed into the session brings it back. So every session runs in tmux, launched with `scripts/warp-claude`. Machine setup, reconnecting and moving a session into tmux are in `reachable-sessions.md`, next to this file.
