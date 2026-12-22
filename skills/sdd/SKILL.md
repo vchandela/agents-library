@@ -40,18 +40,7 @@ Read these in full too, because the references above rely on them: `references/s
 
 ## Models
 
-The coordinator picks the model and effort for each session and helper by its task, and changes them as the work changes (user, 21 Dec 2026). Defaults:
-
-| Work | Model and effort |
-|---|---|
-| A search, a lookup, reading a file or a page | Haiku |
-| Building from an approved plan, a small fix | Sonnet 5.5 high |
-| A spec and its research, a review, hard debugging | Opus 5.5 medium |
-| A second opinion | a subagent with model `fable` (Fable 5.1) |
-
-A session can't switch itself: the user runs `/model` and `/effort` in its tab, or the coordinator restarts it.
-
-**A second opinion.** Any thread may launch a fresh subagent with model `fable` (Fable 5.1): before committing to an approach, when the same error comes back, or before calling work done. Its brief is blind: the question, the options stated neutrally, the `Settled decisions:` line and links to the evidence, never the thread's own pick, because a model leans toward the answer it is shown (Sharma et al., 2023). It answers with a verdict, its confidence, its evidence and the best case against itself (core rule 6). No shared advisor session (user, 21 Dec 2026).
+Which model and effort each kind of work runs on, how to launch by short name, and how a second opinion works are in `references/models.md`. Read it before you launch or restart a session.
 
 ## Starting
 

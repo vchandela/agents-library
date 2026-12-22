@@ -6,6 +6,7 @@ Three rules hold on every surface:
 
 - **A colon starts a list, on new lines.** When a sentence ends with a colon, put what follows on new lines as bullets or numbers. Never run the items on inline after the colon. Example: "one thing so we're on the same page:" then three bullets, each on its own line.
 - **Each bullet is a full, short sentence.** Never a label, never a fragment.
+- **A quote or code block inside a list is indented under its bullet.** Otherwise Markdown ends the list there and starts a new one; Opus 5.6 drops this indent more often than 5.5 did (Anthropic's prompting guide for Opus 5.6).
 - **A summary of what someone said quotes them or paraphrases them closely.** Never credit them with an inference they did not state. Example: if a teammate wrote "the pool ran dry twice", do not write "they think the pool is too small" (Jane Street's `socratic-tutor`).
 
 ## Chat with the user

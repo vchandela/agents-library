@@ -38,7 +38,7 @@
 Detectors and readers catch the shape of a page before its words.
 
 - **In a blog post or a tech doc for outside readers, use prose for an argument and a list only for parallel items.** Specs, plans, chat replies and paste-ready drafts use bullets, as `references/respect-human-attention.md`, "Bullets, not walls", says. A doc where every section is bullets with a bold lead-in reads as generated, even when each sentence is clean. Keep bold lead-ins for at most one list in a doc, and put a sentence between a heading and any list under it.
-- **Vary the length within the 25-word cap** in `references/core.md` rule 3. At least one sentence in eight has eight words or fewer, and a paragraph can be one sentence when the point needs only one.
+- **Vary the length within the 25-word cap** in `references/core.md` rule 3. On Opus 5.6, aim for about 20, because Anthropic says it runs slightly over a stated limit. At least one sentence in eight has eight words or fewer, and a paragraph can be one sentence when the point needs only one.
 - **Name the subject.** Don't open a sentence with a bare "This", "That" or "These", and never open a paragraph that way. Don't open with a count ("Two risks."). Don't give a system a person's verb ("the data tells us").
 - **Don't stack the clean-model constructions.** One cleft ("What takes the time is…"), one trailing ", making it easier to…", or one "X lives in Y" is fine. Several on a page is a cadence.
 - **Don't put on the costume.** Forced lowercase, staccato fragments, slang or contorted sentences that dodge a dash are their own tell. Make a real choice of words instead.

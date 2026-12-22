@@ -37,9 +37,9 @@ Current models follow the system prompt closely, and aggressive wording makes th
 
 ## What each model needs
 
-**Claude Opus 5 and 5.5.**
+**Claude Opus 5, 5.5 and 5.6.**
 - Delete generic self-checks: "double-check your work", "verify before finishing", "use a sub-agent to verify". Opus 5 verifies on its own, and these lines cause over-verification: more tokens and latency, with no gain in quality. A named, runnable check stays ("run `pytest tests/x.py`"), and so does a separate reviewer step by design (see Review and finder prompts).
-- Do not ask it to write out its reasoning, or to "think step by step" in the reply. Thinking is always on in Opus 5.5. A prompt that pushes it to reproduce its reasoning in the response can be declined with the `reasoning_extraction` refusal, which the server does not retry on a fallback model. Asking for a short explanation of the answer, a cause chain or cited evidence in a report is fine.
+- Do not ask it to write out its reasoning, or to "think step by step" in the reply. Thinking is always on from Opus 5.5. A prompt that pushes it to reproduce its reasoning in the response can be declined with the `reasoning_extraction` refusal, which the server does not retry on a fallback model. Opus 5.6 refuses more of these, including a prompt that asks for a `<thinking>` section in the reply (Anthropic's Opus 5.6 migration guide, 21 Dec 2026). Asking for a short explanation of the answer, a cause chain or cited evidence in a report is fine.
 - Pin the scope on narrow tasks. Opus 5 widens or transforms a task. Anthropic's sentence: "Deliver what was asked, at the scope intended."
 - Say when not to delegate. It spawns sub-agents readily, including to check its own work.
 - For long documents, say how long and what a short version must keep. Opus 5 writes longer.
