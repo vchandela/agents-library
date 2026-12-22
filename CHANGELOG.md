@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Changed
+- `research-prior-art` always searches two sides, the industry and the repo's and organisation's own conventions, and `sdd` always runs it as its first step (the user, 22 Dec 2026).
+- `code-ship` is renamed `sdd` (`/sdd`, spec-driven development; the user, 22 Dec 2026). `scripts/session-rules.py` sends a session that used an older name to the new one. The `[ship <topic>]` message tag that the review-request hook matches is unchanged.
 - `scripts/fix-mode.py` and a PreToolUse hook: while a checkout is in fix mode, edits that change or delete lines of an existing test are refused, so a fix changes the code, not the test; `diagnose-bug` turns it on before the fix (the user, 14 Dec 2026, from Anthropic's AI-native SDLC playbook).
 - `code-ship` books the first-hour check on the author's cron at merge, including the PR's "What to watch" line, and fixes a failure through normal review; `analyze-agent-transcripts` gains "Rules to retire", counting each hook's right and wrong firings (the user, 14 Dec 2026).
 - Kept from five articles (Ramp/Arcanist, Warp, Addy Osmani, Anthropic's AI-native SDLC playbook) on 14 Dec 2026: core rule 6 restarts from a fresh brief after the same correction fails twice; optional review findings go in one comment of at most five, never as inline threads; `write-spec`'s first round asks who asked, how we will know it worked and what would make us stop, and the coordinator records who asked before assigning a task; `implement-plan` writes five answers before any unattended run, including a spend or turn limit; `merge-risk` gains "Lower the risk before the hand-off"; recordings are trimmed of dead time (the user).

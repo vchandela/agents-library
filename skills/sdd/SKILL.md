@@ -1,12 +1,12 @@
 ---
-name: code-ship
-description: Use when the user says /code-ship followed by the reviewer session's process ID and what to build, to run spec, plan and PR through a separate reviewer session and the user's approval at each stage, until the PR merges. Also used by the reviewer session when a "[ship" review request arrives.
+name: sdd
+description: Use when the user says /sdd followed by the reviewer session's process ID and what to build, to run spec, plan and PR through a separate reviewer session and the user's approval at each stage, until the PR merges. Also used by the reviewer session when a "[ship" review request arrives.
 hooks:
   PreToolUse:
     - matcher: "Bash"
       hooks:
         - type: command
-          command: 'p="$CLAUDE_PLUGIN_ROOT/skills/code-ship/scripts/refuse-gh-pr-merge.py"; [ -f "$p" ] || p="$CLAUDE_PROJECT_DIR/.claude/skills/code-ship/scripts/refuse-gh-pr-merge.py"; [ -f "$p" ] || p="$HOME/.claude/skills/code-ship/scripts/refuse-gh-pr-merge.py"; [ -f "$p" ] || exit 0; python3 "$p"'
+          command: 'p="$CLAUDE_PLUGIN_ROOT/skills/sdd/scripts/refuse-gh-pr-merge.py"; [ -f "$p" ] || p="$CLAUDE_PROJECT_DIR/.claude/skills/sdd/scripts/refuse-gh-pr-merge.py"; [ -f "$p" ] || p="$HOME/.claude/skills/sdd/scripts/refuse-gh-pr-merge.py"; [ -f "$p" ] || exit 0; python3 "$p"'
           timeout: 10
 ---
 
@@ -15,11 +15,11 @@ hooks:
 One command runs the whole pipeline. You (the author) write each stage, and a separate reviewer session reviews it until it approves. The user reviews the spec and the plan together, once the reviewer has approved both: after the reviewer approves the spec, write the plan without waiting for the user. The user then approves the PR stage on its own.
 
 ```
-/code-ship 62540 <what to build>     (62540: the number in the reviewer's /status Peer address)
+/sdd 62540 <what to build>     (62540: the number in the reviewer's /status Peer address)
 
  author (you)                        reviewer session                user
  ────────────                        ────────────────                ────
- stage: spec ─► plan ─► pr ─► merged
+ research ─► stage: spec ─► plan ─► pr ─► merged
    │
    ├─ write or revise ─────────────► review (3 rounds per approach)
    │◄──────────── verdict + findings ┘      ▲
@@ -33,7 +33,7 @@ One command runs the whole pipeline. You (the author) write each stage, and a se
    │◄────────────────────────────────────────── "approved"  → next stage
 ```
 
-Apply `references/handoff-protocol.md`. The stage skills do the work: `write-spec`, `write-plan`, `implement-plan` for you, `review-plan` (spec and plan) and `review-pr` for the reviewer.
+Apply `references/handoff-protocol.md`. The stage skills do the work: `research-prior-art` first, then `write-spec`, `write-plan`, `implement-plan` for you, `review-plan` (spec and plan) and `review-pr` for the reviewer.
 This skill also names `references/engineering-principles.md`, `references/testing.md`, `references/verification.md`, `references/visuals.md`, `references/human-time.md`, `references/review-evals.md`, `references/risk-tiers.md`, so every reference it needs is one level from this file.
 
 Read these in full too, because the references above rely on them: `references/ship-flow.md`, `references/shipping.md`, `references/judgement.md`, `references/core.md`, `references/explaining.md`, `references/machine-tells.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.
@@ -49,18 +49,19 @@ The coordinator picks the model and effort for each session and helper by its ta
 | A spec and its research, a review, hard debugging | Opus 5.5 medium |
 | A second opinion | a subagent with model `fable` (Fable 5.1) |
 
-Anthropic runs this split (an Opus lead with Sonnet helpers beat Opus alone by 90%). A session can't switch itself: the user runs `/model` and `/effort` in its tab, or the coordinator restarts it.
+A session can't switch itself: the user runs `/model` and `/effort` in its tab, or the coordinator restarts it.
 
 **A second opinion.** Any thread may launch a fresh subagent with model `fable` (Fable 5.1): before committing to an approach, when the same error comes back, or before calling work done. Its brief is blind: the question, the options stated neutrally, the `Settled decisions:` line and links to the evidence, never the thread's own pick, because a model leans toward the answer it is shown (Sharma et al., 2023). It answers with a verdict, its confidence, its evidence and the best case against itself (core rule 6). No shared advisor session (user, 21 Dec 2026).
 
 ## Starting
 
-**`/code-ship <number> <text>`**. The user opens a fresh session for the reviewer, runs `/status` there and gives the number in its **Peer address** (`uds:/tmp/cc-socks/62540.sock` → `/code-ship 62540 ...`). It is that session's process ID, unique among running sessions. Send to `uds:/tmp/cc-socks/<number>.sock`. A full address or a name ListAgents shows in place of the number works too. Session IDs and the `/status` session name do not: SendMessage refuses them. `<text>` plus this conversation is the brief. When the project's docs disagree, the newest one wins: check each source's date.
+**`/sdd <number> <text>`**. The user opens a fresh session for the reviewer, runs `/status` there and gives the number in its **Peer address** (`uds:/tmp/cc-socks/62540.sock` → `/sdd 62540 ...`). It is that session's process ID, unique among running sessions. Send to `uds:/tmp/cc-socks/<number>.sock`. A full address or a name ListAgents shows in place of the number works too. Session IDs and the `/status` session name do not: SendMessage refuses them. `<text>` plus this conversation is the brief. When the project's docs disagree, the newest one wins: check each source's date.
 
-- Send the reviewer a first message: `[ship <topic>] you are the reviewer`, the state file path, a `Settled decisions:` line (each decision the user settled, or "none"), and "load the code-ship skill and follow As the reviewer, and launch `explain-simply` before you write anything a person reads, naming both skills in your first reply". It needs nothing typed by the user.
+- Send the reviewer a first message: `[ship <topic>] you are the reviewer`, the state file path, a `Settled decisions:` line (each decision the user settled, or "none"), and "load the sdd skill and follow As the reviewer, and launch `explain-simply` before you write anything a person reads, naming both skills in your first reply". It needs nothing typed by the user.
 - If the send fails or the address is this session's own, tell the user and stop.
-- **`/code-ship`** alone: list the flows in `~/.claude/flows/` and resume the one the user picks.
+- **`/sdd`** alone: list the flows in `~/.claude/flows/` and resume the one the user picks.
 - Pick the first stage from the brief: spec, unless the user says an approved spec or plan already exists.
+- **Research is always the first step.** Launch `research-prior-art` before the spec: the industry plus the repo's and organisation's own conventions, quick depth for a small change. A flow that starts from an approved spec reuses its research.
 - **Before the first stage, ask the user two things in one message**, each with your guess. These are admin choices: always ask, on every new flow and every resume (show what the state file recorded and ask if it still holds). Never take them from another flow or from memory without asking.
   1. **Where the approved artifacts go.** Each task has its own store, usually a Notion hub page. Propose the one this conversation already uses, if any. Each approved spec and plan (docs and artifacts) then gets one link there, added only after the user approves it. Never individual PRs: a hub page holds child docs and artifacts only. Never a draft. Ask in the same question whether you may add the link yourself; if not, give the user the line to paste. The same page holds the project's ToDos: apply `references/project-todos.md` (every deferral from any source, the same turn, kept current by adding, updating, ticking and deleting).
   2. **Which Jira tickets this belongs to.** Search first (`assignee = currentUser()`, open, matching the brief) and propose the likely ones. Record them only. Never update Jira per PR: at a milestone the user names, draft one update and the user decides.
@@ -77,7 +78,7 @@ Every flow keeps one JSON state file in `~/.claude/flows/` that records the topi
 
 1. **Shape first**, as write-spec's "Shape before spec" says, for the plan as well as the spec: the reviewer never sees a document whose shape the user has not settled.
    **Write or revise** with the stage's skill. Publish the artifact (spec, plan) or push the branches (PR). The PR stage is a stack of atomic PRs by default: each one builds, passes CI and is reviewable alone, and the plan names the cut. One big PR only when the user agrees to it in the plan. Push the stack linear as `references/stacked-prs.md` says: every fix is an ordinary commit on the branch that owns it (user, 21 Dec 2026). Every commit message ends with a trailer saying how it was verified, the command and its result, or `none`: `Verified: pytest tests/test_cart.py (green)`. One `git log --grep` then lists the commits nobody checked; `scripts/verified-trailer-log.py` logs each commit with or without it, never blocking. Spec questions the user must decide go to the user first, as `write-spec` says; the reviewer never answers them.
-2. **Send a review request** with SendMessage. First line: `[ship <topic>] <stage> v<n> round <r>: review request`. Second line names the skill to load: `use review-plan` for a spec or plan, `use review-pr` for a PR, so a reviewer that lost its context still knows. Then: the artifact the rule names, with its link and source path (`references/handoff-protocol.md`, "The hand-off leads with its artifact"), the contract it must meet (the brief for a spec, the reviewer-approved spec for a plan, the approved plan for a PR), `base_commit..HEAD` and the PR for code, the state file path, and the user's standing rules. Never your own verdict on it. Last, a `Principles check` section: one line per rule of the always-loaded technical index that the change touches, each with its verdict and a `file:line`. `scripts/review-request-check.py` refuses a request without it, and a transcript review on 14 Dec 2026 found 52 refusals, because threads wrote the request from this list and the section was not on it. Start every request from this skeleton:
+2. **Send a review request** with SendMessage. First line: `[ship <topic>] <stage> v<n> round <r>: review request`. Second line names the skill to load: `use review-plan` for a spec or plan, `use review-pr` for a PR, so a reviewer that lost its context still knows. Then: the artifact the rule names, with its link and source path (`references/handoff-protocol.md`, "The hand-off leads with its artifact"), the contract it must meet (the brief for a spec, the reviewer-approved spec for a plan, the approved plan for a PR), `base_commit..HEAD` and the PR for code, the state file path, and the user's standing rules. Never your own verdict on it. Last, a `Principles check` section: one line per rule of the always-loaded technical index that the change touches, each with its verdict and a `file:line`. `scripts/review-request-check.py` refuses a request without it. Start every request from this skeleton:
 
    ```
    [ship <topic>] <stage> v<n> round <r>: review request

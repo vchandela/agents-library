@@ -26,7 +26,8 @@ WRITING_SKILL = "explain-simply"
 # A skill renamed in this library: a session that launched the old name before a
 # compaction must re-launch the new one. `ship` became `code-ship` on 8 Dec 2026,
 # because Claude Code's own /ship won over ours; the bare name now loads Claude's.
-RENAMED = {"ship": "code-ship"}
+# `code-ship` became `sdd` on 22 Dec 2026, the name the user's team uses for the flow.
+RENAMED = {"ship": "sdd", "code-ship": "sdd"}
 
 
 def skills_used(transcript_path: str) -> list[str]:

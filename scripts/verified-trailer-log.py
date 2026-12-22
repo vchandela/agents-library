@@ -2,7 +2,7 @@
 """PreToolUse hook on Bash: log whether a `git commit` says how the change was verified.
 
 Every commit carries a trailer line `Verified: <the command that showed it works and its result>`,
-or `Verified: none` when nothing was run (skills/code-ship/SKILL.md). One query over the history
+or `Verified: none` when nothing was run (skills/sdd/SKILL.md). One query over the history
 then lists the commits nobody checked. The Claude Code team stamps every commit this way, "none"
 included (claude.dev, "How the Claude Code team thinks about verification", 16 Nov 2026).
 

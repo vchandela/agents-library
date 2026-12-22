@@ -372,7 +372,7 @@ class IndustryLine(GateTest):
 
 
 class LocalDocInReply(GateTest):
-    """A final reply hands a spec or plan over as an artifact link, never a local path (code-ship step 5)."""
+    """A final reply hands a spec or plan over as an artifact link, never a local path (sdd step 5)."""
 
     def test_a_reply_naming_a_local_plan_file_goes_back_once(self):
         code, err = self.rig([]).run(stop("The plan is approved: ~/.claude/flows/artm-2197/plan.md. Can you look?"))

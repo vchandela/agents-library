@@ -9,7 +9,7 @@
    cites at least one file:line, the rule in references/tech-index.md ("A review
    request -> carries a Principles check"). A spec, plan or design request also needs an
    "Industry:" line with a link to an outside source (references/core.md rule 10) and the
-   published artifact link of the doc (code-ship step 1). Every other message passes untouched.
+   published artifact link of the doc (sdd step 1). Every other message passes untouched.
 
    A final reply (Stop) that names a local spec or plan file (~/.claude/flows or a scratchpad)
    with no artifact link goes back once, so the agent publishes it and gives the link.
@@ -73,7 +73,7 @@ _CITATION = re.compile(r"[\w./-]+\.\w+:\d+")
 _DESIGN_REQUEST = re.compile(r"^\[ship [^\]]*\]\s*(spec|plan|design)\b", re.IGNORECASE)
 _INDUSTRY = re.compile(r"^\s*[-*]?\s*industry\b[^\n]*https?://", re.IGNORECASE | re.MULTILINE)
 # A spec, plan or design is handed over as a published artifact link, never as a local file
-# (code-ship step 1 and step 5, write-spec, write-plan). On 22 Dec 2026 two of four author threads
+# (sdd step 1 and step 5, write-spec, write-plan). On 22 Dec 2026 two of four author threads
 # had handed a reviewer or the user a ~/.claude/flows or scratchpad .md path; the skills said
 # publish, and nothing checked it.
 _ARTIFACT = re.compile(r"claude\.ai/(?:code/)?artifact/[\w-]+")
@@ -129,7 +129,7 @@ def review_request_check(event: dict) -> int:
             print(
                 "Blocked: a spec, plan or design review request needs the published artifact link "
                 "(https://claude.ai/code/artifact/...), not a local file path. Publish the doc with the "
-                "Artifact tool (code-ship step 1) and put its link in the request, then send again.",
+                "Artifact tool (sdd step 1) and put its link in the request, then send again.",
                 file=sys.stderr,
             )
             return 2
@@ -286,7 +286,7 @@ def hand_off_gate(event: dict) -> int:
 
 def local_doc_check(event: dict) -> int:
     """A final reply that hands the user a spec or plan as a local file, with no artifact link, goes
-    back once so the agent publishes it and sends the link (code-ship step 5)."""
+    back once so the agent publishes it and sends the link (sdd step 5)."""
     if event.get("hook_event_name") != "Stop" or event.get("stop_hook_active"):
         return 0
     text = str(event.get("last_assistant_message") or "")
@@ -294,7 +294,7 @@ def local_doc_check(event: dict) -> int:
     if not found or _ARTIFACT.search(text):
         return 0
     print(f"This reply hands over {found.group(0)} as a local file. The user reads specs and plans as "
-          "published artifacts: publish it with the Artifact tool (code-ship step 1), then give the link "
+          "published artifacts: publish it with the Artifact tool (sdd step 1), then give the link "
           "in place of the path.", file=sys.stderr)
     return 2
 

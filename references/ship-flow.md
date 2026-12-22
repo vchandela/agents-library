@@ -1,6 +1,6 @@
 # Ship flow details
 
-The parts of the `code-ship` skill that every pair reads in full but that do not need to sit in the skill file. The skill's own file keeps the stages, the loop and the reviewer rules.
+The parts of the `sdd` skill that every pair reads in full but that do not need to sit in the skill file. The skill's own file keeps the stages, the loop and the reviewer rules.
 
 ## The state file
 
@@ -32,6 +32,14 @@ When `~/.claude/cos/coordinator` exists, the user runs a chief-of-staff session 
 - **Ask the coordinator first when you're stuck on something simple**, such as how to hand the user a command (`references/shipping.md`, "A command the user runs"), which thread owns a piece, or how another thread did something. The coordinator sees every thread. Ask the user only what the coordinator can't answer (user, 13 Nov). Access and permissions come here too: the coordinator keeps `~/.claude/cos/access-map.md` (how to read production, what is already allowed), so read it first. If neither of you knows, or you are at all unsure that an action is allowed, safe or wanted, the user answers before you act. Never decide on a guess.
 - **Ask the coordinator for more author and reviewer pairs** when parts of the work could move in parallel. Send: each new thread's name, what it owns, the repo and files it touches (no two threads on the same files), and a one-paragraph brief. The coordinator brings it to the user, launches the pairs once the user agrees, and tells you their names. Never start sessions yourself.
 - **Report the trend, not the PRs.** Send the weekly trend: findings by class, how many survived, and rounds per merge from the state file's `findings`, beside the revert count from `git log --since=<week> --grep='^Revert'` on the default branch and the incident count from the repo's incident log when it keeps one. Never a per-PR list; the user reads the trend.
+
+## Why a review request starts from the skeleton
+
+A transcript review on 14 Dec 2026 found 52 refused requests, because threads wrote the request from a list that left out the Principles check.
+
+## Why the models are split
+
+Anthropic runs the split in the skill's Models table: an Opus lead with Sonnet helpers beat Opus alone by 90%.
 
 ## Gotchas
 

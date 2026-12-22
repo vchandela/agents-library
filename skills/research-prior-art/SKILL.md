@@ -1,6 +1,6 @@
 ---
 name: research-prior-art
-description: Use when you are about to design something, or are new to a technical topic, and need to know how labs, companies, open source projects and papers already solve it and how widely each idea is used. Not for reading one specific repo; that is understand-codebase. Not for explaining a system you already have; that is explain-simply.
+description: Use when you are about to design something, or are new to a technical topic, and need to know how labs, companies, open source projects and papers already solve it, what your own repo and organisation already do, and how widely each idea is used. Not for reading one specific repo; that is understand-codebase. Not for explaining a system you already have; that is explain-simply.
 ---
 
 # Research prior art
@@ -19,7 +19,16 @@ The references this skill names rely on these, so read them in full too: `refere
 - Say the depth out loud. **Quick** is one agent and a handful of searches. **Comparison** is one agent per option. **Landscape** is the full fan-out below.
 - Start from the problem, not the current design. If the team already assumes an architecture, list it as one option to test, not the frame.
 
-## 2. Fan out, one slice per source type
+## 2. Search both sides: the industry and your own conventions
+
+Every run covers both, at every depth, and the report leads with both.
+
+- **The industry:** how strong teams outside solve the problem (the slices below).
+- **Your own repo and organisation:** how this problem, or its nearest neighbour, is already solved in the target repo, its sibling repos, shared modules and templates, design docs and decision records. Search the code first and cite `file:line` on the default branch; a doc shows the intent, the code shows the practice.
+- **Compare them.** Say where they agree, where they differ and why. When they differ, choose as `references/engineering-principles.md` says ("Industry convergence first, the repo's convention second, never neither").
+- **No convention found is a finding.** Name the repos and terms you searched, so the reader knows this would be the first of its kind.
+
+## 3. Fan out, one slice per source type
 
 For a landscape, launch one sub-agent per source type in `references/research-sources.md` (frontier labs, vendors, engineering blogs, open source, papers, community, talks, the user's own material), in parallel. Slice by source type, not by keyword, so slices do not overlap.
 
@@ -35,7 +44,7 @@ Fill in the sub-agent prompt from `references/research-sources.md` for each slic
 
 When the user wants it exhaustive, or a handful of companies matter most, run the per-company sweep in `references/research-sources.md` after the first pass, one agent per company plus one each for papers, open source and community.
 
-## 3. Merge by idea, count organisations
+## 4. Merge by idea, count organisations
 
 - Merge by idea, not by URL. The same idea under two names is one idea. A repost, a summary site or a vendor quoting its customer counts once.
 - Give each idea an authority badge from the number of independent tier 1 organisations using it (frontier labs, market leaders, teams with strong research or engineering), plus its strongest evidence tag. A niche startup is context only and never carries a recommendation. The rubric is in `references/research-sources.md`.
@@ -43,7 +52,7 @@ When the user wants it exhaustive, or a handful of companies matter most, run th
 - Treat what you found as inspiration, not the answer. After the count, reason from the problem to your own conclusion and say where it differs from the field and why; the most common pattern is a candidate, never the verdict (a practitioner's post, Dec 2026: "assume everything is false ... get to your own conclusions").
 - Sort every idea and gap Now, Later or Drop per `references/judgement.md`. Send one follow-up round, only for gaps that block a Now decision, then stop; a second round needs the user's yes.
 
-## 4. Fact-check, in a separate agent
+## 5. Fact-check, in a separate agent
 
 Mandatory before anything reaches the reader. A fresh agent gets the findings files and the link list, not the reasoning, re-opens every cited source and marks each claim: confirmed, wrong (with the correct version), partly right, or unreachable.
 
@@ -51,7 +60,7 @@ Mandatory before anything reaches the reader. A fresh agent gets the findings fi
 - Cut or fix every wrong claim. Open every source another way before giving up on it (a reader proxy, an archive, the user's download); only what still cannot be opened after that is labelled unverified, with the ask that would open it. A sub-agent saying it read a page is not evidence.
 - If the research turns up exposed secrets or other security problems in the user's material, tell the user at once, without copying the values.
 
-## 5. Report
+## 6. Report
 
 Follow `references/research-sources.md`, "Report shape". An empty result is information: report it as unexamined, never as validation.
 
@@ -73,6 +82,6 @@ Discuss in chat before rewriting a page the user is reading. Answer each questio
 
 ## Done when
 
-The brief and its question tree were confirmed. The report ends with the branches not explored, each with what it would change, so the user picks the next one instead of having to think of it. Every source type was searched, or skipped with a reason. Every claim has a link that the fact-check agent re-opened, and every correction is applied. Every idea has a badge and an evidence tag. The visuals checklist in `references/visuals.md` passes. The report opens with one picture, walks the steps with real examples, and ends with what was not found.
+The brief and its question tree were confirmed. Both sides were searched, the industry and your own repo and organisation, and the report compares them. The report ends with the branches not explored, each with what it would change, so the user picks the next one instead of having to think of it. Every source type was searched, or skipped with a reason. Every claim has a link that the fact-check agent re-opened, and every correction is applied. Every idea has a badge and an evidence tag. The visuals checklist in `references/visuals.md` passes. The report opens with one picture, walks the steps with real examples, and ends with what was not found.
 
 The references above also point to these, so read them in full too: `references/explaining.md`, `references/handoff-protocol.md`, `references/machine-tells.md`, `references/shipping.md`, `references/writing-surfaces.md`, `references/writing-voice.md`.
