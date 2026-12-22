@@ -8,8 +8,11 @@
    "review request". It passes only when it has a "Principles check" section that
    cites at least one file:line, the rule in references/tech-index.md ("A review
    request -> carries a Principles check"). A spec, plan or design request also needs an
-   "Industry:" line with a link to an outside source (references/core.md rule 10). Every other
-   message passes untouched.
+   "Industry:" line with a link to an outside source (references/core.md rule 10) and the
+   published artifact link of the doc (code-ship step 1). Every other message passes untouched.
+
+   A final reply (Stop) that names a local spec or plan file (~/.claude/flows or a scratchpad)
+   with no artifact link goes back once, so the agent publishes it and gives the link.
 
    Exit 2 blocks the send and shows the reason to the agent, as the Claude Code
    hooks docs describe for PreToolUse.
@@ -69,6 +72,17 @@ _CITATION = re.compile(r"[\w./-]+\.\w+:\d+")
 # stage is not taken for a plan request.
 _DESIGN_REQUEST = re.compile(r"^\[ship [^\]]*\]\s*(spec|plan|design)\b", re.IGNORECASE)
 _INDUSTRY = re.compile(r"^\s*[-*]?\s*industry\b[^\n]*https?://", re.IGNORECASE | re.MULTILINE)
+# A spec, plan or design is handed over as a published artifact link, never as a local file
+# (code-ship step 1 and step 5, write-spec, write-plan). On 22 Dec 2026 two of four author threads
+# had handed a reviewer or the user a ~/.claude/flows or scratchpad .md path; the skills said
+# publish, and nothing checked it.
+_ARTIFACT = re.compile(r"claude\.ai/(?:code/)?artifact/[\w-]+")
+# A local spec or plan file named in a final reply: under ~/.claude/flows, or a session scratchpad.
+_LOCAL_DOC = re.compile(
+    r"(?:~|/Users/[^/\s]+)/\.claude/flows/\S*(?:spec|plan|design)\S*\.(?:md|html)"
+    r"|/(?:private/)?tmp/\S*/scratchpad/\S*(?:spec|plan|design)\S*\.(?:md|html)",
+    re.IGNORECASE,
+)
 
 
 MODE = "refuse"  # read on 14 Dec 2026: of 4 coordinator sends logged since 30 Nov, the one "not ready" was right (CI PENDING)
@@ -107,8 +121,18 @@ def review_request_check(event: dict) -> int:
         return 0
     found = _SECTION.search(message)
     if found and _CITATION.search(message[found.end():]):
-        if not _DESIGN_REQUEST.search(first_line) or _INDUSTRY.search(message):
+        if not _DESIGN_REQUEST.search(first_line):
             return 0
+        if _INDUSTRY.search(message) and _ARTIFACT.search(message):
+            return 0
+        if _INDUSTRY.search(message):
+            print(
+                "Blocked: a spec, plan or design review request needs the published artifact link "
+                "(https://claude.ai/code/artifact/...), not a local file path. Publish the doc with the "
+                "Artifact tool (code-ship step 1) and put its link in the request, then send again.",
+                file=sys.stderr,
+            )
+            return 2
         print(
             "Blocked: a spec, plan or design review request needs an 'Industry:' line saying what "
             "other companies or projects do for this problem, with at least one link to the source "
@@ -260,9 +284,26 @@ def hand_off_gate(event: dict) -> int:
     return 0
 
 
+def local_doc_check(event: dict) -> int:
+    """A final reply that hands the user a spec or plan as a local file, with no artifact link, goes
+    back once so the agent publishes it and sends the link (code-ship step 5)."""
+    if event.get("hook_event_name") != "Stop" or event.get("stop_hook_active"):
+        return 0
+    text = str(event.get("last_assistant_message") or "")
+    found = _LOCAL_DOC.search(text)
+    if not found or _ARTIFACT.search(text):
+        return 0
+    print(f"This reply hands over {found.group(0)} as a local file. The user reads specs and plans as "
+          "published artifacts: publish it with the Artifact tool (code-ship step 1), then give the link "
+          "in place of the path.", file=sys.stderr)
+    return 2
+
+
 def main() -> int:
     event = json.load(sys.stdin)
     if event.get("tool_name") == "SendMessage" and (blocked := review_request_check(event)):
+        return blocked
+    if blocked := local_doc_check(event):
         return blocked
     return hand_off_gate(event)
 

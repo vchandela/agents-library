@@ -28,7 +28,9 @@ SCRIPT = ROOT / "scripts" / "review-request-check.py"
 FAKE_GH = ROOT / "tests" / "fixtures" / "bin"
 PR7, PR8 = "https://github.com/acme/shop/pull/7", "https://github.com/acme/api/pull/8"
 GOOD_REQUEST = ("[ship topic] plan v1 round 1: review request\nPrinciples check:\n- reuse: scripts/lint-skills.py:27 holds.\n"
-                "Industry: two vendors require the target on every call (https://example.com/mcp-server-docs).")
+                "Industry: two vendors require the target on every call (https://example.com/mcp-server-docs).\n"
+                "Plan: https://claude.ai/code/artifact/0f3a9c2e-plan")
+ART = "\nSpec: https://claude.ai/code/artifact/0f3a9c2e-spec"
 
 
 def pr(ci="SUCCESS", unresolved=0, decision=None, head="h2", reviews=()):
@@ -354,8 +356,42 @@ class IndustryLine(GateTest):
         self.assertEqual(code, 2)
 
     def test_an_industry_line_with_a_link_passes(self):
-        msg = self.NO_INDUSTRY + "\nIndustry: two vendors require it (https://example.com/docs)."
+        msg = self.NO_INDUSTRY + "\nIndustry: two vendors require it (https://example.com/docs)." + ART
         self.assertEqual(self.rig([]).run(send("review ag-k8s", msg))[0], 0)
+
+    def test_a_spec_request_with_a_local_path_and_no_artifact_link_is_refused(self):
+        msg = (self.NO_INDUSTRY + "\nIndustry: two vendors require it (https://example.com/docs)."
+               "\nSpec: ~/.claude/flows/artm-2197/spec.md")
+        code, err = self.rig([]).run(send("review size check", msg))
+        self.assertEqual(code, 2)
+        self.assertIn("artifact link", err)
+
+    def test_a_pr_review_request_needs_no_artifact_link(self):
+        msg = "[ship topic] PR round 2: review request\nPrinciples check:\n- reuse: scripts/lint-skills.py:27 holds."
+        self.assertEqual(self.rig([]).run(send("review ag-k8s", msg))[0], 0)
+
+
+class LocalDocInReply(GateTest):
+    """A final reply hands a spec or plan over as an artifact link, never a local path (code-ship step 5)."""
+
+    def test_a_reply_naming_a_local_plan_file_goes_back_once(self):
+        code, err = self.rig([]).run(stop("The plan is approved: ~/.claude/flows/artm-2197/plan.md. Can you look?"))
+        self.assertEqual(code, 2)
+        self.assertIn("plan.md", err)
+
+    def test_a_scratchpad_spec_path_goes_back_too(self):
+        text = "Spec: /private/tmp/claude-502/x/abc/scratchpad/artm2199-spec.md"
+        self.assertEqual(self.rig([]).run(stop(text))[0], 2)
+
+    def test_the_same_reply_with_the_artifact_link_passes(self):
+        text = "Plan: https://claude.ai/code/artifact/0f3a9c2e (source ~/.claude/flows/artm-2197/plan.md)"
+        self.assertEqual(self.rig([]).run(stop(text))[0], 0)
+
+    def test_the_turn_the_hook_already_sent_back_passes(self):
+        self.assertEqual(self.rig([]).run(stop("~/.claude/flows/x/plan.md", active=True))[0], 0)
+
+    def test_a_local_file_that_is_not_a_spec_or_plan_passes(self):
+        self.assertEqual(self.rig([]).run(stop("Notes in ~/.claude/flows/x/pre-sync-lists.md"))[0], 0)
 
     def test_a_pr_review_request_needs_no_industry_line(self):
         msg = "[ship topic] PR round 2: review request\nPrinciples check:\n- reuse: scripts/lint-skills.py:27 holds."
