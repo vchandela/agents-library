@@ -93,6 +93,8 @@ From Matt Pocock's `writing-shape` and `writing-beats` skills. Defining terms is
 
 The default shape for anything new to the reader, done for the first time, or reworked on an existing page. An overview of boxes joined by arrows is not an explanation: the reader has to assemble the meaning from names they have not met. A walk through numbered steps in order is.
 
+**To teach how or why something works, the reader feels the problem before the answer:** the six moves in `references/explaining.md`, "Make them feel the problem first".
+
 - **Every step unlocks the next.** Join steps with "but" or "therefore", never "and then": end each step on the gap or question the next one resolves, so the reader always knows why the next section exists.
 - **One step, one idea, in the order the reader needs it.** For a system that is usually: why it exists (the problem), what the pieces are, how one run goes, where it breaks, how it connects to what the reader is doing next.
 - **Bottom up.** Start from the smallest thing the reader can already picture (one program, one file, one person waiting), add exactly one piece per step, and arrive at the full problem last. A step never uses a piece a later step introduces.
@@ -139,7 +141,7 @@ Every page follows one shape, so a reader finds things in the same place each ti
 
 ## Rationalisations to refuse
 
-Ten excuses that each cost a real page, with what to do instead, are in `references/explaining.md`, "Rationalisations to refuse". The ones that recur: "they said it was too verbose, so I cut it" (explain it more simply, never drop it), "the diagram speaks for itself" (every box and arrow is numbered and explained in the key under the diagram), "an example would make it longer" (the example is the explanation).
+Ten excuses that each cost a real page, with what to do instead, are in `references/explaining.md`, "Rationalisations to refuse".
 
 ## Done when
 

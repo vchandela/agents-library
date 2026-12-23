@@ -5,6 +5,7 @@ How to make a reader understand something new: a system, a concept, a decision. 
 ## Contents
 
 - Build from the ground up
+- Make them feel the problem first
 - Show, do not characterise
 - Answer questions where they arise
 - Words
@@ -25,6 +26,23 @@ Each idea rests on the one before it.
 - **The opening sentence carries one or two concrete examples.** "Each reaches the data its own way" becomes clear only with "for example, the observability agent reads job system logs from one store while the triage agent reads another".
 - **One word per idea, all the way through.** Once a term is defined at the top ("workload"), never swap in a near-synonym ("job") for the same thing; use the narrower word only where the narrower thing is meant.
 - **Write for a colleague who opens the page from a link, with no chat behind it.** Name people by role ("the support engineer on the ticket"), and use a name only for someone who owns a decision, an approval or an open question on the page; the reader of a widely shared doc needs the role, and a named colleague did not agree to be the example (user, 21 Dec 2026). Never write "as you asked", "we said on the call" or "the earlier version", and keep anything only the author can open (scratchpad paths, local files) off the page. Corrections become "what changed since the earlier doc".
+
+## Make them feel the problem first
+
+Use this when the reader has to learn how something works or why it is built that way: an explain request, an explainer page, the teaching part of a doc. Do not use it for a status, a hand-off, a PR body or a one-fact answer. The goal is that each new piece arrives as a fix the reader already wants.
+
+1. **Show the finished thing once.** Before any mechanism, give one concrete input and what comes out ("you give it `Mia`, it gives back her number after one look").
+2. **Run the obvious way and let it fall short.** Take the simplest approach a person would try, and put a value or a count on where it fails ("a million names can take a million looks"). Ask "why not just X?" for the reader and answer with the cost. After each fix, read the same number again.
+3. **Ask for a guess before the result.** Ask for a value or an outcome the reader can then check ("how many looks to find Omar?"), or say what a healthy value would be. Then show what really happens and explain the gap. A question that only introduces the next section is not a guess. On a page, put the answer just under the question. In one reply, never wait for the reader.
+4. **Walk a case small enough to check by hand.** When the real thing is too big to hold, use a tiny made-up one, say it is made up, then map it back to the real one. Look through one part's eyes: what it receives, and what it cannot know.
+5. **Break it before you fix it.** Show the wrong or surprising result (two names landing in one box), then name the fix, then show the fixed result.
+6. **Own the shortcuts.** Where you simplify or skip, say so and say what the real thing does. Where an analogy stops being true, say that in the next sentence.
+
+Two more help when they fit. Give the rule that rebuilds the answer, not a list to memorise ("ask what happens if the same request arrives twice"). Say what you and I would do by hand, then map the system onto it.
+
+Any output, error or number shown as what happened is pasted from a real run or record. An illustration is labelled made-up. On a page, the page rules in `page-shape.md` still hold: each move is part of a numbered section or its picture, never extra paragraphs. In chat, spread the moves across the steps, one step per message.
+
+Source: the teaching moves common to Andrej Karpathy's lectures and talks (12 transcripts read 24 Dec 2026).
 
 ## Show, do not characterise
 
