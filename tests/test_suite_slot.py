@@ -93,10 +93,17 @@ class TheGuard(unittest.TestCase):
     def test_a_directory_run_counts_as_broad(self):
         self.assertEqual(self.rig.guard(".venv/bin/python -m pytest tests/infra")[0], 2)
 
-    def test_a_single_file_or_a_k_selection_passes(self):
-        self.assertEqual(self.rig.guard("uv run pytest tests/infra/test_prompt_file.py")[0], 0)
-        self.assertEqual(self.rig.guard("pytest tests/x.py::test_one -q")[0], 0)
-        self.assertEqual(self.rig.guard("pytest -k loopback")[0], 0)
+    def test_a_single_file_or_a_k_selection_passes_with_a_worker_cap(self):
+        self.assertEqual(self.rig.guard("uv run pytest -n 2 tests/infra/test_prompt_file.py")[0], 0)
+        self.assertEqual(self.rig.guard("pytest tests/x.py::test_one -q -n 0")[0], 0)
+        self.assertEqual(self.rig.guard("PYTEST_XDIST_AUTO_NUM_WORKERS=2 pytest -k loopback")[0], 0)
+
+    def test_a_focused_run_without_a_cap_is_refused(self):
+        # 23 Dec 2026: a run naming one file plus folders inherited -n auto and started 18 workers.
+        code, err = self.rig.guard("uv run pytest -q tests/orchestrator/routes/api tests/infra/test_x.py")
+        self.assertEqual(code, 2)
+        self.assertIn("-n 2", err)
+        self.assertEqual(self.rig.guard("uv run pytest -n 3 tests/infra/test_x.py")[0], 2)
 
     def test_a_run_through_the_wrapper_passes(self):
         self.assertEqual(self.rig.guard(f"python3 {SLOT} -- uv run pytest -q")[0], 0)
