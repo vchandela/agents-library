@@ -5,6 +5,8 @@ description: Use when someone wants to understand a system, a concept or a decis
 
 # Explain simply
 
+**Core tenet: make the concept clear, and explain it the way Andrej Karpathy does.** The reader feels the problem before the answer. To teach how or why something works, use the six moves in `references/explaining.md`, "Make them feel the problem first".
+
 ## First rule: simple sentences, never terse
 
 This is the most common failure, so it comes before everything else. Check every sentence against it before anyone reads the text.
@@ -92,8 +94,6 @@ From Matt Pocock's `writing-shape` and `writing-beats` skills. Defining terms is
 ## Walk it step by step
 
 The default shape for anything new to the reader, done for the first time, or reworked on an existing page. An overview of boxes joined by arrows is not an explanation: the reader has to assemble the meaning from names they have not met. A walk through numbered steps in order is.
-
-**To teach how or why something works, the reader feels the problem before the answer:** the six moves in `references/explaining.md`, "Make them feel the problem first".
 
 - **Every step unlocks the next.** Join steps with "but" or "therefore", never "and then": end each step on the gap or question the next one resolves, so the reader always knows why the next section exists.
 - **One step, one idea, in the order the reader needs it.** For a system that is usually: why it exists (the problem), what the pieces are, how one run goes, where it breaks, how it connects to what the reader is doing next.
