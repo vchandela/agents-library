@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import os
 import re
 import shlex
 import sys
@@ -66,7 +67,26 @@ def problem(command: str) -> str | None:
         focused = any(re.search(r"\.py(::|$)", w) for w in words) or "-k" in words
         if not focused:
             return "a broad pytest run (no single test file, no -k) must take a suite slot"
+        # A focused run outside a slot still inherits a repo's `-n auto` addopts, which starts
+        # one worker per core: on 23 Dec 2026 one such run put 18 workers beside a slotted suite
+        # and the load average reached 36 on 18 cores. Outside a slot, cap it at FOCUSED_CAP.
+        explicit = [words[i + 1] for i, w in enumerate(words) if w == "-n" and i + 1 < len(words)]
+        if any(n.isdigit() and int(n) > FOCUSED_CAP for n in explicit):
+            return f"-n {explicit[0]} is above the cap of {FOCUSED_CAP} workers for a run outside a slot"
+        if not explicit and not _env_cap(command):
+            return (f"a pytest run outside a slot needs a worker cap; add `-n {FOCUSED_CAP}` "
+                    "(or `-n 0` for no workers), since the repo may default to -n auto")
     return None
+
+
+FOCUSED_CAP = 2  # leaves the cores to slotted suites; a focused run is a few files
+
+
+def _env_cap(command: str) -> bool:
+    """The worker cap is already set, in this hook's environment or as a prefix on the command."""
+    if os.environ.get("PYTEST_XDIST_AUTO_NUM_WORKERS"):
+        return True
+    return "PYTEST_XDIST_AUTO_NUM_WORKERS=" in command
 
 
 def main() -> int:
