@@ -129,6 +129,51 @@ def machine_load():
     return ", ".join(reasons), any("critical" in r for r in reasons)
 
 
+_WEEK = re.compile(
+    r"^## Week of \w+ (\d{1,2}) (\w{3})\w*(?: (\d{4}))? to \w+ (\d{1,2}) (\w{3})\w* (\d{4})", re.M)
+_MONTHS = {m: i for i, m in enumerate(
+    "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(), 1)}
+
+
+def week_plan_gap(path, today):
+    """A short reason when the weekly plan has no section covering today, or that section
+    banks no work ahead, else "". A week runs from its start day to the day before its end
+    day, because the end day is the next week's review day."""
+    import datetime
+    try:
+        text = open(path).read()
+    except OSError:
+        return "no weekly plan file at %s" % path
+    heads = list(_WEEK.finditer(text))
+    for i, m in enumerate(heads):
+        try:
+            end = datetime.date(int(m[6]), _MONTHS[m[5]], int(m[4]))
+            start_year = int(m[3]) if m[3] else end.year
+            start = datetime.date(start_year, _MONTHS[m[2]], int(m[1]))
+        except (KeyError, ValueError):
+            continue
+        if start > end:
+            start = start.replace(year=start.year - 1)
+        if start <= today < end:
+            body = text[m.end():heads[i + 1].start() if i + 1 < len(heads) else len(text)]
+            if not re.search(r"^\s*(\*\*)?banked", body, re.I | re.M):
+                return "this week's plan banks no work ahead (add a Banked: line)"
+            # The two-day runway: updates drafted ahead each evening (daily-brief.md,
+            # "Banked work and the two-day runway"). The newest "Runway drafted <d> <Mon>"
+            # line in the section must be at most two days old.
+            dates = []
+            for d, mon in re.findall(r"runway drafted (\d{1,2}) (\w{3})", body, re.I):
+                try:
+                    dates.append(datetime.date(end.year, _MONTHS[mon.title()], int(d)))
+                except (KeyError, ValueError):
+                    continue
+            dates = [x.replace(year=x.year - 1) if x > end else x for x in dates]
+            if not dates or (today - max(dates)).days > 2:
+                return "the two-day runway is not drafted (add a Runway drafted <d> <Mon> line)"
+            return ""
+    return "weekly plan has no section for this week (%s)" % today.isoformat()
+
+
 def registry_time(t):
     """Seconds since the epoch when the registry entry was last updated (IST, no zone)."""
     import datetime
@@ -369,6 +414,14 @@ def main():
         acts.append("ACT machine load: %s; pause or close a pair now" % load)
     elif load and not args.state:
         print("INFO machine load: %s; check what is not needed" % load)
+
+    # The weekly plan is a standing duty the user should never have to remind
+    # the coordinator of (user, 24 Dec 2026): a missing week or no banked work
+    # is an ACT until it is written.
+    import datetime
+    gap = week_plan_gap(os.path.expanduser("~/.claude/cos/week.md"), datetime.date.today())
+    if gap:
+        acts.append("ACT weekly plan: %s; write it and get the user's yes" % gap)
 
     if args.state:
         print(json.dumps({"acts": acts, "fingerprint": fingerprint,
