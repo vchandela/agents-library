@@ -12,6 +12,19 @@ Each rule says how strong it is. **Measured** has a study; **official** is a pla
 - Cut a line that only restates one already said (practice).
 - Join beats with "but" or "therefore", never "and then". Cut any stretch that gives no new information (practice).
 
+- On mute, the first frame must carry the whole hook. Show the full line from frame 0 and brighten each word as it is spoken, rather than typing it onto an empty screen (one reel, 26 December 2026).
+- Start with the problem happening to the viewer (the message they would receive), then bring in the expert (same reel).
+- A question early that is answered near the end gives a reason to stay. Answer it (practice).
+- For a looping platform, let the last half second turn into the first frame (practice).
+
+## Fair to the people in it
+
+- Pause the video at every frame in your head: a word like FRAUD never shares a frame with a real person's face or name. Put it on a faceless figure.
+- When a real person acts out someone else, label it on screen ("Acting") in large text for as long as it lasts, and never open on it.
+- Moving a speaker's lines into a new order is a change to what they said. Tell the user, and suggest the speaker sees it before it is posted.
+- A drawn chat, list or document is an illustration: mark a made-up official list as a sample in readable text, and show only fields the real one has.
+- A legal line says what the source says and no more, with its exception beside it at a readable size.
+
 ## Cuts and pace
 
 - When choosing where to cut, rank emotion first, then story, then rhythm; screen geography last (practice, Murch).
@@ -39,6 +52,9 @@ Each rule says how strong it is. **Measured** has a study; **official** is a pla
 - A simple card holds 5 to 7 seconds, a diagram 8 to 14, an accent 0.5 to 2; hold the last frame 1 second; reveal one thing at a time; ease out, never linear (practice).
 - Hard cut by default. A moving transition keeps one direction, matches speed on both sides and cuts mid-motion (practice).
 - Never flash more than 3 times in any second (official, WCAG: seizure risk).
+
+- Give a key fact its own time: about 12 words at most, held 3 seconds or more, with no caption competing for part of that time (practice; a reviewer caught a 25-word legal line shown for 2 seconds).
+- A small webcam face still works. One 216 pixels wide was enlarged to a 900-pixel card with light denoise and `lanczos`, over a blurred copy of itself. Use it large for acting or emotion, and as a small circle elsewhere.
 
 ## Captions
 
