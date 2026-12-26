@@ -13,7 +13,7 @@ Names, accounts, tokens, sheets and boards belong to the business, so they stay 
 
 - **A config file** with the paths to its sign-ins (`scripts/ideas.py --help` shows the shape).
 - **An account list**, one `yt:` or `ig:` entry a line, own accounts left out.
-- **One sheet** with tabs Ideas, Patterns, Breakouts, Watchlist, Scripts, Results. Shared only with the team: it holds the plan.
+- **One sheet** with tabs Ideas (sorted by score), Breakouts (sorted by views), Watchlist, Scripts, Results. Shared only with the team: it holds the plan.
 - **A checked facts file or official sources** for any claim a video makes.
 
 Missing an access? Ask the user for it, once, with what it unlocks. Do not skip that part quietly.
