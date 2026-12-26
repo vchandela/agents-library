@@ -13,6 +13,7 @@ Written 6 December 2026 from the first two projects. A setting marked **open** n
 - Meta Business Suite and ads
 - Meta developer app
 - Google Business Profile
+- SEO and AI search
 - Website launch
 - Moving a site to its own domain
 - Vercel Web Analytics and Speed Insights
@@ -42,13 +43,15 @@ Each project gets its own connection to each tool, signed in to that business's 
 | Supabase | the same, with `https://mcp.supabase.com/mcp?project_ref=<ref>&read_only=true` | OAuth |
 | Meta ads | the same, with `https://mcp.facebook.com/ads` | OAuth |
 | GA4 | a stdio server: `uvx --from analytics-mcp google-analytics-mcp`, with `GOOGLE_APPLICATION_CREDENTIALS` pointing at a key file (mode 600) for a service account made in the project's own Google Cloud project and added as Viewer on the property | key file |
-| Search Console | no server; read with the owner's screenshots | none |
+| Search Console | a community stdio server (Google has none): `uvx --from mcp-search-console==0.6.0 mcp-search-console`, with `GSC_CREDENTIALS_PATH` pointing at the key file, `GSC_SKIP_OAUTH=true` and `GSC_DATA_STATE=final`. Read the source again before moving the pinned version | the GA4 service account's key file; add its email under the property's Settings, Users and permissions |
 
 - Name every server `<tool>_<site>`, so it never collides with a shared connector of the same tool.
 - Run the command from the site's repo folder: local scope loads the server only in sessions started there.
 - The owner signs in: in a session started in that folder, they run `/mcp`, pick the server and approve the sign-in in the browser. A session cannot do that step. A server added while a session runs loads only after that session restarts.
 - Tokens stay with Claude Code or in the key file: never in chat, a repo or the register.
 - The GA4 server reads only. Settings changes in GA4 stay with the owner, in its admin page.
+- The Search Console server asks Google for read-only access unless `GSC_ALLOW_WRITE` or `GSC_ALLOW_DESTRUCTIVE` is set; leave both unset. A `gcloud` login does not work for it, because that login lacks the Search Console permission.
+- Google's list of managed MCP servers (https://docs.cloud.google.com/mcp/supported-products, read 26 Dec 2026) has none for Search Console or YouTube, so switching on their API in Google Cloud gives no server. YouTube Analytics would need a community server, a Desktop OAuth client and one sign-in by the owner; **not tested**.
 
 ## Google Analytics 4
 
@@ -147,6 +150,8 @@ The photo and logo upload box sits in a frame the browser tools cannot reach. Pr
 | Primary category | The most specific true category (for example "Bakery", not "Shop") | Decides which searches show it |
 | Website button | The site's own domain, with a campaign label (`?utm_source=google&utm_medium=organic&utm_campaign=gbp`) | A dead or third-party address loses the click; the label shows these visits in GA4 |
 | Phone, address, hours | Identical to the site (same number, same address text, Tuesday-style closures and special hours set) | Name, address and phone that disagree cost local ranking and trust |
+| Address lines | No landmark as a second address line; put "near <landmark>" in the description | A landmark line can move the pin, and an address edit can send the listing back to verification (19 December 2026) |
+| Accessibility attributes | Yes only for wheelchair or hearing-aid support, never for "has seating" or "has toilets" | Owners often read them as plain amenities |
 | Directions target | The site's "Get directions" uses the listing's Place ID (`destination_place_id`) | Lands on the listing, not the building or a namesake |
 | Review link | The listing's short link (`g.page/r/<id>`) recorded; the site's rating links to the profile, and `/review` is used only where we ask for a review | One home for the link |
 | Products and services | Each points at the site or WhatsApp, never a dead short link | Every tap should reach the business |
@@ -159,6 +164,20 @@ The photo and logo upload box sits in a frame the browser tools cannot reach. Pr
 | Posts | One post a week, scheduled a month ahead, each with a real photo and a Call button; one named owner posts, and nobody else | Keeps the listing active and answers price questions before the call; activity is the weakest of the eight ranking levers below, so it never displaces reviews or citations |
 | Reviews | Send recent customers the review link; print its QR code on a card | The main trust signal, and a local ranking factor |
 | GA4 link | Made in GA4: Admin, Product links, Google Business Profile links. Needs Editor on the property and Manager on the listing | Listing calls and clicks show in GA4. Until linked, the listing shows a "Create a GA account" card |
+
+### Knowing which customers came from the listing, site or ads
+
+For a business that gets customers by phone, app events miss most of them (an industry pass, 24 December 2026: CallRail puts calls at 60 to 75% of new patients in local health businesses).
+
+| Setting | Standard | Why |
+|---|---|---|
+| Call tracking number | It forwards to the business and logs caller numbers. Tracking number as the listing's primary phone, the real number as an "additional phone"; the same number on the site and directories | The real number stays on the listing, so name, address and phone still agree for ranking |
+| Call recording | Only with the owner's yes, after the law on consent is checked and callers are told | A recording is personal data |
+| Source on chats | Each source gets its own pre-filled WhatsApp first message | The chat itself says where it came from |
+| Closing the loop | Once a month, match caller numbers against the business's own bills, on numbers only, under written data-protection terms | Asking "how did you hear of us" is not reliable |
+| How many numbers | **open**: one per channel tells them apart by itself; one shared number costs less, and the site's call-tap events then split listing from site | The owner's cost choice |
+
+**Baseline on day one.** Before any work, save to a dated file: the listing's monthly Performance (it reaches back about 6 months), the review count and ages, and a private-search rank (`pws=0`). Search Console starts on the day of verification and rank has no history, so a later before-and-after has nothing to stand on (24 December 2026).
 
 ### What moves the local pack, in order
 
@@ -174,6 +193,31 @@ Source: Whitespark's Local Search Ranking Factors survey, 2026 edition (expert v
 | Website | The listing links to the site's own domain; the site says the same name, address and phone and is about this place and these services | Yes |
 | Citations | The same name, address and phone on the big directories in the country (in India: Justdial, Practo, Sulekha, Lybrate) | Yes: fix the wrong ones first |
 | Activity | Photos and posts added over time; services filled in | Yes |
+
+## SEO and AI search
+
+Start with the check, then fix what it fails. It reads the live site only and needs no key:
+
+`python3 scripts/seo-check.py https://<domain>/ --expect "<words a visitor sees on that page>"`
+
+(the script is in this skill's folder). It checks five things: the words are in the page without JavaScript, nothing says `noindex`, search bots are allowed, the sitemap answers, and a missing page answers 404. A firewall can still block a real bot that `robots.txt` allows, so also read the host's firewall rules. The rows below were researched on 17 to 22 December 2026; each says how strong its evidence is.
+
+| Setting | Standard | Why | Evidence |
+|---|---|---|---|
+| Baseline first | Before any change, record Search Console numbers and export them; on GA4 read the default "AI Assistant" channel | Search Console keeps 16 months, and a change cannot be judged without a before | Tool facts, official |
+| Basics before AI tricks | Do normal SEO. Treat splitting pages into "chunks" and special AI schema as untested | Google says normal SEO is what AI search needs; Microsoft advises snippable sections and schema | Official, and they disagree |
+| Search and training bots | Decide them one by one in `robots.txt`; never one rule that blocks every AI bot. OAI-SearchBot and Claude-SearchBot serve search; GPTBot and ClaudeBot collect training data | A blanket block can hide the site from AI answers | OpenAI and Anthropic crawler pages |
+| `llms.txt` | Skip it | Google ignores it, and a study of about 300,000 domains found no effect on citations (SE Ranking, 2026) | Measured, correlation |
+| Contact details as text | Phone, address and prices are text, never only inside an image | A page a bot cannot read cannot be cited | Reasoned |
+| Page shape | The first two lines answer the page's question (price range, speed, what is included); the company story goes last | AI assistants quote passages | Vendor assertion, not measured |
+| One page per real buyer question | Write pages for questions customers ask. Never a page for every variation of a search made to chase AI answers | Google calls mass pages made for rankings "scaled content abuse" | Google spam policy |
+| Comparison lists | Do not publish a "best X" list that ranks yourself first | In one B2B software study such lists were cited and then lost the recommendation to someone else 69% of the time | One analyst's study |
+| Mentions elsewhere | Earn real mentions on the pages AI already cites (directories, news, forums, reviews); never buy or plant them | Mentions track AI Overview visibility more closely than backlinks (0.664 against 0.218, Ahrefs, 75,000 brands) | Correlation; Google says fake mentions do not help |
+| One identity everywhere | The same name, address, phone and one-sentence description on the site and every listing | So the mentions read as one business | Reasoned; matches local ranking practice |
+| Bing and other maps | Claim Bing Places and Apple Business Connect as well as the Google profile | A 2024 study found ChatGPT mostly uses Bing's index; OpenAI does not name its listing providers | One study |
+| Review wording | Ask every customer the same way, and invite them to say what was done and where; no script, no reward | Specific words give an answer something to quote | Vendor assertion |
+
+**Measuring AI answers (monthly).** Write up to 50 real buyer questions. Run each logged out, 3 to 5 times, on each assistant separately, log every cited page, and compare with the first run; answers change between runs. A project with few customers starts smaller and records how many it ran. Also read Bing Webmaster Tools "AI Performance" and Search Console's Generative AI report. (A seller's method; its tool claims were checked on 18 December 2026.)
 
 ## Website launch
 
@@ -330,7 +374,7 @@ Add a line here the day you learn something, with the date and no project name. 
 - **Review replies (13 Dec 2026).** An owner's earlier replies can break the rules the templates follow, for example naming a dentist or using a banned claim word. Read the replied tab as well as the unreplied one, and bring any reply that needs fixing to the owner before editing it.
 - **Search Console indexing quota reset (14 Dec 2026).** On one property, "Request indexing" was refused with "Quota exceeded" at 10:17 India time, on the first request of that India day. At 13:47 India time, after midnight US Pacific (13:30 India time in winter), the same three addresses were accepted. Treat the button's daily quota as resetting at midnight Pacific, and in time zones ahead of it, schedule the retry for after that hour.
 - **Google Business Profile review replies (14 Dec 2026).** In Business Profile Manager's Reviews page, the first reply posted and showed at once. The next replies, posted from the same view without a reload, showed nothing, and a reload proved some saved and some had not. Post one reply per page load: reload, open Reply, type, Post, reload, and read the owner reply under the review before moving on. The Reviews page mixes every listing the account manages; check the business name above each review.
-- **Google Business Profile Performance (14 Dec 2026).** Open it from a Google search for "my business", then View profile and Performance. The panel is a frame that page-text tools can't read, so read each tab (Overview, Calls, Directions, Website clicks) by screenshot and zoom. Under about 50 searches, Google shows "<50" and no search terms. Its date picker starts at whole months, so a new listing's numbers all date from its first day.
+- **Google Business Profile Performance (14 Dec 2026).** Open it from a Google search for "my business", then View profile and Performance. The panel is a frame that page-text tools can't read (a script can, see 24 December), so read each tab (Overview, Calls, Directions, Website clicks) by screenshot and zoom. Under about 50 searches, Google shows "<50" and no search terms. Its date picker starts at whole months, so a new listing's numbers all date from its first day.
 - **Google Business Profile categories (14 Dec 2026).** The category list differs by country. In India, a plain "Furniture store" was not offered; "Home Furniture Shop" was the closest true one. Type a short stem ("Furniture") and scroll every suggestion before you choose, and check the saved value, because a click can land on the row below. Services offer Google's own chips for the category plus custom lines of up to 120 characters; services said up to a day to review, a category about 10 minutes.
 - **GA4 and the listing's campaign label (14 Dec 2026).** With `utm_source=google&utm_medium=organic&utm_campaign=gbp`, listing visits show as google / organic by source. Read the Session campaign dimension, which shows them as "gbp".
 - **GA4 cities (14 Dec 2026).** Before calling a big city share your own testing, check the public IP city of the machine that ran the checks (for example `ipinfo.io`). In one property most users came from a town near the business while the checks ran from another state, so they were real visitors. Haarlem, Paris and Council Bluffs users are usually crawlers in data centres.
@@ -345,3 +389,13 @@ Add a line here the day you learn something, with the date and no project name. 
 - **Google Business Profile drops a social profile it can't confirm (19 Dec 2026).** A YouTube channel added to Social profiles showed "pending" for days, then the field showed "Your social media profile was updated by Google" with the channel gone. Re-adding the same address is likely to be removed again. First put the website link on the channel's own About page, so the two point at each other, then add it once more and read the field a week later.
 - **Old review replies need a backlog read, not only new ones (19 Dec 2026).** A keyword scan of a listing's latest 100 owner replies found about 4 in 10 naming the patient's treatment or using claim words (painless, best, trusted). Scan the whole Replied list once, keep the count, and rewrite about 10 a week to a short template, reading each back after a page reload, so the public listing doesn't change all at once.
 - **Listing post photos (19 Dec 2026).** The post form's "Select images" opens the operating system's file picker, which an agent can't drive. Fetch the photo from the business's own site in the page and set it on the form's file input by script; the post then shows the photo as usual.
+- **Google Business Profile address line (19 Dec 2026).** A landmark added as address line 2 showed "Address can't be found, adjust the pin" and re-centred the map. Cancel without saving, then check that the address and pin are unchanged.
+- **Google Business Profile attributes (19 Dec 2026).** "Gender-neutral toilets" was the only toilet item, so separate toilets are No. In India, Payments offered cards and card brands only, with no UPI or cash. Some answers went live at once; description, payments and amenities showed pending for up to 10 minutes. The Chat field takes a plain `https://wa.me/<number>` link.
+- **Google Business Profile phone rejected (19 Dec 2026).** While a phone edit sat "Rejected", the public listing showed no number at all. The support tool's edit list showed the real status. India's phone appeal asked for no document: earlier request (yes or no), whether you are the official representative, agreement to the guidelines, name and email. The owner submits it; record the case ID.
+- **IndiaMART seller panel (19 Dec 2026).** Each product category has required specs, and Save is refused with "Missing Specification!" until they are filled. Every spec has an "Other" free-text option; for made-to-order goods write "As per customer choice". A product with one photo and no price stays "Low Score"; if the business shows no public price, accept that and add photos. The business-type label is locked "As per GST record". Social links are an OAuth sign-in the owner does. The Employees dropdown saves on change; reload to confirm. Stay on the free tier; a paid plan, add-on or bank details need the owner's yes.
+- **Search Console URL inspection (19 Dec 2026).** A built `inspect?resource_id=...&id=<url>` link returned a 404. Open the property's overview and type the address into "Inspect any URL".
+- **Google Business Profile profile strength, photos only (19 Dec 2026).** With every text field filled, the checklist asked only for a shop-front photo and business photos, which the owner uploads.
+- **Identical reviews (19 Dec 2026).** Two customers posted the same text because ready-made wording had been handed out. Stop handing out wording: identical reviews risk Google's fake-engagement filter. Reply to one, ask the other reviewer to remove or rewrite theirs, and do not report it while that is pending.
+- **Reading the Performance panel by script (24 Dec 2026).** Correction to the 14 December line: page-text tools can't read it, but JavaScript can, because the frame is same-origin. Strip links and the characters `? & =` from what you return, or the browser tool blocks the output. Each tab reads as month and count. It is monthly only, and the current month is partial, so compare full months.
+- **Counting new reviews per week (24 Dec 2026).** Open the panel with "Read reviews"; changing the address after `#` did not switch it. Dates are relative ("7 weeks ago"), so bucket them by the date that follows each review's star element, which skips the owner-reply dates. The total can fall (377 to 376 in five days) because Google removes reviews, so never hard-code it on a site.
+- **Search Console by server and by web page can disagree (26 Dec 2026).** For one property and the same 28 days, the server showed more than twice the views of the Performance page. The cause is not confirmed. One known difference: Google's API leaves out unsettled days unless asked, but the community server asks for them by default, so set `GSC_DATA_STATE=final`. Beside every number, write its source and the last settled date, and never compare a server number with a page number.

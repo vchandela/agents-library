@@ -1,6 +1,6 @@
 ---
 name: marketing
-description: Use when a project's analytics, search, social or ad tools are being set up, changed, audited or compared (GA4, Search Console, PostHog, YouTube, Meta Business Suite and ads, and any tool added later), and for the steps, standard settings and lessons a new project starts from. Not for reading the numbers; that is the project's own dashboard. Not for site copy; that is review-product-page.
+description: Use when a site's SEO or AI-search visibility is being checked or improved, when a project's analytics, search, social or ad tools are being set up, changed, audited or compared (GA4, Search Console, PostHog, YouTube, Meta Business Suite and ads, and any tool added later), and for the steps, standard settings and lessons a new project starts from. Not for reading the numbers; that is the project's own dashboard. Not for site copy; that is review-product-page.
 ---
 
 # Marketing settings
@@ -11,6 +11,8 @@ Read both files before you touch a setting:
 
 - `references/standard.md`: the target value of each setting, why it has that value, and where to click.
 - The register, `~/.claude/cos/marketing-register.md` (private, on the user's machine; create it if it is missing): the value each project has today, who read it, when, and from what (a screenshot, an API call, the code). The difference between the two files is the to-do list.
+
+**For SEO or AI search**, run `scripts/seo-check.py` on the live site first, then follow `references/standard.md`, "SEO and AI search".
 
 ## Who does what
 
