@@ -13,7 +13,7 @@ Names, accounts, tokens, sheets and boards belong to the business, so they stay 
 
 - **A config file** with the paths to its sign-ins (`scripts/ideas.py --help` shows the shape).
 - **An account list**, one `yt:` or `ig:` entry a line, own accounts left out.
-- **One sheet** with tabs Ideas (sorted by score), Breakouts (sorted by views), Watchlist, Scripts, Results. Shared only with the team: it holds the plan.
+- **One sheet** with tabs Ideas (sorted by Order), Breakouts (sorted by views), Watchlist, Scripts, Results. Shared only with the team: it holds the plan.
 - **A checked facts file or official sources** for any claim a video makes.
 
 Missing an access? Ask the user for it, once, with what it unlocks. Do not skip that part quietly.
@@ -22,7 +22,7 @@ Missing an access? Ask the user for it, once, with what it unlocks. Do not skip 
 
 1. **Search.** Run the full search in `references/search.md`: five agents, each on its own area, thinking for long. This is the normal run, every week, not a special one (the user, 26 Dec 2026).
 2. **Check.** Agents' reports are claims. Recompute the numbers behind every idea you keep, open the link, and check each fact in its official source. Drop repeats, likely ads and off-topic hits.
-3. **Rank.** Score each idea with the table below and sort the Ideas tab, highest first. Never change a Status a person set.
+3. **Rank.** Score each idea with the table below. Then number the Order column from 1, the video to make first, and sort the Ideas tab by it. Order starts from the score and moves an idea up for a deadline or a yes from the team, and down when a person, footage or fact is missing. Say why when it differs a lot from the score. Never change a Status a person set, or an Order a person changed.
 4. **Choose, with people.** Show the top five in chat with your pick. Nothing is scripted, filmed or put on the team's board before their yes.
 5. **Script.** Opening words first, then one idea in plain speech, each fact with its source, then the shots. The opening names the viewer, asks the question they would ask, or starts a game. Promise only what the video delivers.
 6. **Make.** Hand over to `video-editing`. Publishing needs the user's yes.
@@ -37,7 +37,7 @@ Missing an access? Ask the user for it, once, with what it unlocks. Do not skip 
 | Repeats: unrelated accounts where this idea or format broke out | 0 for one, 1 for two, 2 for three or more |
 | Ready: can the team film it this week with checked facts | 0 needs a person or place we lack, 1 needs one thing, 2 ready |
 
-Keep the four parts in the sheet and the total as a formula, so the team can argue with a part. It is a way to sort, not a forecast: nothing we found shows that copying a breakout keeps working.
+Keep the four parts in the sheet and the total as a formula, so the team can argue with a part. It is a guide, not a forecast: nothing we found shows that copying a breakout keeps working.
 
 ## Reading the evidence
 
