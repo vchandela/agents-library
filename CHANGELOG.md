@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+- `video-editing`: the whole change from footage to a finished video, one pass per kind of change (story, cuts, frame, pictures, sound, colour, captions, export), with `scripts/qa.py` for the mechanical checks and a fresh reviewer for story, pacing and shot choice (the user, 26 Dec 2026).
+- `marketing` gains "SEO and AI search" with `scripts/seo-check.py` (five read-only checks, no key), phone-call attribution, a day-one baseline, and lessons from three projects (the user, 26 Dec 2026).
+
 ### Changed
 - `explain-simply`: when the reader has to learn how something works, make them feel the problem before the answer (`references/explaining.md`, "Make them feel the problem first"): show the finished behaviour once, let the obvious way fail on a count, ask for a guess, walk a case by hand, break it then fix it, own the shortcuts. From 12 of Andrej Karpathy's lectures and talks (the user, 24 Dec 2026). The case `explain-simply-build-up-behavior` passed 0 of 3 on the skill before this change and 6 of 6 after it (Claude Code 2.1.357, Opus 5.6, Opus judge); a first wording of the guess step passed 2 of 3. `explain-simply-one-fact-behavior` passed 3 of 3, so a one-fact question still gets a short answer. The skill now opens on it as its core tenet: make the concept clear, explained the way Karpathy does (the user, 24 Dec 2026).
 - `research-prior-art` always searches two sides, the industry and the repo's and organisation's own conventions, and `sdd` always runs it as its first step (the user, 22 Dec 2026).

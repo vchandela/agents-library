@@ -94,6 +94,12 @@ Cowork on the desktop skips symlinked rules, so there use a copy and refresh it 
 | `make-slides` | A deck whose titles alone tell the story, each slide a claim and its evidence, checked on every thumbnail |
 | `honest-feedback` | What you actually think |
 
+**Video.**
+
+| Skill | Does |
+|---|---|
+| `video-editing` | Raw footage or a script becomes a finished video: story, cuts, framing, B-roll, generated shots, graphics, sound, colour, captions, export, and checks on the render |
+
 **Meta.**
 
 | Skill | Does |
