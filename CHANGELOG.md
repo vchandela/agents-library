@@ -3,6 +3,7 @@
 ## [Unreleased]
 
 ### Added
+- `video-content-pipeline`: what videos to make next, from evidence: five search agents, a ranked ideas sheet, scripts, results after seven days, with `scripts/ideas.py` for read-only numbers from the official YouTube and Instagram APIs (the user, 26 Dec 2026).
 - `video-editing` learns from its first real reel, which the user liked (no view numbers yet): search the full recording, check for a lost "not", keep accusing words off a real person's face, a hook that works on mute, time to read a key fact, and scenes drawn in HTML (the user, 26 Dec 2026).
 - `video-editing`: the whole change from footage to a finished video, one pass per kind of change (story, cuts, frame, pictures, sound, colour, captions, export), with `scripts/qa.py` for the mechanical checks and a fresh reviewer for story, pacing and shot choice (the user, 26 Dec 2026).
 - `marketing` gains "SEO and AI search" with `scripts/seo-check.py` (five read-only checks, no key), phone-call attribution, a day-one baseline, and lessons from three projects (the user, 26 Dec 2026).

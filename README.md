@@ -98,6 +98,7 @@ Cowork on the desktop skips symlinked rules, so there use a copy and refresh it 
 
 | Skill | Does |
 |---|---|
+| `video-content-pipeline` | What to make next: five agents find videos that beat their own account's usual views and count what viewers ask, then ideas are checked, ranked, scripted, and scored again after posting |
 | `video-editing` | Raw footage or a script becomes a finished video: story, cuts, framing, B-roll, generated shots, graphics, sound, colour, captions, export, and checks on the render |
 
 **Meta.**
