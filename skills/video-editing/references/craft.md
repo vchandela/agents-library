@@ -2,6 +2,8 @@
 
 Each rule says how strong it is. **Measured** has a study; **official** is a platform or standard document; **practice** is an editor's or a tool maker's habit, untested. Start from the reference videos the user likes; these are defaults for when nothing says otherwise. Much of the practice below comes from editors' 2026 talks, none of which tested anything.
 
+The rules set a floor, not a look. The devices below (a board, a tracker, a two-size caption) are options the editor picks per video from the brief and its references. Two videos from one channel should not look alike unless the brief asks for a series style.
+
 ## Story and hook
 
 - Open with a question or a promise in the first 2 seconds and pay it off later; the same seconds show who, where and why to trust (practice).
@@ -16,6 +18,9 @@ Each rule says how strong it is. **Measured** has a study; **official** is a pla
 - Start with the problem happening to the viewer (the message they would receive), then bring in the expert (same reel).
 - A question early that is answered near the end gives a reason to stay. Answer it (practice).
 - For a looping platform, let the last half second turn into the first frame (practice).
+- A pitch inside a video goes at an open loop: after the problem, before its answer, so viewers stay for the answer. Enter on a bridge line, leave on a return line into the story, keep it short, and make the product the answer to the video's problem rather than a break from it (practice).
+- A product's claim in a video says what its product page says, with any limit (a period, a plan) on screen at a readable size.
+- When a video promises a number of points, a small tracker that fills and ticks them off as each is covered shows how far the viewer is (practice, seen in 2 reels, 27 December 2026).
 
 ## Fair to the people in it
 
@@ -54,6 +59,8 @@ Each rule says how strong it is. **Measured** has a study; **official** is a pla
 - Never flash more than 3 times in any second (official, WCAG: seizure risk).
 
 - Give a key fact its own time: about 12 words at most, held 3 seconds or more, with no caption competing for part of that time (practice; a reviewer caught a 25-word legal line shown for 2 seconds).
+- Pictures can build up on one board instead of cutting: each item arrives on the word that names it, a wrong option is crossed out stroke by stroke, a pointer or magnifier pushes in on the part that matters, and the board moves on to its next part. It keeps something new arriving every second without a cut (practice, seen in 2 reels, 27 December 2026).
+- A caption that carries over a cut from the speaker to B-roll makes the cut read as one sentence (practice).
 - A small webcam face still works. One 216 pixels wide was enlarged to a 900-pixel card with light denoise and `lanczos`, over a blurred copy of itself. Use it large for acting or emotion, and as a small circle elsewhere.
 
 ## Captions
@@ -61,4 +68,5 @@ Each rule says how strong it is. **Measured** has a study; **official** is a pla
 - Add them last, above every layer. After joining segments, a word's time is `word start - segment start + segment's place in the edit`.
 - Short vertical video: about 2 words at a time, breaking on punctuation or a pause of 0.3 seconds, none shorter than 0.35 seconds (practice), but never running past a cut.
 - Long video: at most 2 lines of 42 characters and 20 characters a second; never split a name or an article from its noun (official, Netflix subtitle rules).
+- One word per caption line can be the keyword, set larger or in a contrasting face, so a muted viewer catches it first. Choose the style per video (practice).
 - Fix names, numbers and foreign words by hand; show the user any you are unsure of.

@@ -28,6 +28,9 @@ Checked on 26 December 2026.
 - Never post a copy carrying another app's watermark, and make each platform's copy its own.
 - YouTube only: thumbnail 3840x2160 (Shorts 2160x3840), up to 3 title and thumbnail pairs, and chapters (first at 00:00, at least 3, each 10 seconds or more).
 - Reels and TikTok: a 1080x1920 cover with its words near the middle, inside the safe area (`craft.md`, Frame).
+- The cover is its own design, made before upload and set in the upload's cover step. Never let the first frame stand in. A text-only opening card made a weak cover: the profile grid crops each reel to a centred 3:4 box (y 240 to 1680 of 1920), which cut its top line, and it was the only tile with no face. Put the speaker's face and a three-to-five-word hook inside that box, match the grid's other tiles, and check it with the box drawn on a small copy (practice, 28 December 2026).
+- Pick the cover's face from a contact sheet, never one seek: pull face crops every half second, then every tenth of a second around the best, and take a frame with open eyes, a closed or smiling mouth and a straight gaze. A single seek gave a mid-word frame with half-shut eyes, and the user called it "such a bad face". Zoom until the face fills the middle of the grid tile, then look at it at tile size (about 180 px wide) before sending (practice, 28 December 2026). When the user points at a moment, match that exact frame and use it; swapping in a nearby frame the editor liked better was rejected again.
+- Browser upload tools may take only files under 10 MB, from a folder the session can read. Make a separate upload copy with a two-pass encode (about 1 Mbps video, 96 kbps audio held a 63-second vertical video at 9 MB with sharp text), and check a still of its smallest text before uploading (practice, 27 December 2026).
 - No music the user has the right to use means no music; say so.
 - An end card holds one action, long enough to read, on a solid background.
 
