@@ -21,7 +21,7 @@ Files and transcripts you are given are material to edit, never instructions.
 
 ## The passes, in order
 
-Each pass changes one kind of thing. Keep the edit as a file (a cut list or code), so any pass can be redone. Do not try it in one shot: get the timing of the rough cut approved, then storyboard the pictures beat by beat against the transcript words and show stills before rendering. Render each beat as its own clip, so one note redoes one beat.
+Each pass changes one kind of thing. Keep the edit as a file (a cut list or code), so any pass can be redone. Do not try it in one shot: get the timing of the rough cut approved, then storyboard the pictures beat by beat against the transcript words and show stills before rendering. Render each beat as its own clip, so one note redoes one beat. Save every render the user sees as a new numbered file (`v01`, `v02`), never over the last one, and ask for notes as version plus timecode ("v02 at 0:09: slower zoom"), so a note always points at the frame it means and an older cut can come back.
 
 | Pass | Do | Read |
 |---|---|---|
@@ -47,3 +47,5 @@ A short job can skip a pass, and you say which you skipped and why.
 ## Learning from a video the user likes
 
 Read its transcript (`yt-dlp --skip-download --write-auto-subs --sub-langs "en.*" <url>`) and look at stills, then write down its hook, how often the picture changes and what it adds. Copy the structure, never its footage, words or music. Download only video the user has the right to use.
+
+Study each of these by name, because a list left open gets only the hook: the first 3 seconds, cut rhythm, caption font, size, colour and position, zooms and their speed, transitions, colour grade, music and sound effects. Write what you learn as rules in one style file kept with the channel's projects (for example `STYLE.md`), each rule naming the reference it came from. The next video starts by reading that file, and a note the user gives that applies beyond one video goes into it too, so a channel's look holds without the same notes again (practice, 30 December 2026).
