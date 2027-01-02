@@ -6,10 +6,14 @@ Exit 0 when nothing fails, 1 on a FAIL, 2 when the file cannot be read.
 """
 import argparse
 import json
+import math
 import re
 import subprocess
 import sys
 from pathlib import Path
+
+# 0.3 s each side is 18 frames at 30 fps: a 7-frame transition plus its landing fits.
+STRIP_SECONDS = 0.3
 
 
 def run(command):
@@ -103,8 +107,21 @@ def main():
             run(["ffmpeg", "-v", "error", "-y", "-ss", f"{time:.3f}", "-i", args.video,
                  "-frames:v", "1", str(folder / f"{time:08.2f}.jpg")])
         print(f"{len(times)} stills in {folder}")
+        # One sheet of every frame across each cut. Two stills per cut passed a render whose
+        # transitions broke into pixel blocks and a tint; only frame by frame shows them (January 2027).
+        if args.cuts:
+            num, _, den = video.get("avg_frame_rate", "30/1").partition("/")
+            rows = math.ceil(2 * STRIP_SECONDS * float(num) / float(den or 1) / 9)
+            for cut in cuts:
+                start = max(cut - STRIP_SECONDS, 0.0)
+                run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.3f}", "-t", f"{2 * STRIP_SECONDS}",
+                     "-i", args.video, "-vf", f"scale=180:-2,tile=9x{rows}", "-frames:v", "1",
+                     str(folder / f"cut_{cut:08.2f}.jpg")])
+            report("LOOK", f"{len(cuts)} frame sheets (cut_*.jpg): check every frame for blocks, tint, "
+                           "ghosting, black or frozen frames, and what the cut lands on")
 
-    print("Not checked: story, pacing, shot choice, caption accuracy, safe zones, how it sounds.")
+    print("Not checked: story, pacing, shot choice, caption accuracy, safe zones, how it sounds, "
+          "stutters and repeated words.")
     return 1 if failed else 0
 
 

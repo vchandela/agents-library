@@ -1,5 +1,15 @@
 # Craft: story, cuts, frame, pictures, captions
 
+## Contents
+
+- Story and hook
+- Fair to the people in it
+- Cuts and pace
+- Frame
+- Pictures
+- Captions
+- Techniques that worked: loopback opening, zoom punch, cinematic title and captions, slow-motion pause, keyword punch-ins
+
 Each rule says how strong it is. **Measured** has a study; **official** is a platform or standard document; **practice** is an editor's or a tool maker's habit, untested. Start from the reference videos the user likes; these are defaults for when nothing says otherwise. Much of the practice below comes from editors' 2026 talks, none of which tested anything.
 
 The rules set a floor, not a look. The devices below (a board, a tracker, a two-size caption) are options the editor picks per video from the brief and its references. Two videos from one channel should not look alike unless the brief asks for a series style.
@@ -55,7 +65,7 @@ The rules set a floor, not a look. The devices below (a board, a tracker, a two-
 - Zoom toward the thing being discussed, not the middle of the frame by default. Put the next shot's focus where the eye already is (practice).
 - Darken and mute the colour of a picture that sits under text (practice).
 - A simple card holds 5 to 7 seconds, a diagram 8 to 14, an accent 0.5 to 2; hold the last frame 1 second; reveal one thing at a time; ease out, never linear (practice).
-- Hard cut by default. A moving transition keeps one direction, matches speed on both sides and cuts mid-motion (practice).
+- Hard cut by default. A moving transition keeps one direction, matches speed on both sides and cuts mid-motion (practice). Recipes for a rewind and a zoom punch are under "Techniques that worked".
 - Never flash more than 3 times in any second (official, WCAG: seizure risk).
 
 - Give a key fact its own time: about 12 words at most, held 3 seconds or more, with no caption competing for part of that time (practice; a reviewer caught a 25-word legal line shown for 2 seconds).
@@ -66,7 +76,42 @@ The rules set a floor, not a look. The devices below (a board, a tracker, a two-
 ## Captions
 
 - Add them last, above every layer. After joining segments, a word's time is `word start - segment start + segment's place in the edit`.
-- Short vertical video: about 2 words at a time, breaking on punctuation or a pause of 0.3 seconds, none shorter than 0.35 seconds (practice), but never running past a cut.
+- Short vertical video: about 2 words at a time, breaking on punctuation or a pause of 0.3 seconds, none shorter than 0.35 seconds (practice), but never running past a cut. One word at a time is too fast to read; a whole line with the active word marked also works ("Techniques that worked").
 - Long video: at most 2 lines of 42 characters and 20 characters a second; never split a name or an article from its noun (official, Netflix subtitle rules).
 - One word per caption line can be the keyword, set larger or in a contrasting face, so a muted viewer catches it first. Choose the style per video (practice).
 - Fix names, numbers and foreign words by hand; show the user any you are unsure of.
+- Caption text follows speech, not the transcriber's punctuation. No "?" and no capital letter in the middle of a sentence. No caption over silence or over B-roll with the voice muted (reviewer, 2 January 2027).
+
+## Techniques that worked
+
+Each one was approved by the user on one reel, 2 to 3 January 2027 (practice). Use one where the brief calls for it, never all in one video. Show one still strip of the idea before a full render.
+
+**Question-first loopback.** Open on the strongest line, rewind fast to the start, then play the clip through.
+1. Open on the line with its title on screen.
+2. Freeze the line's last frame for 0.5 s while the push-in keeps moving: `tpad=stop_mode=clone:stop_duration=0.5` before `zoompan=z='1+0.0015*on':d=1:x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':s=1080x1920:fps=30`.
+3. Rewind from that point to the start: `trim=0:T,setpts=(PTS-STARTPTS)/14,fps=30,reverse,tmix=frames=2,rgbashift=rh=-6:bh=6`. Trim first, because `reverse` holds every frame in memory.
+4. Keep `tmix` at 2 frames at most. Four frames ghosted badly.
+5. Under the rewind, cut the music and play a tape-rewind sound made in code (`tools.md`).
+6. The rewind lands on the speaker's face. When the clip opens on an empty shot, start the playthrough at the first frame with the face. The user complained about seconds of empty deck after the rewind.
+7. When the line comes round again, show it exactly as the opening did (same zoom, same title), then go straight on. A second freeze there read as lag.
+
+**Zoom punch transition,** for when the user asks for a noticeable one. It is built in `zoompan` expressions on each piece, with N the piece's frame count:
+- Outgoing, last 7 frames: `z='if(gte(on,N-7),1+0.4*pow((on-N+7)/7,2),1)'`, with `gblur=sigma=8:enable='gte(n,N-7)'`.
+- Then a hard cut.
+- Incoming, first 7 frames: `z='if(lt(on,7),1+0.4*pow(1-on/7,2),1)'`, with `gblur=sigma=8:enable='lt(n,7)'`.
+- Centre both with `x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2'`.
+- Do not use `xfade=transition=zoomin`. It zoomed into a few source pixels, showed big blocks, and flashed an olive or grey tint.
+- When you mix `xfade` with `concat`, put `settb=1/30` on every piece before joining, or `xfade` fails on a timebase mismatch.
+
+**Cinematic title and captions,** drawn in the HTML `seek(t)` page (`tools.md`):
+- Captions show one line at a time. The active word gets an underline (an inset `box-shadow`), and each word eases in. Single-word pop captions flashed too fast to read.
+- The title is white gradient text (`background-clip: text`) with a light sweep in the accent colour, moved by `background-position` from the time.
+- Its letter spacing tightens from wide to tight as it arrives. A thin accent line sits under it.
+- Give it a double drop shadow: two `filter: drop-shadow()`, one close and one wide. `text-shadow` does not show on clipped gradient text.
+- It fades out over 0.4 s.
+
+**Slow-motion pause on B-roll.** Play about 0.7x (`setpts=PTS/0.7`) with the voice muted, and let the score swell above the talking level. Measure that it does: the first try sat 2.5 dB under the speech, which is a dip, not a swell.
+
+**Keyword punch-ins and pulses.** A quick push-in or pulse only on a keyword, never on every beat. A white flash read as "washed out" and came out.
+
+**Sound for these.** Make the music and effects in code, so there is no copyright question (`tools.md`). Duck and level them as `finish.md` says under Sound.

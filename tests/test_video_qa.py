@@ -49,6 +49,18 @@ class VideoQaTest(unittest.TestCase):
         for name in ("00000.90.jpg", "00001.10.jpg", "00002.40.jpg", "00002.60.jpg"):
             self.assertTrue((frames / name).exists(), name)
 
+    def test_each_given_cut_gets_a_sheet_of_every_frame_across_it(self):
+        make(self.video)
+        frames = self.folder / "frames"
+        result = qa(self.video, "--frames", str(frames), "--cuts", "1.0,2.5")
+        self.assertIn("LOOK 2 frame sheets", result.stdout)
+        for name in ("cut_00001.00.jpg", "cut_00002.50.jpg"):
+            self.assertTrue((frames / name).exists(), name)
+        size = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "stream=width,height", "-of", "csv=p=0",
+             str(frames / "cut_00001.00.jpg")], capture_output=True, text=True, check=True).stdout.strip()
+        self.assertEqual(size, "1620,640")  # 9 columns of 180 px, 2 rows of 320 px at 30 fps
+
     def test_wrong_size_fails(self):
         make(self.video, picture="testsrc2=size=640x360:rate=30:duration=4")
         result = qa(self.video)
